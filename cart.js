@@ -128,11 +128,4 @@ async function startCheckout() {
   }
 }
 
-function handleNotify() {
-  const email = document.getElementById('notifyEmail').value;
-  if (!email || !email.includes('@')) { showToast('Please enter a valid email.'); return; }
-  showToast("You're on the list!");
-  document.getElementById('notifyEmail').value = '';
-}
-
 loadCart();

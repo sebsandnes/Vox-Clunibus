@@ -5,7 +5,7 @@
   banner.id = 'cookie-banner';
   banner.innerHTML = `
     <div class="cookie-content">
-      <p>We use cookies to enable secure checkout via Stripe. No tracking or advertising cookies. <a href="privacy.html">Learn more</a></p>
+      <p>We only store what the shop needs to work: your bag, and Stripe's cookies for secure checkout. No tracking or advertising cookies. <a href="privacy.html">Learn more</a></p>
       <button onclick="acceptCookies()">Got it</button>
     </div>
   `;

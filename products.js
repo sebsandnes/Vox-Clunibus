@@ -3,7 +3,6 @@ const PRODUCTS = [
     id: "prod_001",
     name: "It's Not a Chair, It's a Throne",
     price: 19.99,
-    originalPrice: 29.99,
     emoji: "🪑",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffad82eb276.png",
     images: [
@@ -25,7 +24,6 @@ const PRODUCTS = [
     id: "prod_002",
     name: "Born to Rot, Forced to Work",
     price: 19.99,
-    originalPrice: 29.99,
     emoji: "💀",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffae86211c1.png",
     images: [
@@ -47,7 +45,6 @@ const PRODUCTS = [
     id: "prod_003",
     name: "Mentally in a Recliner",
     price: 19.99,
-    originalPrice: 29.99,
     emoji: "🛋️",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffad4fcf922.png",
     images: [
@@ -69,7 +66,6 @@ const PRODUCTS = [
     id: "prod_004",
     name: "I Support LGBTQ",
     price: 19.99,
-    originalPrice: 29.99,
     emoji: "🌈",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffacd6ece9e.png",
     images: [
@@ -91,7 +87,6 @@ const PRODUCTS = [
     id: "prod_005",
     name: "I Support ADHD",
     price: 19.99,
-    originalPrice: 29.99,
     emoji: "🧠",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffada906fa2.png",
     images: [
@@ -113,7 +108,6 @@ const PRODUCTS = [
     id: "prod_007",
     name: "Always on Some Bullshit",
     price: 19.99,
-    originalPrice: 29.99,
     emoji: "💩",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-6a018ed977728.png",
     images: [
@@ -135,7 +129,6 @@ const PRODUCTS = [
     id: "prod_006",
     name: "AI Took My Job",
     price: 19.99,
-    originalPrice: 29.99,
     emoji: "🤖",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffadeab8075.png",
     images: [
@@ -155,3 +148,6 @@ const PRODUCTS = [
     defaultColor: "Black", availableColors: ["Black"]
   }
 ];
+
+// Lets the server (api/checkout.js, api/webhook.js) read the same list.
+if (typeof module !== 'undefined' && module.exports) { module.exports = PRODUCTS; }

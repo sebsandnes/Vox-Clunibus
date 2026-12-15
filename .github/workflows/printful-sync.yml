@@ -1,0 +1,33 @@
+name: Printful sync
+
+# Creates new shirts in Printful when products.js or a design changes on main.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'products.js'
+      - 'designs/**'
+      - 'scripts/printful-sync.js'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: printful-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Create missing products in Printful
+        env:
+          PRINTFUL_API_KEY: ${{ secrets.PRINTFUL_API_KEY }}
+          SITE_URL: https://www.voxclunibus.com
+        run: node scripts/printful-sync.js

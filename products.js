@@ -1,5 +1,33 @@
 const PRODUCTS = [
   {
+    id: "par_taco_a",
+    name: "Jeg elsker taco (A)",
+    price: 19.99,
+    emoji: "🌮",
+    image: "images/par-taco-a.png",
+    images: ["images/par-taco-a.png"],
+    description: "Norwegian for 'I love tacos'. One half of a matching pair. Works alone, works a lot better next to shirt B.",
+    printful: { blank: 12, color: "White", design: "designs/taco_a.png" },
+    variants: {
+      White: { S: "par_taco_a_S", M: "par_taco_a_M", L: "par_taco_a_L", XL: "par_taco_a_XL", "2XL": "par_taco_a_2XL", "3XL": "par_taco_a_3XL" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_taco_b",
+    name: "Jeg elsker taco (B)",
+    price: 19.99,
+    emoji: "🌮",
+    image: "images/par-taco-b.png",
+    images: ["images/par-taco-b.png"],
+    description: "Two tacos. That is the whole shirt. The other half of the pair with shirt A.",
+    printful: { blank: 12, color: "White", design: "designs/taco_b.png" },
+    variants: {
+      White: { S: "par_taco_b_S", M: "par_taco_b_M", L: "par_taco_b_L", XL: "par_taco_b_XL", "2XL": "par_taco_b_2XL", "3XL": "par_taco_b_3XL" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
     id: "prod_001",
     name: "It's Not a Chair, It's a Throne",
     price: 19.99,

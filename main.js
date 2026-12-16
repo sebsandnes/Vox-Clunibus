@@ -1,7 +1,3 @@
-// Small picture for product cards. Photos in images/p/ come in two sizes.
-function thumb(src) {
-  return src && src.indexOf('images/p/') === 0 ? src.replace('.webp', '-s.webp') : src;
-}
 // A close picture of the chest, so the text on the shirt can be read in a list.
 function close(p) {
   return 'images/crop/' + p.id.replace(/^par_/, '') + '.webp';
@@ -28,14 +24,6 @@ function showPairFirst(key) {
   if (i > 0) PAIRS.unshift(PAIRS.splice(i, 1)[0]);
   return i >= 0;
 }
-// Tapping a pair in the row under the buy button puts it at the top.
-function pickPair(key) {
-  if (!showPairFirst(key)) return;
-  renderPairHero();
-  renderPairs();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
 // The two featured single shirts, when they apply to this visitor right now.
 // A link that asks for a pair (?p=) wins over them.
 function featuredSingles() {

@@ -1,5 +1,6 @@
 (function() {
-  if (localStorage.getItem('cookies_accepted')) return;
+  // Some browsers refuse storage. Then the notice is simply shown every time.
+  try { if (localStorage.getItem('cookies_accepted')) return; } catch (e) {}
 
   const banner = document.createElement('div');
   banner.id = 'cookie-banner';
@@ -84,6 +85,7 @@
 })();
 
 function acceptCookies() {
-  localStorage.setItem('cookies_accepted', '1');
-  document.getElementById('cookie-banner').remove();
+  try { localStorage.setItem('cookies_accepted', '1'); } catch (e) {}
+  const banner = document.getElementById('cookie-banner');
+  if (banner) banner.remove();
 }

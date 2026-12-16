@@ -11,11 +11,15 @@ function countStep(path) {
   try { window.va && window.va('pageview', { path: path, route: path }); } catch (e) {}
 }
 
+// Text from the saved bag is made harmless before it is put into the page.
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const MAX_QTY = 20;
+
 function addToCart(product, size) {
   countStep('/steg/lagt-i-handlekurv');
   const existing = cart.find(i => i.id === product.id && i.size === size);
-  if (existing) { existing.qty += 1; }
-  else { cart.push({ ...product, size, qty: 1 }); }
+  if (existing) { existing.qty = Math.min(MAX_QTY, existing.qty + 1); }
+  else { cart.push({ id: product.id, size, qty: 1 }); }
   saveCart(); renderCart(); updateBadge();
 }
 
@@ -28,11 +32,15 @@ function saveCart() {
   try { localStorage.setItem('vox_cart', JSON.stringify(cart)); } catch(e) {}
 }
 
+// What is saved in the browser is not trusted: only the shirt, the size and
+// a sensible number are kept. Everything else comes from the product list.
 function loadCart() {
   try {
-    const saved = localStorage.getItem('vox_cart');
-    if (saved) cart = JSON.parse(saved);
-  } catch(e) {}
+    const saved = JSON.parse(localStorage.getItem('vox_cart') || '[]');
+    cart = (Array.isArray(saved) ? saved : [])
+      .filter(i => i && /^[a-z0-9_]{1,40}$/.test(i.id) && /^[0-9A-Z]{1,4}$/.test(i.size))
+      .map(i => ({ id: i.id, size: i.size, qty: Math.max(1, Math.min(MAX_QTY, Math.floor(Number(i.qty)) || 1)) }));
+  } catch(e) { cart = []; }
 }
 
 // The bag is saved in the browser, so it can be older than the shop.
@@ -48,9 +56,7 @@ function syncCart() {
       const sizes = p.variants[p.defaultColor] || {};
       if (!sizes[item.size]) return null;
       const price = (p.priceBySize && p.priceBySize[item.size]) || p.price;
-      const copy = { ...item, name: p.name, price, image: p.image, variantId: sizes[item.size] };
-      delete copy.originalPrice;
-      return copy;
+      return { id: p.id, size: item.size, qty: item.qty, name: p.name, price, image: p.image, variantId: sizes[item.size] };
     })
     .filter(Boolean);
   if (JSON.stringify(cart) !== before) saveCart();
@@ -79,22 +85,22 @@ function renderCart() {
 
   if (cart.length === 0) {
     container.innerHTML = `<p class="cart-empty">${tr('Your bag is empty.')}</p>`;
-    totalEl.textContent = '$0.00';
+    totalEl.textContent = fmt(0);
     if (linesEl) linesEl.innerHTML = '';
     return;
   }
 
   const itemsHTML = cart.map((item, i) => `
     <div class="cart-item">
-      <div class="cart-item-img">${item.image ? `<img src="${item.image.indexOf('images/p/') === 0 ? item.image.replace('.webp', '-s.webp') : item.image}" alt="" style="width:100%;height:100%;object-fit:cover;">` : item.emoji}</div>
+      <div class="cart-item-img"><img src="${esc(item.image)}" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
       <div class="cart-item-info">
-        <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-size">${tr('Size')}: ${item.size} · ${tr('Qty')}: ${item.qty}</div>
+        <div class="cart-item-name">${esc(item.name)}</div>
+        <div class="cart-item-size">${tr('Size')}: ${esc(item.size)} · ${tr('Qty')}: ${Number(item.qty)}</div>
         <div class="cart-item-price">
           ${fmt(item.price * item.qty)}
         </div>
       </div>
-      <button class="cart-item-remove" onclick="removeFromCart(${i})" aria-label="Remove ${item.name}">×</button>
+      <button class="cart-item-remove" onclick="removeFromCart(${i})" aria-label="${tr('Remove')} ${esc(item.name)}">×</button>
     </div>
   `).join('');
 
@@ -155,7 +161,7 @@ function showToast(msg) {
 function startCheckout() {
   syncCart();
   if (cart.length === 0) { showToast(tr('Your bag is empty.')); return; }
-  const products = cart.map(i => `${i.variantId}:${i.qty}`).join(',');
+  const products = cart.map(i => `${encodeURIComponent(i.variantId)}:${Number(i.qty)}`).join(',');
   countStep('/steg/til-kassen');
   window.location.href = `${FW_CHECKOUT}/cart/checkout?products=${products}`;
 }

@@ -65,6 +65,7 @@ const NB = {
   "One of you loves restaurants. The other one is Out. Dinner sorted.": "Den ene elsker restaurantbesøk. Den andre er tilfeldigvis Out. Middagen er avklart.",
   "A shirt about bad spending habits, and one for Money. Your accountant will understand.": "En skjorte om dårlige pengevaner, og én til Money. Regnskapsføreren din forstår.",
   "For the one who never finishes a DIY job, and the one who is always nearby.": "Til den som aldri blir ferdig med oppussingen, og den som alltid er i nærheten.",
+  'Remove': 'Fjern', 'Picture': 'Bilde',
   'Previous picture': 'Forrige bilde', 'Next picture': 'Neste bilde',
   'Just this shirt': 'Bare denne skjorten', 'A good gift for a couple or two mates': 'En god gave til et par eller to kompiser',
   'Complete the pair': 'Fullfør paret', 'Add {name} and shipping is free': 'Legg til {name}, så er frakten gratis',

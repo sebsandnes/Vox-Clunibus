@@ -57,7 +57,8 @@ function checkData() {
 
 async function run() {
   const shown = checkData();
-  const browser = await chromium.launch();
+  // On GitHub the Chrome that is already installed is used, which saves several minutes.
+  const browser = await chromium.launch(process.env.SMOKE_CHANNEL ? { channel: process.env.SMOKE_CHANNEL } : {});
   for (const [code, visitor] of Object.entries(VISITORS)) {
     const server = serve(visitor);
     await new Promise(r => server.listen(0, r));

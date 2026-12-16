@@ -1,0 +1,120 @@
+// Checks the shop the way a customer would use it, before a change is published.
+// Runs on every pull request (see .github/workflows/check.yml) and can be run by
+// hand with: node tests/smoke.js
+// It serves the files locally, pretends to be a visitor from Norway and from the
+// US, and fails if a page breaks, a text is in the wrong language, a price is
+// off, or the bag would send the wrong shirts to the checkout.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.join(__dirname, '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const VISITORS = {
+  NO: { country: 'NO', currency: 'NOK', rate: 10, vat: 0.25, shippingUsd: 10.39 },
+  US: { country: 'US', currency: 'USD', rate: 1, vat: null, shippingUsd: null },
+};
+const PAGES = ['index.html', 'pairs.html', 'faq.html', 'returns.html', 'contact.html', 'terms.html', 'privacy.html', 'withdrawal-form.html', 'about.html'];
+// Words that only belong in one of the two languages.
+const ENGLISH = /\b(shipping|checkout|your bag|add to bag|returns|the pair|free on two)\b/i;
+const NORWEGIAN = /\b(frakt|handlekurv|kassen|angrerett|størrelse|skjorter)\b/i;
+
+const problems = [];
+const fail = (where, what) => { problems.push(`${where}: ${what}`); console.log('FAIL', where, what); };
+
+function serve(visitor) {
+  return http.createServer((req, res) => {
+    const url = req.url.split('?')[0];
+    if (url.startsWith('/api/prices')) { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(visitor)); }
+    const file = path.join(ROOT, url === '/' ? 'index.html' : decodeURIComponent(url));
+    if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('not found'); }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    fs.createReadStream(file).pipe(res);
+  });
+}
+
+// The product list and the record of what exists at Fourthwall must agree.
+function checkData() {
+  const state = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/fourthwall-state.json'), 'utf8'));
+  const PRODUCTS = new Function(fs.readFileSync(path.join(ROOT, 'products.js'), 'utf8') + '; return PRODUCTS;')();
+  const shown = PRODUCTS.filter(p => !p.hidden);
+  if (!shown.length) fail('products.js', 'no shirts for sale');
+  for (const p of shown) {
+    const key = p.id.replace(/^par_/, '');
+    const rec = state[key];
+    if (!rec) { fail(p.id, 'not in the Fourthwall record'); continue; }
+    if (Math.abs(rec.price - p.price) > 0.001) fail(p.id, `price ${p.price} in the shop, ${rec.price} at Fourthwall`);
+    for (const [size, id] of Object.entries(p.variants[p.defaultColor])) {
+      if (rec.variants[size] !== id) fail(p.id, `size ${size} points to a shirt Fourthwall does not have`);
+    }
+    for (const img of p.images || []) if (!fs.existsSync(path.join(ROOT, img))) fail(p.id, `missing picture ${img}`);
+    if (p.pair && !shown.some(x => x.id === p.pair)) fail(p.id, 'its other half is not for sale');
+  }
+  return shown;
+}
+
+async function run() {
+  const shown = checkData();
+  const browser = await chromium.launch();
+  for (const [code, visitor] of Object.entries(VISITORS)) {
+    const server = serve(visitor);
+    await new Promise(r => server.listen(0, r));
+    const base = `http://localhost:${server.address().port}/`;
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
+    // The cookie notice is answered up front so it does not cover the buttons.
+    await context.addInitScript(() => { try { localStorage.setItem('cookies_accepted', '1'); } catch (e) {} });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base)) errors.push(`${r.status()} ${r.url().replace(base, '')}`); });
+
+    for (const name of PAGES) {
+      await page.goto(base + name, { waitUntil: 'load' });
+      await page.waitForTimeout(name === 'index.html' ? 2500 : 900);
+      const text = await page.locator('body').innerText();
+      const wrong = code === 'NO' ? text.match(ENGLISH) : text.match(NORWEGIAN);
+      // about.html has no Norwegian version yet, so it is only checked for errors.
+      if (wrong && name !== 'about.html') fail(`${code} ${name}`, `text in the wrong language: "${wrong[0]}"`);
+      if (text.trim().length < 200) fail(`${code} ${name}`, 'page is almost empty');
+    }
+
+    // Front page: a pair opens the page, with a price in the visitor's currency.
+    await page.goto(base + 'index.html', { waitUntil: 'load' });
+    await page.waitForTimeout(2500);
+    const hero = await page.locator('.duo-price').innerText().catch(() => '');
+    if (!(code === 'NO' ? /kr/.test(hero) && /mva/.test(hero) : /\$/.test(hero))) fail(`${code} front page`, `price line reads "${hero.replace(/\s+/g, ' ')}"`);
+
+    // Product page: buy a pair, then check the bag and the link to the checkout.
+    const a = shown.find(p => p.pair && p.pairName);
+    const b = shown.find(p => p.id === a.pair);
+    await page.goto(`${base}product.html?id=${a.id}`, { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    await page.locator('.product-page-sizes .size-btn', { hasText: /^M$/ }).click();
+    await page.locator('.pair-sizes .size-btn', { hasText: /^L$/ }).click();
+    await page.locator('.pair-box .product-page-add').click();
+    await page.waitForTimeout(400);
+    const total = await page.locator('#cartTotal').innerText();
+    const pairUsd = a.price + b.price;
+    const expected = code === 'NO' ? `${Math.round(pairUsd * visitor.rate * 1.25)} kr` : `$${pairUsd.toFixed(2)}`;
+    if (!total.includes(expected)) fail(`${code} bag`, `total "${total}" but expected ${expected}`);
+    const lines = await page.locator('#cartLines').innerText();
+    if (!/(Free|Gratis)/.test(lines)) fail(`${code} bag`, 'a pair should have free shipping');
+    let target = '';
+    await page.route('**/cart/checkout**', route => { target = route.request().url(); route.abort(); });
+    await page.locator('.btn-checkout').click();
+    await page.waitForTimeout(600);
+    const want = `${a.variants.White.M}:1,${b.variants.White.L}:1`;
+    if (!decodeURIComponent(target).endsWith('products=' + want)) fail(`${code} checkout`, `link was "${target}"`);
+
+    for (const e of errors) fail(`${code} errors`, e);
+    await page.context().close();
+    server.close();
+  }
+  await browser.close();
+  if (problems.length) { console.log(`\n${problems.length} problem(s). Do not publish.`); process.exit(1); }
+  console.log('All checks passed.');
+}
+
+run().catch(e => { console.error(e); process.exit(1); });

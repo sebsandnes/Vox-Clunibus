@@ -1,4 +1,4 @@
-const FREE_SHIPPING_THRESHOLD = 80;
+const FREE_SHIPPING_THRESHOLD = 55;
 
 let cart = [];
 if (typeof selectedSize === 'undefined') var selectedSize = null;

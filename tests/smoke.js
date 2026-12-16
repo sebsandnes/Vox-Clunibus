@@ -103,6 +103,12 @@ async function run() {
     const b = shown.find(p => p.id === a.pair);
     await page.goto(`${base}product.html?id=${a.id}`, { waitUntil: 'load' });
     await page.waitForTimeout(900);
+    // Nothing on the product page may be wider than the phone screen.
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (wide > 2) fail(`${code} pair page`, `page is ${wide} px wider than the screen`);
+    // A pair shows both shirts in the first picture.
+    const firstPic = await page.locator('.gallery-main img').first().getAttribute('src');
+    if (!/^images\/pair\//.test(firstPic || '') || !fs.existsSync(path.join(ROOT, firstPic))) fail(`${code} pair page`, `first picture is "${firstPic}"`);
     await page.locator('.product-page-sizes .size-btn', { hasText: /^M$/ }).click();
     await page.locator('.pair-sizes .size-btn', { hasText: /^L$/ }).click();
     await page.locator('.pair-box .product-page-add').click();

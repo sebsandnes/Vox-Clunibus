@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-16T16:37:32.879Z",
+  "ranAt": "2026-12-16T16:46:51.789Z",
   "steps": [
     {
       "step": "templates",
-      "total": 680,
+      "total": 620,
       "matches": [
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
@@ -18,6 +18,16 @@
       ],
       "gildanTees": [
         {
+          "id": "pro_5786d059adeb42899b",
+          "label": "Gildan Lightweight Fashion Short Sleeve T-Shirt | Gildan | DTG",
+          "base": 14.95
+        },
+        {
+          "id": "pro_92081b33cf7042aebd",
+          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | EMBROIDERY",
+          "base": 12.48
+        },
+        {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
           "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
           "base": 9.5
@@ -31,16 +41,6 @@
           "id": "pro_e4677535402b4eeb81",
           "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
           "base": 9.5
-        },
-        {
-          "id": "pro_5786d059adeb42899b",
-          "label": "Gildan Lightweight Fashion Short Sleeve T-Shirt | Gildan | DTG",
-          "base": 14.95
-        },
-        {
-          "id": "pro_92081b33cf7042aebd",
-          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | EMBROIDERY",
-          "base": 12.48
         },
         {
           "id": "pro_Evll-pjOShWJUUk8AW5cVw",
@@ -127,13 +127,13 @@
     {
       "step": "created",
       "key": "bedok_a",
-      "productId": "10a8b000-bff8-4e12-88a5-57e90c7f5941",
+      "productId": "1db208ac-d06a-4781-8941-2ea08e6c9de3",
       "placement": "FULL_REGION"
     },
     {
       "step": "created",
       "key": "bedok_b",
-      "productId": "75029972-78aa-4075-986f-854403682bd7",
+      "productId": "93b2227e-501b-40b1-b610-f8476c7f348d",
       "placement": "FULL_REGION"
     },
     {

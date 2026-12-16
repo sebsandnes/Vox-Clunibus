@@ -114,7 +114,7 @@
     }
   ],
   "placement": "FULL_REGION",
-  "archiveRetired": false,
+  "archiveRetired": true,
   "photos": [
     0,
     1,

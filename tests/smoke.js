@@ -109,6 +109,25 @@ async function run() {
     const want = `${a.variants.White.M}:1,${b.variants.White.L}:1`;
     if (!decodeURIComponent(target).endsWith('products=' + want)) fail(`${code} checkout`, `link was "${target}"`);
 
+    // A single shirt: it can be bought alone, and one shirt does not get free shipping.
+    const single = shown.find(p => !p.pair);
+    if (single) {
+      await page.goto(`${base}product.html?id=${single.id}`, { waitUntil: 'load' });
+      await page.waitForTimeout(900);
+      await page.evaluate(() => { try { cart.length = 0; saveCart(); } catch (e) {} });
+      await page.locator('.product-page-sizes .size-btn', { hasText: /^S$/ }).click();
+      await page.locator('.product-page-add').first().click();
+      await page.waitForTimeout(400);
+      const one = await page.locator('#cartLines').innerText();
+      if (/(^|\s)(Free|Gratis)(\s|$)/.test(one.split('\n').slice(0, 4).join(' ')) ) fail(`${code} single`, 'one shirt should not have free shipping');
+      let link = '';
+      await page.unroute('**/cart/checkout**');
+      await page.route('**/cart/checkout**', route => { link = route.request().url(); route.abort(); });
+      await page.locator('.btn-checkout').click();
+      await page.waitForTimeout(600);
+      if (!decodeURIComponent(link).endsWith('products=' + single.variants.White.S + ':1')) fail(`${code} single checkout`, `link was "${link}"`);
+    }
+
     for (const e of errors) fail(`${code} errors`, e);
     await page.context().close();
     server.close();

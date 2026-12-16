@@ -4,7 +4,7 @@
 // t('English text') gives the Norwegian text when there is one.
 const NB = {
   // menu, strip, footer
-  'Pairs': 'Par', 'FAQ': 'Spørsmål', 'Contact': 'Kontakt',
+  'Pairs': 'Par', 'Singles': 'Enkeltskjorter', 'FAQ': 'Spørsmål', 'Contact': 'Kontakt',
   'Buy any two shirts': 'Kjøp to skjorter', 'and shipping is free': 'og frakten er gratis',
   'Shop': 'Butikk', 'Size guide': 'Størrelsesguide', 'Help': 'Hjelp', 'Returns': 'Retur',
   'Company': 'Om oss', 'About us': 'Om oss', 'Legal': 'Vilkår',
@@ -70,9 +70,8 @@ const NB = {
   'Not a serious person. One half of a matching pair with shirt B.': 'Ikke en seriøs person. Den ene halvdelen av et par med skjorte B.',
   'Please fill in all required fields.': 'Fyll ut alle feltene som må fylles ut.',
   'Privacy': 'Personvern', 'Terms': 'Vilkår', '© 2026 Voxclunibus. All rights reserved.': '© 2026 Voxclunibus. Alle rettigheter forbeholdt.',
-  'One failed the exam. The other got an A and has heard enough.': 'Den ene strøk. Den andre fikk A og har hørt nok.',
-  "Norwegian for 'I failed business economics'. One half of a pair with shirt B, and it works alone too.": 'For deg som gikk ut av eksamenslokalet og visste det. Den ene halvdelen av et par med skjorte B, og fungerer fint alene også.',
-  "Norwegian for 'I got an A in business economics (stop whining)'. The other half of the pair with shirt A.": 'For deg som synes eksamen var helt grei. Den andre halvdelen av paret med skjorte A.',
+  "Norwegian for 'I failed business economics'. For everyone who walked out of that exam and knew.": 'For deg som gikk ut av eksamenslokalet og visste det.',
+  "Norwegian for 'I got an A in business economics (stop whining)'. For the one who thought the exam was fine.": 'For deg som synes eksamen var helt grei.',
   // country names in the picker
   'Norway': 'Norge', 'Sweden': 'Sverige', 'Denmark': 'Danmark', 'Germany': 'Tyskland', 'France': 'Frankrike',
   'United Kingdom': 'Storbritannia', 'United States': 'USA',

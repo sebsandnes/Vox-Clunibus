@@ -2,7 +2,7 @@ const PRODUCTS = [
   {
     id: "par_taco_a",
     name: "Jeg elsker taco (A)",
-    price: 19.99,
+    price: 24.99,
     emoji: "🌮",
     image: "images/par-taco-a.png",
     images: ["images/par-taco-a.png"],
@@ -16,7 +16,7 @@ const PRODUCTS = [
   {
     id: "par_taco_b",
     name: "Jeg elsker taco (B)",
-    price: 19.99,
+    price: 24.99,
     emoji: "🌮",
     image: "images/par-taco-b.png",
     images: ["images/par-taco-b.png"],
@@ -30,7 +30,7 @@ const PRODUCTS = [
   {
     id: "prod_001",
     name: "It's Not a Chair, It's a Throne",
-    price: 19.99,
+    price: 24.99,
     emoji: "🪑",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffad82eb276.png",
     images: [
@@ -51,7 +51,7 @@ const PRODUCTS = [
   {
     id: "prod_002",
     name: "Born to Rot, Forced to Work",
-    price: 19.99,
+    price: 24.99,
     emoji: "💀",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffae86211c1.png",
     images: [
@@ -70,30 +70,9 @@ const PRODUCTS = [
     defaultColor: "Black", availableColors: ["Black"]
   },
   {
-    id: "prod_003",
-    name: "Mentally in a Recliner",
-    price: 19.99,
-    emoji: "🛋️",
-    image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffad4fcf922.png",
-    images: [
-      "images/unisex-basic-softstyle-t-shirt-black-front-6a008e890420a.png",
-      "images/unisex-basic-softstyle-t-shirt-black-left-front-6a008e8904474.png",
-      "images/unisex-basic-softstyle-t-shirt-black-front-and-back-6a008e89046ed.png",
-      "images/unisex-basic-softstyle-t-shirt-black-back-6a008e8903d78.png"
-    ],
-    description: "Body: present. Mind: fully reclined, snacks nearby, do not disturb. For everyone who shows up but refuses to mentally commit.",
-    variants: {
-      Black: {
-        S: "69ff0d55e9b126", M: "69ff0d55e9b185", L: "69ff0d55e9b1d2",
-        XL: "69ff0d55e9b221", "2XL": "69ff0d55e9b262", "3XL": "69ff0d55e9b2a4"
-      }
-    },
-    defaultColor: "Black", availableColors: ["Black"]
-  },
-  {
     id: "prod_004",
     name: "I Support LGBTQ",
-    price: 19.99,
+    price: 24.99,
     emoji: "🌈",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffacd6ece9e.png",
     images: [
@@ -114,7 +93,7 @@ const PRODUCTS = [
   {
     id: "prod_005",
     name: "I Support ADHD",
-    price: 19.99,
+    price: 24.99,
     emoji: "🧠",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffada906fa2.png",
     images: [
@@ -135,7 +114,7 @@ const PRODUCTS = [
   {
     id: "prod_007",
     name: "Always on Some Bullshit",
-    price: 19.99,
+    price: 24.99,
     emoji: "💩",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-6a018ed977728.png",
     images: [
@@ -156,7 +135,7 @@ const PRODUCTS = [
   {
     id: "prod_006",
     name: "AI Took My Job",
-    price: 19.99,
+    price: 24.99,
     emoji: "🤖",
     image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffadeab8075.png",
     images: [

@@ -1,0 +1,96 @@
+// Norwegian text for the shop pages. The language follows the country in the
+// yellow strip: Norway gets Norwegian, everyone else English.
+// The shirts keep their own wording; a joke printed in English stays in English.
+// t('English text') gives the Norwegian text when there is one.
+const NB = {
+  // menu, strip, footer
+  'Pairs': 'Par', 'FAQ': 'Spørsmål', 'Contact': 'Kontakt',
+  'Buy any two shirts': 'Kjøp to skjorter', 'and shipping is free': 'og frakten er gratis',
+  'Shop': 'Butikk', 'Size guide': 'Størrelsesguide', 'Help': 'Hjelp', 'Returns': 'Retur',
+  'Company': 'Om oss', 'About us': 'Om oss', 'Legal': 'Vilkår',
+  'Privacy Policy': 'Personvern', 'Terms & Conditions': 'Kjøpsvilkår',
+  '© 2026 Voxclunibus. All rights reserved. Printed on demand.': '© 2026 Voxclunibus. Alle rettigheter forbeholdt. Trykkes på bestilling.',
+  // front page and pairs page
+  'Wait for it': 'Vent litt', 'Get the pair': 'Kjøp paret', 'See all pairs': 'Se alle par',
+  'More pairs': 'Flere par', 'Two shirts, one joke.': 'To skjorter, én vits.',
+  'Two shirts, one joke. Free shipping on every pair.': 'To skjorter, én vits. Gratis frakt på alle par.',
+  'Pair': 'Par', 'for both': 'for begge', 'free shipping': 'gratis frakt',
+  'Single shirts': 'Enkeltskjorter', 'Printed to order.': 'Trykkes på bestilling.', 'See all single shirts': 'Se alle enkeltskjorter',
+  'From joke to doorstep': 'Fra vits til dørmatte',
+  'You order': 'Du bestiller', 'Pick your shirts and sizes. Pay securely at checkout. No account needed.': 'Velg skjorter og størrelser. Betal trygt i kassen. Du trenger ingen konto.',
+  'We print': 'Vi trykker', 'Each shirt is printed for you after you order. 100% cotton.': 'Hver skjorte trykkes til deg etter at du har bestilt. 100 % bomull.',
+  'You get it': 'Du får den', 'Usually delivered within 5–11 days, with a tracking link by email.': 'Leveres vanligvis innen 5–11 dager, med sporingslenke på e-post.',
+  'Secure payment': 'Trygg betaling', 'Checkout is run by Fourthwall. We never see your card.': 'Kassen drives av Fourthwall. Vi ser aldri kortet ditt.',
+  '14 days to change your mind': '14 dagers angrerett', 'See returns': 'Se retur',
+  'Free shipping on two': 'Gratis frakt ved to', 'The price you see is checked again at checkout before you pay.': 'Prisen du ser, kontrolleres på nytt i kassen før du betaler.',
+  'A real person answers': 'Et ekte menneske svarer',
+  // prices
+  'incl. VAT': 'inkl. mva', 'plus tax at checkout': 'pluss avgifter i kassen', 'Free': 'Gratis', 'about': 'ca.',
+  'Shipping {x} for one shirt. Free on two.': 'Frakt {x} for én skjorte. Gratis ved to.',
+  'Free shipping on two shirts': 'Gratis frakt ved to skjorter',
+  // bag
+  'Your bag': 'Handlekurven', 'Your bag is empty.': 'Handlekurven er tom.', 'Total': 'Totalt',
+  'Checkout →': 'Til kassen →', 'Checkout and payment are handled by Fourthwall': 'Kasse og betaling håndteres av Fourthwall',
+  'You have 14 days to change your mind.': 'Du har 14 dagers angrerett.', 'withdrawal form': 'angreskjema', 'and': 'og', 'terms': 'vilkår',
+  'Size': 'Størrelse', 'Qty': 'Antall', 'Shirts': 'Skjorter', 'Shipping': 'Frakt', 'Shown at checkout': 'Vises i kassen',
+  'Add a second shirt and shipping is free': 'Legg til en skjorte til, så er frakten gratis',
+  'Tax': 'Avgifter', 'Added at checkout': 'Legges til i kassen', 'from': 'fra',
+  // product page
+  'Back to shop': 'Tilbake til butikken', 'Add to bag': 'Legg i handlekurven', 'Add both to bag': 'Legg begge i handlekurven',
+  'Both shirts for {x} {tax}, with free shipping. Pick the size for {name}:': 'Begge skjortene for {x} {tax}, med gratis frakt. Velg størrelse på {name}:',
+  'Free shipping': 'Gratis frakt', 'when you buy two shirts or more': 'når du kjøper to skjorter eller flere',
+  'Printed in 2–5 business days, usually delivered within 5–11 days': 'Trykkes på 2–5 virkedager, leveres vanligvis innen 5–11 dager',
+  '14 days to change your mind.': '14 dagers angrerett.', 'Secure checkout, run by Fourthwall': 'Trygg kasse, drevet av Fourthwall',
+  'Product details': 'Om skjorten', 'Gildan 5000, 100% cotton, 180 g/m²': 'Gildan 5000, 100 % bomull, 180 g/m²',
+  'Pre-shrunk, true to size': 'Forhåndskrympet, normal i størrelsen', 'Direct-to-garment (DTG) print': 'Trykket rett på stoffet (DTG)',
+  'Printed on demand, so nothing is wasted': 'Trykkes på bestilling, så ingenting kastes',
+  'Chest (cm)': 'Bryst (cm)', 'Length (cm)': 'Lengde (cm)',
+  "If you're between sizes, size up for a looser fit.": 'Er du mellom to størrelser, gå opp for løsere passform.',
+  'Please select a size!': 'Velg en størrelse først!', 'Added to bag!': 'Lagt i handlekurven!',
+  'Pick a size for this shirt first!': 'Velg størrelse på denne skjorten først!',
+  'Pick a size for the second shirt too!': 'Velg størrelse på den andre skjorten også!', 'Both shirts added!': 'Begge skjortene er lagt til!',
+  // cookie notice
+  'We only store what the shop needs to work: your bag. The checkout is run by Fourthwall, which sets its own cookies there. No tracking or advertising cookies.': 'Vi lagrer bare det butikken trenger for å virke: handlekurven din. Kassen drives av Fourthwall, som setter egne informasjonskapsler der. Ingen sporing eller reklame.',
+  'Learn more': 'Les mer', 'Got it': 'Greit',
+  // what each shirt says about itself
+  'Norwegian for I love tacos.': 'En helt uskyldig setning.',
+  "Norwegian for 'I love tacos'. One half of a matching pair. Works alone, works a lot better next to shirt B.": 'Helt uskyldig alene. Den ene halvdelen av et par, og mye morsommere ved siden av skjorte B.',
+  'Two tacos. That is the whole shirt. The other half of the pair with shirt A.': 'To tacoer. Det er hele skjorten. Den andre halvdelen av paret med skjorte A.',
+  'One of you says it. The other one is wearing the answer.': 'Den ene sier det. Den andre har svaret på brystet.',
+  'A perfectly innocent wish. One half of a matching pair, and it only gets funny next to shirt B.': 'Et helt uskyldig ønske. Den ene halvdelen av et par, og først morsom ved siden av skjorte B.',
+  'The other half of the pair. Stand next to the person wearing shirt A.': 'Den andre halvdelen av paret. Still deg ved siden av den som har skjorte A.',
+  'Said with full confidence. One half of a matching pair, and it only lands next to shirt B.': 'Sagt med full selvtillit. Den ene halvdelen av et par, og treffer først ved siden av skjorte B.',
+  'The other half of the pair. Stand next to the mate wearing shirt A.': 'Den andre halvdelen av paret. Still deg ved siden av kompisen med skjorte A.',
+  'A man who enjoys a good restaurant. One half of a matching pair with shirt B.': 'En mann som liker å gå på restaurant. Den ene halvdelen av et par med skjorte B.',
+  'Bad with a budget. One half of a matching pair, and it only gets funny next to shirt B.': 'Dårlig med penger. Den ene halvdelen av et par, og først morsom ved siden av skjorte B.',
+  'Not a serious person. One half of a matching pair with shirt B.': 'Ikke en seriøs person. Den ene halvdelen av et par med skjorte B.',
+  // country names in the picker
+  'Norway': 'Norge', 'Sweden': 'Sverige', 'Denmark': 'Danmark', 'Germany': 'Tyskland', 'France': 'Frankrike',
+  'United Kingdom': 'Storbritannia', 'United States': 'USA',
+};
+const isNorwegian = () => PRICING.country === 'NO';
+function t(text, vars) {
+  let out = (isNorwegian() && NB[text]) || text;
+  if (vars) for (const k in vars) out = out.split('{' + k + '}').join(vars[k]);
+  return out;
+}
+// Goes through the text already on the page (menu, footer, bag, cookie notice)
+// and swaps each piece that has a Norwegian version.
+function translatePage() {
+  if (!isNorwegian()) return;
+  document.documentElement.lang = 'nb';
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes) {
+    if (n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue;
+    const key = n.nodeValue.trim();
+    if (key && NB[key]) n.nodeValue = n.nodeValue.replace(key, NB[key]);
+  }
+  const labels = { 'Open your bag': 'Åpne handlekurven', 'Close bag': 'Lukk handlekurven', 'Menu': 'Meny', 'Country for prices': 'Land for priser' };
+  document.querySelectorAll('[aria-label]').forEach(el => {
+    const v = el.getAttribute('aria-label'); if (labels[v]) el.setAttribute('aria-label', labels[v]);
+  });
+}
+whenPricing(translatePage);
+window.addEventListener('load', () => whenPricing(translatePage));

@@ -71,7 +71,7 @@ function renderCart() {
   const linesEl = document.getElementById('cartLines');
 
   if (cart.length === 0) {
-    container.innerHTML = `<p class="cart-empty">Your bag is empty.</p>`;
+    container.innerHTML = `<p class="cart-empty">${tr('Your bag is empty.')}</p>`;
     totalEl.textContent = '$0.00';
     if (linesEl) linesEl.innerHTML = '';
     return;
@@ -82,7 +82,7 @@ function renderCart() {
       <div class="cart-item-img">${item.image ? `<img src="${item.image.indexOf('images/p/') === 0 ? item.image.replace('.webp', '-s.webp') : item.image}" alt="" style="width:100%;height:100%;object-fit:cover;">` : item.emoji}</div>
       <div class="cart-item-info">
         <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-size">Size: ${item.size} · Qty: ${item.qty}</div>
+        <div class="cart-item-size">${tr('Size')}: ${item.size} · ${tr('Qty')}: ${item.qty}</div>
         <div class="cart-item-price">
           ${fmt(item.price * item.qty)}
         </div>
@@ -97,16 +97,16 @@ function renderCart() {
   // the promotion limit; below it the amount is shown when it is known.
   const subtotal = getCartTotal();
   const ship = shippingText(subtotal);
-  const free = ship === 'Free';
+  const free = subtotal >= FREE_SHIPPING_FROM_USD;
   if (linesEl) {
     linesEl.innerHTML = `
-      <div><span>Shirts${taxIncluded() ? ', incl. VAT' : ''}</span><span>${fmt(subtotal)}</span></div>
-      <div><span>Shipping</span><span>${ship || 'Shown at checkout'}</span></div>
-      ${free ? '' : '<div><span></span><span>Add a second shirt and shipping is free</span></div>'}
-      ${taxIncluded() ? '' : '<div><span>Tax</span><span>Added at checkout</span></div>'}`;
+      <div><span>${tr('Shirts')}${taxIncluded() ? ', ' + tr('incl. VAT') : ''}</span><span>${fmt(subtotal)}</span></div>
+      <div><span>${tr('Shipping')}</span><span>${ship || tr('Shown at checkout')}</span></div>
+      ${free ? '' : `<div><span></span><span>${tr('Add a second shirt and shipping is free')}</span></div>`}
+      ${taxIncluded() ? '' : `<div><span>${tr('Tax')}</span><span>${tr('Added at checkout')}</span></div>`}`;
   }
   const shipUsd = free ? 0 : (PRICING.shippingUsd || 0);
-  totalEl.textContent = (free || PRICING.shippingUsd != null ? '' : 'from ') + fmt(subtotal + shipUsd);
+  totalEl.textContent = (free || PRICING.shippingUsd != null ? '' : tr('from') + ' ') + fmt(subtotal + shipUsd);
 }
 
 function openCart() {
@@ -131,7 +131,7 @@ function showToast(msg) {
 // /cart/checkout?products=<variant id>:<quantity>,...
 function startCheckout() {
   syncCart();
-  if (cart.length === 0) { showToast('Your bag is empty.'); return; }
+  if (cart.length === 0) { showToast(tr('Your bag is empty.')); return; }
   const products = cart.map(i => `${i.variantId}:${i.qty}`).join(',');
   window.location.href = `${FW_CHECKOUT}/cart/checkout?products=${products}`;
 }

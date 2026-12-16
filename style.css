@@ -62,6 +62,11 @@ nav a:hover { border-bottom-color: var(--accent); }
 .promo-strip { margin-top: var(--header-h); background: var(--yellow); border-bottom: 2px solid var(--black); text-align: center; font-size: 15px; font-weight: 500; padding: 9px 16px; }
 .promo-strip strong { font-weight: 800; }
 
+/* country picker and tax note */
+.promo-strip { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
+.country-select { font: inherit; font-size: 14px; font-weight: 600; background: transparent; border: 0; border-bottom: 2px solid var(--black); padding: 0 2px; cursor: pointer; color: var(--black); }
+.tax-note { font-size: 14px; font-weight: 500; color: #333; margin-left: 4px; }
+
 /* THE DUO: two halves, one joke. The right half is held back for a beat. */
 .feature { background: var(--white); border-bottom: 2px solid var(--black); }
 .duo { display: grid; grid-template-columns: 1fr 1fr; }

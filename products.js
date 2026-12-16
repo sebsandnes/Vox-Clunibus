@@ -6,8 +6,8 @@ const PRODUCTS = [
     name: "Jeg elsker taco (A)",
     pairName: "Jeg elsker taco",
     pairBlurb: "Norwegian for I love tacos.",
-    price: 19.99,
-    priceBySize: { "2XL": 21.99, "3XL": 23.99 },
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
     emoji: "🌮",
     image: "images/mockups/par_taco_a-00-main.jpg",
     images: [
@@ -25,8 +25,8 @@ const PRODUCTS = [
     id: "par_taco_b",
     pair: "par_taco_a",
     name: "Jeg elsker taco (B)",
-    price: 19.99,
-    priceBySize: { "2XL": 21.99, "3XL": 23.99 },
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
     emoji: "🌮",
     image: "images/mockups/par_taco_b-00-main.jpg",
     images: [
@@ -46,8 +46,8 @@ const PRODUCTS = [
     name: "I Wish Summer Lasted Longer",
     pairName: "I wish summer lasted longer",
     pairBlurb: "One of you says it. The other one is wearing the answer.",
-    price: 19.99,
-    priceBySize: { "2XL": 21.99, "3XL": 23.99 },
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
     emoji: "☀️",
     image: "images/mockups/par_summer_a-00-main.jpg",
     images: [
@@ -65,8 +65,8 @@ const PRODUCTS = [
     id: "par_summer_b",
     pair: "par_summer_a",
     name: "I'm Summer",
-    price: 19.99,
-    priceBySize: { "2XL": 21.99, "3XL": 23.99 },
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
     emoji: "☀️",
     image: "images/mockups/par_summer_b-00-main.jpg",
     images: [

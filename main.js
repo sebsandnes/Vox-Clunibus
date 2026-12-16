@@ -3,7 +3,7 @@ function thumb(src) {
   return src && src.indexOf('images/p/') === 0 ? src.replace('.webp', '-s.webp') : src;
 }
 
-function money(n) { return '$' + n.toFixed(2); }
+function money(n) { return fmt(n); }
 
 // Products marked hidden are not sold right now.
 const SHOWN = PRODUCTS.filter(p => !p.hidden);
@@ -33,7 +33,7 @@ function renderFeature() {
         <p>${a.pairBlurb || ''}</p>
       </div>
       <div class="duo-cta">
-        <div class="duo-price"><strong>${money(a.price + b.price)}</strong>for both, plus shipping and VAT</div>
+        <div class="duo-price"><strong>${money(a.price + b.price)}</strong>for both, ${taxNote()}, free shipping</div>
         <a class="btn-red" href="product.html?id=${a.id}#pair">Get the pair</a>
         <a class="feature-alt" href="pairs.html">See all pairs</a>
       </div>
@@ -90,10 +90,12 @@ function renderProducts() {
     </a>`).join('');
 }
 
-renderFeature();
-renderPairs();
-renderProducts();
-updateBadge();
+whenPricing(() => {
+  renderFeature();
+  renderPairs();
+  renderProducts();
+  updateBadge();
+});
 
 // Close the mobile menu when a link in it is tapped.
 document.querySelectorAll('#siteNav a').forEach(a =>

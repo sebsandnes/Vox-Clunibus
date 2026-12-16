@@ -84,7 +84,7 @@ function renderCart() {
         <div class="cart-item-name">${item.name}</div>
         <div class="cart-item-size">Size: ${item.size} · Qty: ${item.qty}</div>
         <div class="cart-item-price">
-          $${(item.price * item.qty).toFixed(2)}
+          ${fmt(item.price * item.qty)}
         </div>
       </div>
       <button class="cart-item-remove" onclick="removeFromCart(${i})" aria-label="Remove ${item.name}">×</button>
@@ -93,13 +93,20 @@ function renderCart() {
 
   container.innerHTML = itemsHTML;
 
-  // Shipping and VAT depend on the country, so Fourthwall adds them at checkout.
+  // Shirts are shown the way the customer pays them. Shipping is free from
+  // the promotion limit; below it the amount is shown when it is known.
   const subtotal = getCartTotal();
+  const ship = shippingText(subtotal);
+  const free = ship === 'Free';
   if (linesEl) {
     linesEl.innerHTML = `
-      <div><span>Shipping and VAT</span><span>Added at checkout</span></div>`;
+      <div><span>Shirts${taxIncluded() ? ', incl. VAT' : ''}</span><span>${fmt(subtotal)}</span></div>
+      <div><span>Shipping</span><span>${ship || 'Shown at checkout'}</span></div>
+      ${free ? '' : '<div><span></span><span>Add a second shirt and shipping is free</span></div>'}
+      ${taxIncluded() ? '' : '<div><span>Tax</span><span>Added at checkout</span></div>'}`;
   }
-  totalEl.textContent = '$' + subtotal.toFixed(2);
+  const shipUsd = free ? 0 : (PRICING.shippingUsd || 0);
+  totalEl.textContent = (free || PRICING.shippingUsd != null ? '' : 'from ') + fmt(subtotal + shipUsd);
 }
 
 function openCart() {

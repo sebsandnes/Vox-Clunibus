@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Mulish:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261216b" />
+  <link rel="stylesheet" href="style.css?v=20261216c" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -137,6 +137,14 @@
       margin-bottom: 12px;
     }
     .product-page-add:hover { background: #333; }
+    .pair-box { margin-top: 28px; padding: 20px; background: white; border: 1px solid var(--border); }
+    .pair-box-head { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+    .pair-box-head img { width: 84px; height: 84px; object-fit: cover; border: 1px solid var(--border); }
+    .pair-box-head strong { display: block; font-family: var(--font-display); font-size: 15px; margin-bottom: 4px; }
+    .pair-box-head span { font-size: 13px; color: var(--gray); }
+    .pair-sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pair-sizes .size-btn { padding: 10px 18px; font-size: 13px; }
+    .pair-box .product-page-add { margin-top: 0; }
     .product-page-note {
       font-size: 12px;
       color: var(--gray);
@@ -245,8 +253,8 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="cart.js?v=20261216b"></script>
-  <script src="products.js?v=20261216b"></script>
+  <script src="cart.js?v=20261216c"></script>
+  <script src="products.js?v=20261216c"></script>
   <script>
     let activeImg = 0;
 
@@ -298,6 +306,21 @@
           ${soldOut.includes(s) ? 'disabled' : ''}>${s}</button>`
       ).join('');
 
+      const partner = p.pair ? PRODUCTS.find(x => x.id === p.pair) : null;
+      const pairHTML = partner ? `
+          <div class="pair-box">
+            <div class="pair-box-head">
+              <img src="${partner.image}" alt="${partner.name}">
+              <div>
+                <strong>Get the pair</strong>
+                <span>Add ${partner.name} and shipping is free. Pick its size:</span>
+              </div>
+            </div>
+            <div class="pair-sizes">${Object.keys(partner.variants[partner.defaultColor]).map(s =>
+              `<button class="size-btn" onclick="selectPairSize('${s}', this)">${s}</button>`).join('')}</div>
+            <button class="product-page-add" onclick="addPairToCart()">Add both to bag</button>
+          </div>` : '';
+
       document.getElementById('productPage').innerHTML = `
         <div class="product-page-gallery">
           <div class="gallery-main">${mainImgs}</div>
@@ -313,6 +336,7 @@
           <div class="product-page-sizes">${sizeButtons}</div>
 
           <button class="product-page-add" onclick="addToCartFromPage()">Add to bag</button>
+          ${pairHTML}
           <p class="product-page-note">🔒 Secure checkout · 14-day right of withdrawal · Printed on demand</p>
 
           <div class="product-page-details">
@@ -365,6 +389,27 @@
       openCart();
     }
 
+    let selectedPairSize = null;
+
+    function selectPairSize(size, btn) {
+      selectedPairSize = size;
+      document.querySelectorAll('.pair-sizes .size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function addPairToCart() {
+      const partner = PRODUCTS.find(x => x.id === currentProduct.pair);
+      if (!partner) return;
+      if (!selectedSize) { showToast('Pick a size for this shirt first!'); return; }
+      if (!selectedPairSize) { showToast('Pick a size for the second shirt too!'); return; }
+      addToCart({ ...currentProduct, size: selectedSize, color: currentProduct.defaultColor,
+        variantId: currentProduct.variants[currentProduct.defaultColor][selectedSize] }, selectedSize);
+      addToCart({ ...partner, size: selectedPairSize, color: partner.defaultColor,
+        variantId: partner.variants[partner.defaultColor][selectedPairSize] }, selectedPairSize);
+      showToast('Both shirts added!');
+      openCart();
+    }
+
     function toggleSizeGuide(el) {
       el.classList.toggle('open');
       el.nextElementSibling.classList.toggle('open');
@@ -373,6 +418,6 @@
     renderProduct();
     updateBadge();
   </script>
-  <script src="cookie-banner.js?v=20261216b"></script>
+  <script src="cookie-banner.js?v=20261216c"></script>
 </body>
 </html>

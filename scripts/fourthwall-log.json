@@ -1,29 +1,11 @@
 {
-  "ranAt": "2026-12-16T10:19:24.959Z",
+  "ranAt": "2026-12-16T10:20:16.453Z",
   "steps": [
-    {
-      "step": "templates-shape",
-      "keys": [
-        "results",
-        "total"
-      ],
-      "sample": "{\"productId\":\"pro_67cxn1sxQiiR61I-C84v0w\",\"name\":\"Comfort Colors Unisex Garment-Dyed Fleece Crewneck Sweatshirt\",\"category\":\"Apparel/Sweatshirts\",\"brand\":\"Comfort Colors\",\"thumbnail\":\"https://imgproxy.fourthwall.dev/f9RL9lhCPK6t8cERXBqzrAfeWxmlQp9WIymmoJxkguA/w:220/sm:1/enc/jxRsdJyEWm130UwE/shTvuuzaOZz9O4Ha/03-0uNue0_IUUUQt/NVgltpIXtp-PORy3/IcT8i37FiAoqFlem/Y-Vt8ZZbL422UsoB/FTAR74tbu9Jmfaxt/O3SdRliIvrc3aaPa/Np0xFMP44Ae9NlPU/PetfVmSmXlawvxhN/YLQKyzA9F56xDR2S/GPhor4Ng6DW_0HiC/9OthtAD-Hj-U2dU3/HkfyqQ.jpg\",\"basePrice\":{\"amount\":30.95,\"currency\":\"USD\"},\"productionMethod\":\"EMBROIDERY\",\"supportsBacke"
-    },
     {
       "step": "templates",
       "total": 25,
       "matches": [],
-      "tees": [
-        {
-          "label": "Gildan Unisex Heavy Blend Zip Hoodie Gildan"
-        },
-        {
-          "label": "Gildan Unisex Heavy Blend Zip Hoodie Gildan"
-        },
-        {
-          "label": "Gildan Youth Classic Tee Gildan"
-        }
-      ]
+      "gildanTees": []
     },
     {
       "step": "stop",

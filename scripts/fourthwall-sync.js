@@ -45,25 +45,29 @@ async function main() {
   const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'fourthwall.json'), 'utf8'));
   const state = fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) : {};
 
-  // 1. Find the shirt template.
+  // 1. Find the shirt template. The list comes in pages; "total" says how many there are.
   const want = config.template.toLowerCase().split(/\s+/);
   let templates = [];
-  for (let page = 0; page < 20; page++) {
+  const seen = new Set();
+  for (let page = 0; page < 60; page++) {
     const r = await api('GET', `/product-templates?page=${page}&size=100`);
-    if (!r.ok) { note('templates', { status: r.status, body: r.text }); break; }
+    if (!r.ok) { note('templates', { page, status: r.status, body: r.text }); break; }
     const items = listOf(r.json);
-    if (page === 0) note('templates-shape', { keys: Object.keys(r.json || {}), sample: JSON.stringify(items[0] || null).slice(0, 600) });
-    templates = templates.concat(items);
-    const p = r.json && (r.json.paging || r.json.page || {});
-    const hasNext = p && (p.hasNextPage === true || (typeof p.totalPages === 'number' && page + 1 < p.totalPages));
-    if (!items.length || !hasNext) break;
+    const fresh = items.filter(t => !seen.has(t.productId));
+    fresh.forEach(t => seen.add(t.productId));
+    templates = templates.concat(fresh);
+    if (!fresh.length || (r.json.total && templates.length >= r.json.total)) break;
   }
-  const label = t => [t.name, t.title, t.brand, t.model, t.sku].filter(Boolean).join(' ');
-  const matches = templates.filter(t => want.every(w => label(t).toLowerCase().includes(w)));
-  note('templates', { total: templates.length, matches: matches.map(t => ({ id: t.id, label: label(t) })),
-    tees: templates.filter(t => /gildan/i.test(label(t))).map(t => ({ id: t.id, label: label(t) })).slice(0, 40) });
-  const template = config.templateId ? { id: config.templateId } : (matches.length === 1 ? matches[0] : null);
-  if (!template) { note('stop', { reason: 'Could not pick exactly one template. Set templateId in fourthwall.json.' }); saveLog(); process.exit(matches.length ? 1 : 1); }
+  const label = t => [t.name, t.brand, t.productionMethod].filter(Boolean).join(' | ');
+  let matches = templates.filter(t => want.every(w => (t.name || '').toLowerCase().includes(w)));
+  const printed = matches.filter(t => t.productionMethod !== 'EMBROIDERY');
+  if (printed.length) matches = printed;
+  note('templates', { total: templates.length,
+    matches: matches.map(t => ({ id: t.productId, label: label(t), base: t.basePrice && t.basePrice.amount })),
+    gildanTees: templates.filter(t => /gildan/i.test(t.name || '') && /tee|t-shirt/i.test(t.name || ''))
+      .map(t => ({ id: t.productId, label: label(t), base: t.basePrice && t.basePrice.amount })) });
+  const template = config.templateId ? { id: config.templateId } : (matches.length === 1 ? { id: matches[0].productId } : null);
+  if (!template) { note('stop', { reason: 'Could not pick exactly one template. Set templateId in fourthwall.json.' }); saveLog(); process.exit(1); }
 
   // 2. Create each shirt that is not in the state file yet.
   let failed = false;

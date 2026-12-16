@@ -10,7 +10,7 @@ const PRODUCTS = [
     priceBySize: { "2XL": 26.99, "3XL": 28.99 },
     emoji: "🌮",
     image: "images/fw/taco_a-0.webp",
-    images: ["images/fw/taco_a-0.webp", "images/fw/taco_a-1.webp"],
+    images: ["images/fw/taco_a-0.webp", "images/fw/taco_a-m1.webp", "images/fw/taco_a-m2.webp", "images/fw/taco_a-1.webp"],
     description: "Norwegian for 'I love tacos'. One half of a matching pair. Works alone, works a lot better next to shirt B.",
     variants: {
       White: { S: "16f15074-0305-41d5-ad29-65a5996ea6a1", M: "480343fc-d183-43ad-9b28-99da3c2df647", L: "c7d23df2-36a2-4d2f-aa14-5e2a517ed65f", XL: "b85e160f-0f24-4474-93b3-c5e59afdbe34", "2XL": "717807b8-b887-4afa-a788-f1beb854915d", "3XL": "5513799a-c157-4945-8b22-42318ec4617f" }
@@ -42,7 +42,7 @@ const PRODUCTS = [
     priceBySize: { "2XL": 26.99, "3XL": 28.99 },
     emoji: "☀️",
     image: "images/fw/summer_a-0.webp",
-    images: ["images/fw/summer_a-0.webp", "images/fw/summer_a-1.webp"],
+    images: ["images/fw/summer_a-0.webp", "images/fw/summer_a-m1.webp", "images/fw/summer_a-m2.webp", "images/fw/summer_a-1.webp"],
     description: "A perfectly innocent wish. One half of a matching pair, and it only gets funny next to shirt B.",
     variants: {
       White: { S: "ab962217-da0d-4ffa-ae93-6555bad4267d", M: "4fb86734-273b-4fa9-b028-06e26069bcb2", L: "45f9b29c-d05e-4944-8c98-4c7bb47151f2", XL: "bbd9ad22-1fd6-4eb6-b00f-88ebba1495e3", "2XL": "e4617215-cf28-43ae-8854-fda694f2d699", "3XL": "10a45418-f18a-47a0-80a1-6da3f90a94f6" }
@@ -57,7 +57,7 @@ const PRODUCTS = [
     priceBySize: { "2XL": 27.00, "3XL": 29.00 },
     emoji: "☀️",
     image: "images/fw/summer_b-0.webp",
-    images: ["images/fw/summer_b-0.webp", "images/fw/summer_b-1.webp"],
+    images: ["images/fw/summer_b-0.webp", "images/fw/summer_b-m1.webp", "images/fw/summer_b-m2.webp", "images/fw/summer_b-1.webp"],
     description: "The other half of the pair. Stand next to the person wearing shirt A.",
     variants: {
       White: { S: "8f8ea391-5d63-4413-8fac-360c6e6b8687", M: "dc3f4923-5e20-4e2b-a059-e10c01be0b34", L: "923bab04-cb66-4cab-a73e-5d18ad27863b", XL: "e7ef41a1-807d-452f-b12c-a154d2c86413", "2XL": "62069c67-d52e-454f-9bc5-27a50647cf65", "3XL": "87f22c9d-27fa-4fd0-8cbe-141109914edc" }
@@ -74,7 +74,7 @@ const PRODUCTS = [
     priceBySize: { "2XL": 26.99, "3XL": 28.99 },
     emoji: "👕",
     image: "images/fw/tap_a-0.webp",
-    images: ["images/fw/tap_a-0.webp", "images/fw/tap_a-1.webp"],
+    images: ["images/fw/tap_a-0.webp", "images/fw/tap_a-m1.webp", "images/fw/tap_a-m2.webp", "images/fw/tap_a-1.webp"],
     description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
     variants: {
       White: { S: "c678e128-e232-45c5-89a5-58b980abe3f9", M: "178b8ec2-bcfc-4b66-9734-d05294cc264d", L: "a079e66f-1296-4d97-86a7-196c7f4b1e2c", XL: "9499e7bb-56a7-4802-81df-4f3062eea83c", "2XL": "2f117e3d-a4b9-405b-af4e-25fa9241fcf8", "3XL": "ec85824d-ace2-428b-a287-308cf97b11e2" }
@@ -89,7 +89,7 @@ const PRODUCTS = [
     priceBySize: { "2XL": 27.00, "3XL": 29.00 },
     emoji: "👕",
     image: "images/fw/tap_b-0.webp",
-    images: ["images/fw/tap_b-0.webp", "images/fw/tap_b-1.webp"],
+    images: ["images/fw/tap_b-0.webp", "images/fw/tap_b-m1.webp", "images/fw/tap_b-m2.webp", "images/fw/tap_b-1.webp"],
     description: "The other half of the pair. Stand next to the mate wearing shirt A.",
     variants: {
       White: { S: "547fa60b-5e57-4a07-b416-01e09334b70f", M: "9467c903-99ab-409e-b6f8-081e008e1000", L: "4d5ff6be-199b-4860-841c-6a8fc044915b", XL: "aaeff11f-611f-4865-9dee-007f08477981", "2XL": "56eb736d-7bcf-4c53-8e37-1448af36a835", "3XL": "854082e4-9e09-4221-aa97-0db092d431c2" }
@@ -106,7 +106,7 @@ const PRODUCTS = [
     priceBySize: { "2XL": 26.99, "3XL": 28.99 },
     emoji: "👕",
     image: "images/fw/eat_a-0.webp",
-    images: ["images/fw/eat_a-0.webp", "images/fw/eat_a-1.webp"],
+    images: ["images/fw/eat_a-0.webp", "images/fw/eat_a-m1.webp", "images/fw/eat_a-m2.webp", "images/fw/eat_a-1.webp"],
     description: "A man who enjoys a good restaurant. One half of a matching pair with shirt B.",
     variants: {
       White: { S: "e78e77db-9c27-47a8-9d31-5962b361656d", M: "f1ed0365-d52d-4d4b-bd96-b76f637cbeda", L: "13d97136-db1a-482e-9bc8-516d82b2bb43", XL: "d955c6cf-9f85-467a-aa36-41fbde5643d0", "2XL": "9f11ade6-0ef8-4f6b-8fb9-8d442febd777", "3XL": "4d946bb7-fbf5-41a9-b380-26bcbaeeaffa" }
@@ -121,7 +121,7 @@ const PRODUCTS = [
     priceBySize: { "2XL": 27.00, "3XL": 29.00 },
     emoji: "👕",
     image: "images/fw/eat_b-0.webp",
-    images: ["images/fw/eat_b-0.webp", "images/fw/eat_b-1.webp"],
+    images: ["images/fw/eat_b-0.webp", "images/fw/eat_b-m1.webp", "images/fw/eat_b-m2.webp", "images/fw/eat_b-1.webp"],
     description: "The other half of the pair. Stand next to the mate wearing shirt A.",
     variants: {
       White: { S: "aea2ac0a-0722-4824-983a-bbac68ea4c64", M: "4becbab6-5881-476e-95be-91f68046a753", L: "d9ecddf2-2fba-485c-966b-494f7d6f511f", XL: "02b0564e-6616-4b96-bd63-860d60b7e1c3", "2XL": "3291d444-fb77-43ba-a321-493aa9ce22bd", "3XL": "2c88fa51-e658-4728-aac1-c95ceb347a3e" }
@@ -138,7 +138,7 @@ const PRODUCTS = [
     priceBySize: { "2XL": 26.99, "3XL": 28.99 },
     emoji: "👕",
     image: "images/fw/blow_a-0.webp",
-    images: ["images/fw/blow_a-0.webp", "images/fw/blow_a-1.webp"],
+    images: ["images/fw/blow_a-0.webp", "images/fw/blow_a-m1.webp", "images/fw/blow_a-m2.webp", "images/fw/blow_a-1.webp"],
     description: "Bad with a budget. One half of a matching pair, and it only gets funny next to shirt B.",
     variants: {
       White: { S: "49284a54-4fcb-4ef5-9e97-e479dfa9e1cf", M: "c3898cd5-9da8-4167-b064-29c67c1e9ace", L: "a91c0c28-8ae5-4273-a25b-48d2666c1b90", XL: "1380290b-e7e2-4985-b93c-44e71bda1013", "2XL": "d525e0ec-5c67-49a9-b8c9-ca2384961a68", "3XL": "11c0b6e1-eb89-492d-8d7e-6ee96d970d6a" }
@@ -153,7 +153,7 @@ const PRODUCTS = [
     priceBySize: { "2XL": 27.00, "3XL": 29.00 },
     emoji: "👕",
     image: "images/fw/blow_b-0.webp",
-    images: ["images/fw/blow_b-0.webp", "images/fw/blow_b-1.webp"],
+    images: ["images/fw/blow_b-0.webp", "images/fw/blow_b-m1.webp", "images/fw/blow_b-m2.webp", "images/fw/blow_b-1.webp"],
     description: "The other half of the pair. Stand next to the mate wearing shirt A.",
     variants: {
       White: { S: "aac51944-1674-461f-a91a-e136744792dc", M: "39d8062e-bbd4-46c4-8685-ecf142905df2", L: "58089d26-a85c-400e-af23-526c47a1bb75", XL: "f156b917-e398-4856-9669-36805c9bd1ca", "2XL": "ec091885-fc94-4cb3-bce5-5ace7bc1a28c", "3XL": "3fa509c2-2fe1-47b9-a331-4e4c39eb3077" }
@@ -170,7 +170,7 @@ const PRODUCTS = [
     priceBySize: { "2XL": 26.99, "3XL": 28.99 },
     emoji: "👕",
     image: "images/fw/screw_a-0.webp",
-    images: ["images/fw/screw_a-0.webp", "images/fw/screw_a-1.webp"],
+    images: ["images/fw/screw_a-0.webp", "images/fw/screw_a-m1.webp", "images/fw/screw_a-m2.webp", "images/fw/screw_a-1.webp"],
     description: "Not a serious person. One half of a matching pair with shirt B.",
     variants: {
       White: { S: "793e4998-f29a-477b-956c-142c86adb198", M: "34a4e7c4-cce2-4e03-8d99-7c4bee7cecd9", L: "d7aee289-6195-4dac-9e02-e136bcec3fca", XL: "6f5a5540-e98d-4998-8f3e-2aef596a3814", "2XL": "bb8461e9-5f2e-487e-aa92-32e467673f2d", "3XL": "f2761fe8-194b-42b4-bc93-1a3002a43e12" }
@@ -185,7 +185,7 @@ const PRODUCTS = [
     priceBySize: { "2XL": 27.00, "3XL": 29.00 },
     emoji: "👕",
     image: "images/fw/screw_b-0.webp",
-    images: ["images/fw/screw_b-0.webp", "images/fw/screw_b-1.webp"],
+    images: ["images/fw/screw_b-0.webp", "images/fw/screw_b-m1.webp", "images/fw/screw_b-m2.webp", "images/fw/screw_b-1.webp"],
     description: "The other half of the pair. Stand next to the mate wearing shirt A.",
     variants: {
       White: { S: "a9139873-9ff7-4dbc-bfa9-679bf8310208", M: "20aa2b17-822e-453a-b060-99a4e51f9785", L: "b4e0e11a-7630-4270-9f7e-17690fa0bcc1", XL: "47486083-6310-4dba-910d-9ad6cfde5adb", "2XL": "fe1bd932-4dca-4dc6-99af-d395dbe8309e", "3XL": "426276c9-1cab-4239-83bd-0302e9f0d57c" }

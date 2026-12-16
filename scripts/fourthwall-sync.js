@@ -156,21 +156,26 @@ async function main() {
     state[key].slug = got.json.slug;
     fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
   }
-  // Optional: fetch every photo Fourthwall has for one shirt, to see what is on offer.
-  if (config.photoProbe && state[config.photoProbe]) {
-    const got = await api('GET', '/products/' + state[config.photoProbe].productId);
+  // Fetch the chosen photos for every shirt (fourthwall.json "photos": positions in
+  // Fourthwall's own list, e.g. 0 front, 1 back, 4 and 6 on a model).
+  const wanted = config.photos || [];
+  const rawDir = path.join(ROOT, 'images', 'fw-raw');
+  fs.mkdirSync(rawDir, { recursive: true });
+  for (const key of Object.keys(state)) {
+    if (key.startsWith('_') || !wanted.length) continue;
+    if ((state[key].photos || []).join() === wanted.join()) continue;
+    const got = await api('GET', '/products/' + state[key].productId);
     const imgs = (got.json && got.json.images) || [];
-    note('photo-probe', { key: config.photoProbe, status: got.status, count: imgs.length,
-      meta: imgs.map((im, i) => [i, im.style, im.color, im.region, im.width, im.height].join(':')).join(' | ').slice(0, 900),
-      keys: JSON.stringify(Object.keys(got.json || {})).slice(0, 300) });
-    const dir = path.join(ROOT, 'images', 'fw-raw', 'probe');
-    fs.mkdirSync(dir, { recursive: true });
-    for (let i = 0; i < imgs.length && i < 20; i++) {
+    let ok = true;
+    for (const i of wanted) {
       try {
-        const r = await fetch(imgs[i].url);
-        if (r.ok) fs.writeFileSync(path.join(dir, `${config.photoProbe}-${i}.webp`), Buffer.from(await r.arrayBuffer()));
-      } catch (e) {}
+        const r = imgs[i] && await fetch(imgs[i].url);
+        if (r && r.ok) fs.writeFileSync(path.join(rawDir, `${key}-${i}.webp`), Buffer.from(await r.arrayBuffer()));
+        else ok = false;
+      } catch (e) { ok = false; }
     }
+    note('photos', { key, ok, available: imgs.length });
+    if (ok) { state[key].photos = wanted; fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n'); }
   }
 
   // 4. Retire old versions, but only when fourthwall.json says the shop has moved on.

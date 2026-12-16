@@ -101,5 +101,10 @@
   ],
   "placement": "FULL_REGION",
   "archiveRetired": true,
-  "photoProbe": "tap_a"
+  "photos": [
+    0,
+    1,
+    4,
+    6
+  ]
 }

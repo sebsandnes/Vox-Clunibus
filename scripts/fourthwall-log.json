@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-16T12:06:11.622Z",
+  "ranAt": "2026-12-16T16:37:32.879Z",
   "steps": [
     {
       "step": "templates",
@@ -125,74 +125,26 @@
       "reason": "already created"
     },
     {
+      "step": "created",
+      "key": "bedok_a",
+      "productId": "10a8b000-bff8-4e12-88a5-57e90c7f5941",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "bedok_b",
+      "productId": "75029972-78aa-4075-986f-854403682bd7",
+      "placement": "FULL_REGION"
+    },
+    {
       "step": "photos",
-      "key": "taco_b",
+      "key": "bedok_a",
       "ok": true,
       "available": 14
     },
     {
       "step": "photos",
-      "key": "taco_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "summer_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "summer_b",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "tap_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "tap_b",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "eat_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "eat_b",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "blow_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "blow_b",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "screw_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "screw_b",
+      "key": "bedok_b",
       "ok": true,
       "available": 14
     }

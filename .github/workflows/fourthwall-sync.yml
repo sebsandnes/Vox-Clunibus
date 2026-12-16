@@ -38,6 +38,7 @@ jobs:
           for f in scripts/fourthwall-state.json scripts/fourthwall-log.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
+          if [ -d images/fw ]; then git add images/fw; fi
           if git diff --cached --quiet; then
             echo "Nothing new to save."
           else

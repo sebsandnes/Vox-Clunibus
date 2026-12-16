@@ -57,6 +57,7 @@ const NB = {
   'Shipping {x} for one shirt.': 'Frakt {x} for én skjorte.', 'for both shirts': 'for begge skjortene', 'Free shipping on the pair': 'Gratis frakt på paret',
   'Each shirt is innocent on its own. The joke lands when the two stand side by side.': 'Hver skjorte er uskyldig alene. Vitsen kommer når de to står ved siden av hverandre.',
   'Pick a size for shirt 1 first!': 'Velg størrelse på skjorte 1 først!', 'Pick a size for shirt 2 first!': 'Velg størrelse på skjorte 2 først!',
+  'Delivery': 'Levering', 'Order today': 'Bestill i dag', 'Printed by': 'Trykket innen', 'Usually with you by': 'Vanligvis hos deg innen', 'More pairs': 'Flere par', 'Matching pairs': 'Parskjorter',
   'Previous picture': 'Forrige bilde', 'Next picture': 'Neste bilde',
   'Just this shirt': 'Bare denne skjorten', 'A good gift for a couple or two mates': 'En god gave til et par eller to kompiser',
   'Complete the pair': 'Fullfør paret', 'Add {name} and shipping is free': 'Legg til {name}, så er frakten gratis',

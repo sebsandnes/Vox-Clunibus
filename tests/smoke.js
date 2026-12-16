@@ -110,6 +110,9 @@ async function run() {
     if (order[0] !== a.image || order[1] !== b.image) fail(`${code} pair page from second shirt`, `shirts shown as ${order.join(', ')}`);
     await page.goto(`${base}product.html?id=${a.id}`, { waitUntil: 'load' });
     await page.waitForTimeout(900);
+    // Delivery dates are shown, and the other pairs are listed under the product.
+    if (await page.locator('.steps li').count() !== 3) fail(`${code} pair page`, 'delivery dates are missing');
+    if (await page.locator('#morePairs a').count() < 2) fail(`${code} pair page`, 'the other pairs are not listed');
     // The arrows move between the pictures.
     await page.locator('.gal-next').click();
     await page.waitForTimeout(700);

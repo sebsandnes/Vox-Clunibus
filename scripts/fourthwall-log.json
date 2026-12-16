@@ -1,11 +1,68 @@
 {
-  "ranAt": "2026-12-16T10:20:16.453Z",
+  "ranAt": "2026-12-16T10:21:13.944Z",
   "steps": [
     {
       "step": "templates",
-      "total": 25,
-      "matches": [],
-      "gildanTees": []
+      "total": 679,
+      "matches": [
+        {
+          "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
+          "base": 9.5
+        },
+        {
+          "id": "pro_e4677535402b4eeb81",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
+          "base": 9.5
+        }
+      ],
+      "gildanTees": [
+        {
+          "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
+          "base": 9.5
+        },
+        {
+          "id": "pro_O7Dd4-6JTUuq48NSUd3TMg",
+          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | DTG",
+          "base": 9.5
+        },
+        {
+          "id": "pro_e4677535402b4eeb81",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
+          "base": 9.5
+        },
+        {
+          "id": "pro_5786d059adeb42899b",
+          "label": "Gildan Lightweight Fashion Short Sleeve T-Shirt | Gildan | DTG",
+          "base": 14.95
+        },
+        {
+          "id": "pro_92081b33cf7042aebd",
+          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | EMBROIDERY",
+          "base": 12.48
+        },
+        {
+          "id": "pro_Evll-pjOShWJUUk8AW5cVw",
+          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | DTFX",
+          "base": 9.5
+        },
+        {
+          "id": "pro_8d6f583046aa433f93",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | EMBROIDERY",
+          "base": 12.48
+        },
+        {
+          "id": "pro_hsPrz9kkQKe1J-gbr_kGqA",
+          "label": "Gildan Women's Basic Softstyle T-Shirt | Gildan | DTFX",
+          "base": 9.25
+        },
+        {
+          "id": "pro_BimRc2bnSPGhw1mHQcRnIA",
+          "label": "Gildan Women's Basic Softstyle T-Shirt  | Gildan | DTG",
+          "base": 9.25
+        }
+      ]
     },
     {
       "step": "stop",

@@ -1,11 +1,46 @@
 {
   "template": "Gildan Heavyweight T-Shirt",
   "templateId": "pro_e4677535402b4eeb81",
-  "colors": ["White"],
-  "sizes": ["S", "M", "L", "XL", "2XL", "3XL"],
-  "baseCost": 9.50,
+  "colors": [
+    "White"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+  ],
+  "baseCost": 9.5,
   "products": [
-    { "key": "taco_b", "name": "Jeg elsker taco (B)", "design": "designs/taco_b_v2.png", "price": 19.99,
-      "description": "Two tacos. The other half of the pair with shirt A." }
+    {
+      "key": "taco_a",
+      "name": "Jeg elsker taco (A)",
+      "design": "designs/taco_a.png",
+      "price": 19.99,
+      "description": "Norwegian for I love tacos. One half of a matching pair with shirt B."
+    },
+    {
+      "key": "taco_b",
+      "name": "Jeg elsker taco (B)",
+      "design": "designs/taco_b_v2.png",
+      "price": 19.99,
+      "description": "Two tacos. The other half of the pair with shirt A."
+    },
+    {
+      "key": "summer_a",
+      "name": "I Wish Summer Lasted Longer (A)",
+      "design": "designs/summer_a.png",
+      "price": 19.99,
+      "description": "One half of a matching pair with shirt B."
+    },
+    {
+      "key": "summer_b",
+      "name": "I'm Summer (B)",
+      "design": "designs/summer_b.png",
+      "price": 19.99,
+      "description": "The other half of the pair with shirt A."
+    }
   ]
 }

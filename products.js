@@ -4,7 +4,7 @@ const PRODUCTS = [
     pair: "par_taco_b",
     name: "Jeg elsker taco (A)",
     pairName: "Jeg elsker taco",
-    pairBlurb: "Norwegian for I love tacos. One shirt says it. The other one is the tacos.",
+    pairBlurb: "Norwegian for I love tacos.",
     price: 27.99,
     pairPrice: 54.99,
     emoji: "🌮",

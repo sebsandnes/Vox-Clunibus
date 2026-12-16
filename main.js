@@ -20,11 +20,9 @@ function renderFeature() {
   el.innerHTML = `
     <div class="duo">
       <a class="duo-half duo-a" href="product.html?id=${a.id}#pair">
-        <span class="duo-line">One shirt says it.</span>
         <img src="${a.image}" alt="${a.name}" width="1000" height="1000">
       </a>
       <a class="duo-half duo-b" href="product.html?id=${b.id}#pair">
-        <span class="duo-line">The other one is it.</span>
         <img src="${b.image}" alt="${b.name}" width="1000" height="1000">
         <span class="duo-curtain" aria-hidden="true">Wait for it</span>
       </a>

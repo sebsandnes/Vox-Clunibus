@@ -41,6 +41,7 @@ const NB = {
   'Back to shop': 'Tilbake til butikken', 'Add to bag': 'Legg i handlekurven', 'Add both to bag': 'Legg begge i handlekurven',
   'Both shirts for {x} {tax}, with free shipping. Pick the size for {name}:': 'Begge skjortene for {x} {tax}, med gratis frakt. Velg størrelse på {name}:',
   'Free shipping': 'Gratis frakt', 'when you buy two shirts or more': 'når du kjøper to skjorter eller flere',
+  'Norwegian VAT is paid at checkout.': 'Norsk moms er betalt i kassen.', 'Nothing extra on delivery': 'Ingenting ekstra ved levering',
   'Printed in 2–5 business days, usually delivered within two weeks': 'Trykkes på 2–5 virkedager, leveres vanligvis innen to uker',
   '14 days to change your mind.': '14 dagers angrerett.', 'Secure checkout, run by Fourthwall': 'Trygg kasse, drevet av Fourthwall',
   'Product details': 'Om skjorten', 'Gildan 5000, 100% cotton, 180 g/m²': 'Gildan 5000, 100 % bomull, 180 g/m²',

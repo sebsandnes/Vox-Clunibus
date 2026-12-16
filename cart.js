@@ -5,7 +5,14 @@ let cart = [];
 if (typeof selectedSize === 'undefined') var selectedSize = null;
 if (typeof currentProduct === 'undefined') var currentProduct = null;
 
+// Counts a step on the way to a purchase as a page view in the visitor
+// statistics (no cookies, nothing about who the visitor is).
+function countStep(path) {
+  try { window.va && window.va('pageview', { path: path, route: path }); } catch (e) {}
+}
+
 function addToCart(product, size) {
+  countStep('/steg/lagt-i-handlekurv');
   const existing = cart.find(i => i.id === product.id && i.size === size);
   if (existing) { existing.qty += 1; }
   else { cart.push({ ...product, size, qty: 1 }); }
@@ -149,6 +156,7 @@ function startCheckout() {
   syncCart();
   if (cart.length === 0) { showToast(tr('Your bag is empty.')); return; }
   const products = cart.map(i => `${i.variantId}:${i.qty}`).join(',');
+  countStep('/steg/til-kassen');
   window.location.href = `${FW_CHECKOUT}/cart/checkout?products=${products}`;
 }
 

@@ -1,6 +1,39 @@
 // Variant ids are Fourthwall variant ids. They are sent to the Fourthwall checkout.
 const PRODUCTS = [
   {
+    id: "par_bedok_a",
+    pair: "par_bedok_b",
+    name: "Jeg strøk i Bedøk",
+    pairName: "Jeg strøk i Bedøk",
+    lang: "nb",
+    pairBlurb: "One failed the exam. The other got an A and has heard enough.",
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
+    emoji: "👕",
+    image: "images/fw/bedok_a-0.webp",
+    images: ["images/fw/bedok_a-0.webp", "images/fw/bedok_a-m1.webp", "images/fw/bedok_a-m2.webp", "images/fw/bedok_a-1.webp"],
+    description: "Norwegian for 'I failed business economics'. One half of a pair with shirt B, and it works alone too.",
+    variants: {
+      White: { S: "bebd1255-696f-49b7-a390-b2cc12bd5a68", M: "7b8e9d40-0c9b-48cb-8e06-7f8d1281fa09", L: "0dca6eb7-7878-414d-87f1-b70c925b73d6", XL: "38c0329e-845f-46ed-aece-5a727ecd625e", "2XL": "ef232919-8296-457b-8da5-401557126e6a", "3XL": "087c0c5d-6b9e-4b25-8699-295c19e429de" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_bedok_b",
+    pair: "par_bedok_a",
+    name: "Jeg fikk A i Bedøk",
+    price: 25.00,
+    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
+    emoji: "👕",
+    image: "images/fw/bedok_b-0.webp",
+    images: ["images/fw/bedok_b-0.webp", "images/fw/bedok_b-m1.webp", "images/fw/bedok_b-m2.webp", "images/fw/bedok_b-1.webp"],
+    description: "Norwegian for 'I got an A in business economics (stop whining)'. The other half of the pair with shirt A.",
+    variants: {
+      White: { S: "5103d721-fe5b-42b7-b180-65d1e631c2ee", M: "90941e7e-39ca-4033-8e9c-22aae093d829", L: "a988a670-9e7a-443b-ada4-1b5cb8c1082a", XL: "e643c164-4f59-4ab2-8b97-30048b38055b", "2XL": "e934432c-4637-4b9f-879a-b22a787b9625", "3XL": "5b033f1f-1f12-45dc-82a8-c41d36fe00f3" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
     id: "par_taco_a",
     pair: "par_taco_b",
     name: "Jeg elsker taco (A)",

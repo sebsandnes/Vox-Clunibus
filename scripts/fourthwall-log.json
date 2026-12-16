@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-16T11:22:56.524Z",
+  "ranAt": "2026-12-16T11:46:38.375Z",
   "steps": [
     {
       "step": "templates",
-      "total": 672,
+      "total": 680,
       "matches": [
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
@@ -65,9 +65,10 @@
       ]
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "taco_a",
-      "reason": "already created"
+      "productId": "59a090c2-f62c-437a-a65b-db09b7902340",
+      "placement": "FULL_REGION"
     },
     {
       "step": "skip",

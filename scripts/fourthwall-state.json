@@ -22,24 +22,25 @@
   },
   "taco_a": {
     "design": "designs/taco_a.png",
-    "productId": "878304cd-26e5-4c03-935e-52c9b1177e29",
+    "productId": "59a090c2-f62c-437a-a65b-db09b7902340",
     "name": "Jeg elsker taco (A)",
-    "price": 19.99,
+    "price": 24.99,
+    "placement": "FULL_REGION",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/c9541e4f-9f66-4637-b4a6-6e47c8c16ec1.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/3a857422-5e95-4b44-8dda-a0fbe4864671.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/d42929bb-8670-4f3d-879b-ee02e57f2ed1.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/c51a4fe4-8516-4ee0-891b-72fefe4514cc.webp"
     ],
     "variants": {
-      "S": "8d6ecfae-9bed-45b9-99a1-897b5efdd84f",
-      "M": "d0b749b8-6bdf-457e-9f85-1aaacc33d0f0",
-      "L": "0a0aa93f-161e-42ba-b676-b47098836c24",
-      "XL": "f9b048b6-a430-437d-88a0-2edc499a43f2",
-      "2XL": "dcaa03df-130a-4ad5-96fe-777c23eaae38",
-      "3XL": "03983070-294f-4cd6-8f88-d56ddc0c7fb5",
-      "4XL": "53b2b0aa-9fe4-4ff4-9959-f4015f8ad5e4",
-      "5XL": "b8ff9760-a0b9-450e-a70c-1e0c80b9257a"
+      "S": "16f15074-0305-41d5-ad29-65a5996ea6a1",
+      "M": "480343fc-d183-43ad-9b28-99da3c2df647",
+      "L": "c7d23df2-36a2-4d2f-aa14-5e2a517ed65f",
+      "XL": "b85e160f-0f24-4474-93b3-c5e59afdbe34",
+      "2XL": "717807b8-b887-4afa-a788-f1beb854915d",
+      "3XL": "5513799a-c157-4945-8b22-42318ec4617f",
+      "4XL": "339d02a3-e902-4118-9622-d96dd0305c5d",
+      "5XL": "fb0f2dca-00f6-4d21-985a-28c8ceb92dde"
     },
-    "slug": "jeg-elsker-taco-a"
+    "slug": "jeg-elsker-taco-a-2"
   },
   "summer_a": {
     "design": "designs/summer_a.png",
@@ -250,5 +251,8 @@
       "5XL": "1392ac9e-d376-4141-9b96-461c41fc6127"
     },
     "slug": "im-around-b"
-  }
+  },
+  "_retired": [
+    "878304cd-26e5-4c03-935e-52c9b1177e29"
+  ]
 }

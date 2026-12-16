@@ -3,7 +3,8 @@
 // Vercel adds the visitor's country to every request.
 // The storefront token is kept as the Vercel setting FW_STOREFRONT_TOKEN.
 const TOKEN = process.env.FW_STOREFRONT_TOKEN || '';
-const PROBE = 'jeg-elsker-taco-b'; // any product; only used to read the rate
+// Any product will do; it is only used to read the rate. The address comes from the sync record.
+const PROBE = require('../scripts/fourthwall-state.json').taco_b.slug;
 
 // vat: only set for countries where the checkout has been checked by hand.
 // shippingUsd: shipping for one shirt, read from Fourthwall on 16 Dec 2026.

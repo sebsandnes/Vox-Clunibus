@@ -77,6 +77,8 @@ function renderProducts() {
     document.querySelectorAll('a[href="singles.html"]').forEach(a => a.remove());
     return;
   }
+  const shopSec = grid.closest('section');
+  if (shopSec && shopSec.id === 'shop') shopSec.hidden = false;
   if (grid.dataset.limit) list = list.slice(0, Number(grid.dataset.limit));
   grid.innerHTML = list.map((p, i) => `
     <a class="product-card" href="product.html?id=${p.id}">

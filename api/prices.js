@@ -40,8 +40,10 @@ module.exports = async function handler(req, res) {
     }
   } catch (e) {
     // Fall back to plain dollars. The checkout is always the final word.
+    // The reason is included so a failed lookup can be diagnosed, and is not cached.
+    out.error = String(e && e.message || e).slice(0, 80);
   }
-  res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
+  res.setHeader('Cache-Control', out.error ? 'no-store' : 'public, s-maxage=1800, stale-while-revalidate=86400');
   res.setHeader('Vary', 'x-vercel-ip-country');
   res.status(200).json(out);
 };

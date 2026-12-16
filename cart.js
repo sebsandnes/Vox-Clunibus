@@ -102,11 +102,27 @@ function renderCart() {
     linesEl.innerHTML = `
       <div><span>${tr('Shirts')}${taxIncluded() ? ', ' + tr('incl. VAT') : ''}</span><span>${fmt(subtotal)}</span></div>
       <div><span>${tr('Shipping')}</span><span>${ship || tr('Shown at checkout')}</span></div>
-      ${free ? '' : `<div><span></span><span>${tr('Add a second shirt and shipping is free')}</span></div>`}
+      ${free ? '' : (pairOffer() || `<div><span></span><span>${tr('Add a second shirt and shipping is free')}</span></div>`)}
       ${taxIncluded() ? '' : `<div><span>${tr('Tax')}</span><span>${tr('Added at checkout')}</span></div>`}`;
   }
   const shipUsd = free ? 0 : (PRICING.shippingUsd || 0);
   totalEl.textContent = (free || PRICING.shippingUsd != null ? '' : tr('from') + ' ') + fmt(subtotal + shipUsd);
+}
+
+// When the bag holds one half of a pair, point to the other half.
+function pairOffer() {
+  if (typeof PRODUCTS === 'undefined') return '';
+  for (const item of cart) {
+    const p = PRODUCTS.find(x => x.id === item.id);
+    const other = p && p.pair && PRODUCTS.find(x => x.id === p.pair && !x.hidden);
+    if (other && !cart.some(i => i.id === other.id)) {
+      return `<a class="cart-pair" href="product.html?id=${other.id}">
+        <img src="${other.image}" alt="">
+        <span><strong>${tr('Complete the pair')}</strong>${tr('Add {name} and shipping is free', { name: other.name })}</span>
+      </a>`;
+    }
+  }
+  return '';
 }
 
 function openCart() {

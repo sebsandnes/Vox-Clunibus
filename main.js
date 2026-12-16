@@ -8,8 +8,13 @@ function money(n) { return fmt(n); }
 // Products marked hidden are not sold right now.
 const SHOWN = PRODUCTS.filter(p => !p.hidden);
 // A pair is listed once, through the shirt that carries pairName.
-const PAIRS = SHOWN.filter(p => p.pair && p.pairName)
+let PAIRS = SHOWN.filter(p => p.pair && p.pairName)
   .map(a => [a, SHOWN.find(p => p.id === a.pair)]).filter(x => x[1]);
+// A pair written in Norwegian opens the page for Norwegian visitors only.
+function orderPairs() {
+  if (PRICING.country === 'NO') return;
+  PAIRS = PAIRS.filter(x => x[0].lang !== 'nb').concat(PAIRS.filter(x => x[0].lang === 'nb'));
+}
 
 // The first pair opens the page: one half says it, the other half is held
 // back behind a red curtain for a moment, then shown.
@@ -93,6 +98,7 @@ function renderProducts() {
 }
 
 whenPricing(() => {
+  orderPairs();
   renderFeature();
   renderPairs();
   renderProducts();

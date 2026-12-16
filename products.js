@@ -5,6 +5,7 @@ const PRODUCTS = [
     pair: "par_taco_b",
     name: "Jeg elsker taco (A)",
     pairName: "Jeg elsker taco",
+    lang: "nb",
     pairBlurb: "Norwegian for I love tacos.",
     price: 24.99,
     priceBySize: { "2XL": 26.99, "3XL": 28.99 },

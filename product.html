@@ -8,7 +8,7 @@
   <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261216t" />
+  <link rel="stylesheet" href="style.css?v=20261216u" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -248,8 +248,10 @@
     .pair-box-head strong { font-size: 24px; font-stretch: 80%; font-weight: 800; letter-spacing: -0.02em; }
     .pair-box-head span { font-size: 15px; color: #333; }
     .pair-box-head .pair-thumb { border: 0; }
-    .pair-box .product-page-add { background: var(--black); box-shadow: 5px 5px 0 var(--accent); margin-bottom: 4px; }
-    .pair-box .product-page-add:hover { background: var(--black); box-shadow: 3px 3px 0 var(--accent); }
+    .pair-box .product-page-add { margin-bottom: 4px; }
+    .product-page-add.is-second { background: var(--white); color: var(--black); box-shadow: none; margin-top: 16px; font-size: 15px; padding-top: 12px; padding-bottom: 12px; }
+    .product-page-add.is-second:hover { background: var(--tile); transform: none; box-shadow: none; }
+    .pair-box { margin-top: 6px; }
     .buy-facts { border-top: 2px solid var(--black); }
     .buy-facts li { font-size: 15px; color: #222; }
     .product-page-details, .size-guide { border-top: 2px solid var(--black); }
@@ -317,10 +319,10 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20261216t"></script>
-  <script src="i18n.js?v=20261216t"></script>
-  <script src="cart.js?v=20261216t"></script>
-  <script src="products.js?v=20261216t"></script>
+  <script src="pricing.js?v=20261216u"></script>
+  <script src="i18n.js?v=20261216u"></script>
+  <script src="cart.js?v=20261216u"></script>
+  <script src="products.js?v=20261216u"></script>
   <script>
     let activeImg = 0;
 
@@ -385,8 +387,10 @@
             </div>
             <div class="pair-sizes">${Object.keys(partner.variants[partner.defaultColor]).map(s =>
               `<button class="size-btn" onclick="selectPairSize('${s}', this)">${s}</button>`).join('')}</div>
-            <button class="product-page-add" onclick="addPairToCart()">${tr('Add both to bag')}</button>
+            <button class="product-page-add" onclick="addPairToCart()">${tr('Add both to bag')} · ${fmt(pairTotal)}</button>
           </div>` : '';
+      // With a pair on offer the pair is the main button and the single shirt the quiet one.
+      const singleBtn = `<button class="product-page-add${partner ? ' is-second' : ''}" onclick="addToCartFromPage()">${partner ? tr('Just this shirt') : tr('Add to bag')} · ${fmt(p.price)}</button>`;
 
       document.getElementById('productPage').innerHTML = `
         <div class="product-page-gallery">
@@ -403,11 +407,12 @@
           <span class="product-page-label">${tr('Size')}</span>
           <div class="product-page-sizes">${sizeButtons}</div>
 
-          <button class="product-page-add" onclick="addToCartFromPage()">${tr('Add to bag')}</button>
           ${pairHTML}
+          ${singleBtn}
           <ul class="buy-facts">
+            ${partner ? `<li>${tr('A good gift for a couple or two mates')}</li>` : ''}
             <li><strong>${tr('Free shipping')}</strong> ${tr('when you buy two shirts or more')}</li>
-            <li>${tr('Printed in 2–5 business days, usually delivered within 5–11 days')}</li>
+            <li>${tr('Printed in 2–5 business days, usually delivered within two weeks')}</li>
             <li>${tr('14 days to change your mind.')} <a href="returns.html">${tr('Returns')}</a></li>
             <li>${tr('Secure checkout, run by Fourthwall')}</li>
           </ul>
@@ -489,20 +494,28 @@
 
     // Mobile: keep a buy button in reach once the main one has scrolled away.
     function stickyAdd() {
+      const partner = PRODUCTS.find(x => x.id === currentProduct.pair && !x.hidden);
       if (!selectedSize) {
         document.querySelector('.product-page-sizes').scrollIntoView({ behavior: 'smooth', block: 'center' });
         showToast(tr('Please select a size!'));
         return;
       }
-      addToCartFromPage();
+      if (partner && !selectedPairSize) {
+        document.getElementById('pair').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(tr('Pick a size for the second shirt too!'));
+        return;
+      }
+      if (partner) addPairToCart(); else addToCartFromPage();
     }
 
     function setupSticky() {
       const bar = document.getElementById('stickyBuy');
       const mainBtn = document.querySelector('.product-page-add');
       if (!bar || !mainBtn || !('IntersectionObserver' in window)) return;
-      document.getElementById('stickyName').textContent = currentProduct.name;
-      document.getElementById('stickyPrice').textContent = fmt(currentProduct.price);
+      const partner = PRODUCTS.find(x => x.id === currentProduct.pair && !x.hidden);
+      document.getElementById('stickyName').textContent = partner ? tr('Get the pair') : currentProduct.name;
+      document.getElementById('stickyPrice').textContent = fmt(currentProduct.price + (partner ? partner.price : 0));
+      bar.querySelector('button').textContent = partner ? tr('Add both to bag') : tr('Add to bag');
       new IntersectionObserver(entries => {
         const e = entries[0];
         bar.classList.toggle('show', !e.isIntersecting);
@@ -519,6 +532,6 @@
       }
     });
   </script>
-  <script src="cookie-banner.js?v=20261216t"></script>
+  <script src="cookie-banner.js?v=20261216u"></script>
 </body>
 </html>

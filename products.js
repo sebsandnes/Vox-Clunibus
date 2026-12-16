@@ -1,11 +1,18 @@
 const PRODUCTS = [
   {
     id: "par_taco_a",
+    pair: "par_taco_b",
     name: "Jeg elsker taco (A)",
+    pairName: "Jeg elsker taco",
+    pairBlurb: "Norwegian for I love tacos. One shirt says it. The other one is the tacos.",
     price: 27.99,
     emoji: "🌮",
-    image: "images/par-taco-a.png",
-    images: ["images/par-taco-a.png"],
+    image: "images/mockups/par_taco_a-00-main.jpg",
+    images: [
+      "images/mockups/par_taco_a-00-main.jpg",
+      "images/mockups/par_taco_a-01-front.jpg",
+      "images/mockups/par_taco_a-02-back.jpg"
+    ],
     description: "Norwegian for 'I love tacos'. One half of a matching pair. Works alone, works a lot better next to shirt B.",
     printful: { blank: 12, color: "White", design: "designs/taco_a.png" },
     variants: {
@@ -15,13 +22,18 @@ const PRODUCTS = [
   },
   {
     id: "par_taco_b",
+    pair: "par_taco_a",
     name: "Jeg elsker taco (B)",
     price: 27.99,
     emoji: "🌮",
-    image: "images/par-taco-b.png",
-    images: ["images/par-taco-b.png"],
+    image: "images/mockups/par_taco_b-00-main.jpg",
+    images: [
+      "images/mockups/par_taco_b-00-main.jpg",
+      "images/mockups/par_taco_b-01-front.jpg",
+      "images/mockups/par_taco_b-02-back.jpg"
+    ],
     description: "Two tacos. That is the whole shirt. The other half of the pair with shirt A.",
-    printful: { blank: 12, color: "White", design: "designs/taco_b.png" },
+    printful: { blank: 12, color: "White", design: "designs/taco_b_v2.png" },
     variants: {
       White: { S: "par_taco_b_S", M: "par_taco_b_M", L: "par_taco_b_L", XL: "par_taco_b_XL", "2XL": "par_taco_b_2XL", "3XL": "par_taco_b_3XL" }
     },
@@ -32,12 +44,12 @@ const PRODUCTS = [
     name: "It's Not a Chair, It's a Throne",
     price: 27.99,
     emoji: "🪑",
-    image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffad82eb276.png",
+    image: "images/p/black-front-69ffad82eb276.webp",
     images: [
-      "images/unisex-basic-softstyle-t-shirt-black-front-6a008e6220ec0.png",
-      "images/unisex-basic-softstyle-t-shirt-black-left-front-6a008e622110c.png",
-      "images/unisex-basic-softstyle-t-shirt-black-front-and-back-6a008e6221352.png",
-      "images/unisex-basic-softstyle-t-shirt-black-back-6a008e6220a44.png"
+      "images/p/black-front-6a008e6220ec0.webp",
+      "images/p/black-left-front-6a008e622110c.webp",
+      "images/p/black-front-and-back-6a008e6221352.webp",
+      "images/p/black-back-6a008e6220a44.webp"
     ],
     description: "You sit differently when you know the truth. This isn't furniture — it's a statement of power. Wear it. Own it. Never explain it.",
     variants: {
@@ -53,12 +65,12 @@ const PRODUCTS = [
     name: "Born to Rot, Forced to Work",
     price: 27.99,
     emoji: "💀",
-    image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffae86211c1.png",
+    image: "images/p/black-front-69ffae86211c1.webp",
     images: [
-      "images/unisex-basic-softstyle-t-shirt-black-front-6a008eff6f6f3.png",
-      "images/unisex-basic-softstyle-t-shirt-black-left-front-6a008eff6f924.png",
-      "images/unisex-basic-softstyle-t-shirt-black-front-and-back-6a008eff6fb2d.png",
-      "images/unisex-basic-softstyle-t-shirt-black-back-6a008eff6f2e1.png"
+      "images/p/black-front-6a008eff6f6f3.webp",
+      "images/p/black-left-front-6a008eff6f924.webp",
+      "images/p/black-front-and-back-6a008eff6fb2d.webp",
+      "images/p/black-back-6a008eff6f2e1.webp"
     ],
     description: "You didn't choose this life. This life chose you, handed you an alarm clock, and said 'good luck'. At least your shirt gets it.",
     variants: {
@@ -74,12 +86,12 @@ const PRODUCTS = [
     name: "I Support LGBTQ",
     price: 27.99,
     emoji: "🌈",
-    image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffacd6ece9e.png",
+    image: "images/p/black-front-69ffacd6ece9e.webp",
     images: [
-      "images/unisex-basic-softstyle-t-shirt-black-front-6a008edea0bbc.png",
-      "images/unisex-basic-softstyle-t-shirt-black-left-front-6a008edea10e9.png",
-      "images/unisex-basic-softstyle-t-shirt-black-front-and-back-6a008edea169f.png",
-      "images/unisex-basic-softstyle-t-shirt-black-back-6a008edea0447.png"
+      "images/p/black-front-6a008edea0bbc.webp",
+      "images/p/black-left-front-6a008edea10e9.webp",
+      "images/p/black-front-and-back-6a008edea169f.webp",
+      "images/p/black-back-6a008edea0447.webp"
     ],
     description: "Lips. Giant-Ass. Boobs. Toes. Quickie. You thought it was something else, didn't you? Wear it and watch people do a double take.",
     variants: {
@@ -95,12 +107,12 @@ const PRODUCTS = [
     name: "I Support ADHD",
     price: 27.99,
     emoji: "🧠",
-    image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffada906fa2.png",
+    image: "images/p/black-front-69ffada906fa2.webp",
     images: [
-      "images/unisex-basic-softstyle-t-shirt-black-front-6a008e105cedc.png",
-      "images/unisex-basic-softstyle-t-shirt-black-left-front-6a008e105d4a9.png",
-      "images/unisex-basic-softstyle-t-shirt-black-front-and-back-6a008e105da3e.png",
-      "images/unisex-basic-softstyle-t-shirt-black-back-6a008e105c65f.png"
+      "images/p/black-front-6a008e105cedc.webp",
+      "images/p/black-left-front-6a008e105d4a9.webp",
+      "images/p/black-front-and-back-6a008e105da3e.webp",
+      "images/p/black-back-6a008e105c65f.webp"
     ],
     description: "Alcohol. Drugs. Horrible Sleep. Doomscrolling. Wait — you thought this was about something else? Either way, same energy.",
     variants: {
@@ -116,12 +128,12 @@ const PRODUCTS = [
     name: "Always on Some Bullshit",
     price: 27.99,
     emoji: "💩",
-    image: "images/unisex-basic-softstyle-t-shirt-black-front-6a018ed977728.png",
+    image: "images/p/black-front-6a018ed977728.webp",
     images: [
-      "images/unisex-basic-softstyle-t-shirt-black-front-6a018ed977728.png",
-      "images/unisex-basic-softstyle-t-shirt-black-front-6a018eadd8235.png",
-      "images/unisex-basic-softstyle-t-shirt-black-left-front-6a018eadd856b.png",
-      "images/unisex-basic-softstyle-t-shirt-black-front-and-back-6a018eadd878c.png"
+      "images/p/black-front-6a018ed977728.webp",
+      "images/p/black-front-6a018eadd8235.webp",
+      "images/p/black-left-front-6a018eadd856b.webp",
+      "images/p/black-front-and-back-6a018eadd878c.webp"
     ],
     description: "Not a phase. Not a bad week. A lifestyle. Professionally, chronically, spiritually — always on some bullshit.",
     variants: {
@@ -137,12 +149,12 @@ const PRODUCTS = [
     name: "AI Took My Job",
     price: 27.99,
     emoji: "🤖",
-    image: "images/unisex-basic-softstyle-t-shirt-black-front-69ffadeab8075.png",
+    image: "images/p/black-front-69ffadeab8075.webp",
     images: [
-      "images/unisex-basic-softstyle-t-shirt-black-front-6a008cafc60e4.png",
-      "images/unisex-basic-softstyle-t-shirt-black-left-front-6a008cafc6698.png",
-      "images/unisex-basic-softstyle-t-shirt-black-front-and-back-6a008cafc6c54.png",
-      "images/unisex-basic-softstyle-t-shirt-black-back-6a008cafc59aa.png"
+      "images/p/black-front-6a008cafc60e4.webp",
+      "images/p/black-left-front-6a008cafc6698.webp",
+      "images/p/black-front-and-back-6a008cafc6c54.webp",
+      "images/p/black-back-6a008cafc59aa.webp"
     ],
     description: "It happened fast. One day you had a career, the next day a chatbot does it better and charges less. Wear your grief with dignity.",
     soldOutSizes: ["3XL"],

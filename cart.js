@@ -1,4 +1,5 @@
 const FREE_SHIPPING_THRESHOLD = 55;
+const SHIPPING_PRICE = 5.99;
 
 let cart = [];
 if (typeof selectedSize === 'undefined') var selectedSize = null;
@@ -65,14 +66,14 @@ function renderShippingProgress() {
   if (remaining <= 0) {
     return `
       <div class="shipping-progress">
-        <p class="shipping-progress-msg">🎉 You've unlocked free shipping!</p>
+        <p class="shipping-progress-msg">You get <strong>free shipping</strong></p>
         <div class="shipping-progress-bar"><div class="shipping-progress-fill" style="width:100%"></div></div>
       </div>`;
   }
 
   return `
     <div class="shipping-progress">
-      <p class="shipping-progress-msg">Add <strong>$${remaining.toFixed(2)}</strong> more for free shipping</p>
+      <p class="shipping-progress-msg">Add one more shirt and shipping is <strong>free</strong></p>
       <div class="shipping-progress-bar"><div class="shipping-progress-fill" style="width:${pct}%"></div></div>
     </div>`;
 }
@@ -82,15 +83,18 @@ function renderCart() {
   const container = document.getElementById('cartItems');
   const totalEl = document.getElementById('cartTotal');
 
+  const linesEl = document.getElementById('cartLines');
+
   if (cart.length === 0) {
     container.innerHTML = `<p class="cart-empty">Your bag is empty.</p>`;
     totalEl.textContent = '$0.00';
+    if (linesEl) linesEl.innerHTML = '';
     return;
   }
 
   const itemsHTML = cart.map((item, i) => `
     <div class="cart-item">
-      <div class="cart-item-img">${item.image ? `<img src="${item.image}" style="width:100%;height:100%;object-fit:cover;">` : item.emoji}</div>
+      <div class="cart-item-img">${item.image ? `<img src="${item.image.indexOf('images/p/') === 0 ? item.image.replace('.webp', '-s.webp') : item.image}" alt="" style="width:100%;height:100%;object-fit:cover;">` : item.emoji}</div>
       <div class="cart-item-info">
         <div class="cart-item-name">${item.name}</div>
         <div class="cart-item-size">Size: ${item.size} · Qty: ${item.qty}</div>
@@ -101,12 +105,21 @@ function renderCart() {
           }
         </div>
       </div>
-      <button class="cart-item-remove" onclick="removeFromCart(${i})">×</button>
+      <button class="cart-item-remove" onclick="removeFromCart(${i})" aria-label="Remove ${item.name}">×</button>
     </div>
   `).join('');
 
   container.innerHTML = itemsHTML + renderShippingProgress();
-  totalEl.textContent = '$' + getCartTotal().toFixed(2);
+
+  // Show the full cost before checkout: shirts, shipping and the sum.
+  const subtotal = getCartTotal();
+  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_PRICE;
+  if (linesEl) {
+    linesEl.innerHTML = `
+      <div><span>Shirts</span><span>$${subtotal.toFixed(2)}</span></div>
+      <div><span>Shipping</span><span>${shipping === 0 ? 'Free' : '$' + shipping.toFixed(2)}</span></div>`;
+  }
+  totalEl.textContent = '$' + (subtotal + shipping).toFixed(2);
 }
 
 function openCart() {

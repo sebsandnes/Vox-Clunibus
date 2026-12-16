@@ -49,8 +49,9 @@ async function main() {
   const want = config.template.toLowerCase().split(/\s+/);
   let templates = [];
   const seen = new Set();
-  for (let page = 0; page < 60; page++) {
-    const r = await api('GET', `/product-templates?page=${page}&size=100`);
+  // 25 per page; page 1 is the bare address, later pages are /page/N.
+  for (let page = 1; page < 80; page++) {
+    const r = await api('GET', page === 1 ? '/product-templates' : `/product-templates/page/${page}`);
     if (!r.ok) { note('templates', { page, status: r.status, body: r.text }); break; }
     const items = listOf(r.json);
     const fresh = items.filter(t => !seen.has(t.productId));
@@ -64,7 +65,7 @@ async function main() {
   if (printed.length) matches = printed;
   note('templates', { total: templates.length,
     matches: matches.map(t => ({ id: t.productId, label: label(t), base: t.basePrice && t.basePrice.amount })),
-    gildanTees: templates.filter(t => /gildan/i.test(t.name || '') && /tee|t-shirt/i.test(t.name || ''))
+    gildanTees: templates.filter(t => /gildan/i.test(t.name || '') && /t-shirts/i.test(t.category || ''))
       .map(t => ({ id: t.productId, label: label(t), base: t.basePrice && t.basePrice.amount })) });
   const template = config.templateId ? { id: config.templateId } : (matches.length === 1 ? { id: matches[0].productId } : null);
   if (!template) { note('stop', { reason: 'Could not pick exactly one template. Set templateId in fourthwall.json.' }); saveLog(); process.exit(1); }

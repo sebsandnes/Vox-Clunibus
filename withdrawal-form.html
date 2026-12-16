@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Right of Withdrawal — Voxclunibus</title>
-  <link rel="stylesheet" href="style.css?v=20261216v" />
+  <link rel="stylesheet" href="style.css?v=20261216w" />
   <style>
     .withdrawal-form {
       max-width: 640px;
@@ -112,51 +112,51 @@
   </header>
 
   <div class="withdrawal-form">
-    <h1>Right of Withdrawal</h1>
-    <p class="updated">Standard withdrawal form — EU/EEA Consumer Rights Directive</p>
+    <h1 data-nb="Angrerett">Right of Withdrawal</h1>
+    <p class="updated" data-nb="Standard angreskjema etter angrerettloven og EUs forbrukerrettighetsdirektiv">Standard withdrawal form — EU/EEA Consumer Rights Directive</p>
 
-    <p>To exercise your right of withdrawal, please complete and submit this form within <strong>14 days</strong> of receiving your order. We will confirm receipt by email and process your refund within 14 days of receiving the returned item.</p>
+    <p data-nb="Vil du bruke angreretten, fyller du ut og sender dette skjemaet innen <strong>14 dager</strong> etter at du mottok bestillingen. Vi bekrefter mottak på e-post. Refusjonen betales innen 14 dager etter at vi har mottatt meldingen din, men vi kan vente til varen er kommet frem, eller til du har dokumentert at den er sendt.">To exercise your right of withdrawal, please complete and submit this form within <strong>14 days</strong> of receiving your order. We will confirm receipt by email. The refund is paid within 14 days of us receiving your notice, though we may wait until the item has arrived or you have shown that you sent it.</p>
 
     <hr class="form-divider">
 
-    <p><strong>To:</strong> Voxclunibus, support@voxclunibus.com</p>
+    <p data-nb="<strong>Til:</strong> Voxclunibus, support@voxclunibus.com"><strong>To:</strong> Voxclunibus, support@voxclunibus.com</p>
 
     <div class="form-group">
-      <label>Your full name</label>
-      <input type="text" id="wf-name" placeholder="Full name" />
+      <label data-nb="Fullt navn">Your full name</label>
+      <input type="text" id="wf-name" placeholder="Full name" data-nb-placeholder="Fullt navn" />
     </div>
     <div class="form-group">
-      <label>Your email address</label>
-      <input type="email" id="wf-email" placeholder="email@example.com" />
+      <label data-nb="E-postadresse">Your email address</label>
+      <input type="email" id="wf-email" placeholder="email@example.com" data-nb-placeholder="epost@eksempel.no" />
     </div>
     <div class="form-group">
-      <label>Order number</label>
-      <input type="text" id="wf-order" placeholder="e.g. cs_live_..." />
+      <label data-nb="Ordrenummer">Order number</label>
+      <input type="text" id="wf-order" placeholder="From your order confirmation email" data-nb-placeholder="Står i ordrebekreftelsen på e-post" />
     </div>
     <div class="form-group">
-      <label>Product(s) to return</label>
-      <input type="text" id="wf-product" placeholder="e.g. Born to Rot, Forced to Work — Size M" />
+      <label data-nb="Vare(r) som returneres">Product(s) to return</label>
+      <input type="text" id="wf-product" placeholder="e.g. I'm Money, size M" data-nb-placeholder="f.eks. I'm Money, størrelse M" />
     </div>
     <div class="form-group">
-      <label>Date order was received</label>
+      <label data-nb="Dato bestillingen ble mottatt">Date order was received</label>
       <input type="date" id="wf-date" />
     </div>
     <div class="form-group">
-      <label>Reason (optional)</label>
-      <textarea id="wf-reason" placeholder="You are not required to give a reason."></textarea>
+      <label data-nb="Årsak (valgfritt)">Reason (optional)</label>
+      <textarea id="wf-reason" placeholder="You are not required to give a reason." data-nb-placeholder="Du trenger ikke oppgi noen grunn."></textarea>
     </div>
 
-    <p style="font-size:13px;color:var(--gray);">I hereby give notice that I withdraw from my contract of sale of the above goods.</p>
+    <p style="font-size:13px;color:var(--gray);" data-nb="Jeg melder med dette at jeg går fra avtalen om kjøp av varene over.">I hereby give notice that I withdraw from my contract of sale of the above goods.</p>
 
-    <button class="form-submit" onclick="submitWithdrawal()">Submit withdrawal form</button>
-    <p class="form-note">The button opens a ready-written email. We confirm receipt within 1–2 business days of getting it.</p>
+    <button class="form-submit" onclick="submitWithdrawal()" data-nb="Send angreskjema">Submit withdrawal form</button>
+    <p class="form-note" data-nb="Knappen åpner en ferdigskrevet e-post. Vi bekrefter mottak innen 1–2 virkedager.">The button opens a ready-written email. We confirm receipt within 1–2 business days of getting it.</p>
 
-    <div class="success-msg" id="successMsg">
+    <div class="success-msg" id="successMsg" data-nb="E-postprogrammet ditt skal nå åpne seg med skjemaet utfylt. <strong>Du må trykke send i e-posten for at meldingen skal nå oss.</strong> Åpnet det seg ingen e-post, skriv til support@voxclunibus.com med navn og ordrenummer i stedet.">
       Your email app should now open with the form filled in. <strong>You must press send in that email for the withdrawal to reach us.</strong> If no email opened, write to support@voxclunibus.com with your name and order number instead.
     </div>
 
     <hr class="form-divider">
-    <p style="font-size:13px;">Questions? Email us at <a href="mailto:support@voxclunibus.com" style="color:var(--black);text-decoration:underline;">support@voxclunibus.com</a></p>
+    <p style="font-size:13px;" data-nb="Spørsmål? Send e-post til <a href=&quot;mailto:support@voxclunibus.com&quot; style=&quot;color:var(--black);text-decoration:underline;&quot;>support@voxclunibus.com</a>">Questions? Email us at <a href="mailto:support@voxclunibus.com" style="color:var(--black);text-decoration:underline;">support@voxclunibus.com</a></p>
   </div>
 
   <footer>
@@ -166,6 +166,8 @@
     </div>
   </footer>
 
+  <script src="pricing.js?v=20261216w"></script>
+  <script src="i18n.js?v=20261216w"></script>
   <script>
     function submitWithdrawal() {
       const name = document.getElementById('wf-name').value.trim();
@@ -175,7 +177,7 @@
       const date = document.getElementById('wf-date').value;
 
       if (!name || !email || !order || !product || !date) {
-        alert('Please fill in all required fields.');
+        alert(typeof t === 'function' ? t('Please fill in all required fields.') : 'Please fill in all required fields.');
         return;
       }
 

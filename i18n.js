@@ -66,6 +66,7 @@ const NB = {
   'A man who enjoys a good restaurant. One half of a matching pair with shirt B.': 'En mann som liker å gå på restaurant. Den ene halvdelen av et par med skjorte B.',
   'Bad with a budget. One half of a matching pair, and it only gets funny next to shirt B.': 'Dårlig med penger. Den ene halvdelen av et par, og først morsom ved siden av skjorte B.',
   'Not a serious person. One half of a matching pair with shirt B.': 'Ikke en seriøs person. Den ene halvdelen av et par med skjorte B.',
+  'Please fill in all required fields.': 'Fyll ut alle feltene som må fylles ut.',
   'Privacy': 'Personvern', 'Terms': 'Vilkår', '© 2026 Voxclunibus. All rights reserved.': '© 2026 Voxclunibus. Alle rettigheter forbeholdt.',
   // country names in the picker
   'Norway': 'Norge', 'Sweden': 'Sverige', 'Denmark': 'Danmark', 'Germany': 'Tyskland', 'France': 'Frankrike',
@@ -83,20 +84,24 @@ function translatePage() {
   if (!isNorwegian()) return;
   document.documentElement.lang = 'nb';
   // Pages with a full Norwegian version keep it in a block of its own.
-  if (document.querySelector('[data-lang="nb"]')) {
-    document.querySelectorAll('[data-lang]').forEach(el => { el.hidden = el.dataset.lang !== 'nb'; });
+  if (document.querySelector('[data-vl="nb"]')) {
+    document.querySelectorAll('[data-vl]').forEach(el => { el.hidden = el.dataset.vl !== 'nb'; });
     const target = location.hash && document.getElementById(location.hash.slice(1) + '-nb');
     if (target && !translatePage.jumped) { translatePage.jumped = true; target.scrollIntoView(); }
-    const titles = { 'faq.html': 'Spørsmål og svar | Voxclunibus', 'returns.html': 'Retur og refusjon | Voxclunibus', 'contact.html': 'Kontakt | Voxclunibus' };
-    const page = location.pathname.split('/').pop();
-    if (titles[page]) document.title = titles[page];
   }
+  const titles = { 'faq.html': 'Spørsmål og svar | Voxclunibus', 'returns.html': 'Retur og refusjon | Voxclunibus', 'contact.html': 'Kontakt | Voxclunibus',
+    'terms.html': 'Kjøpsvilkår | Voxclunibus', 'privacy.html': 'Personvernerklæring | Voxclunibus', 'withdrawal-form.html': 'Angreskjema | Voxclunibus' };
+  const page = location.pathname.split('/').pop();
+  if (titles[page]) document.title = titles[page];
+  // Single pieces with their Norwegian text written on the element itself.
+  document.querySelectorAll('[data-nb]').forEach(el => { el.innerHTML = el.dataset.nb; el.removeAttribute('data-nb'); });
+  document.querySelectorAll('[data-nb-placeholder]').forEach(el => { el.placeholder = el.dataset.nbPlaceholder; });
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   for (const n of nodes) {
     if (n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue;
-    if (n.parentElement && n.parentElement.closest('[data-lang]')) continue;
+    if (n.parentElement && n.parentElement.closest('[data-vl]')) continue;
     const key = n.nodeValue.trim();
     if (key && NB[key]) n.nodeValue = n.nodeValue.replace(key, NB[key]);
   }

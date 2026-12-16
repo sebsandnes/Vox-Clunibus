@@ -171,6 +171,18 @@ async function run() {
       if (!decodeURIComponent(link).endsWith('products=' + single.variants.White.S + ':1')) fail(`${code} single checkout`, `link was "${link}"`);
     }
 
+    // A slow country lookup: the page may first be drawn as if from the US,
+    // but must end up right for the visitor once the answer arrives.
+    if (code === 'NO') {
+      const slow = await browser.newContext({ viewport: { width: 390, height: 800 } });
+      const sp = await slow.newPage();
+      await sp.route('**/api/prices**', async route => { await new Promise(r => setTimeout(r, 2500)); route.fulfill({ contentType: 'application/json', body: JSON.stringify(visitor) }); });
+      await sp.goto(base + 'index.html', { waitUntil: 'load' });
+      await sp.waitForTimeout(6500);
+      const late = await sp.locator('body').innerText();
+      if (!/Bedøk/.test(late) || !/kr/.test(late)) fail('NO slow lookup', 'the page stayed in English and dollars after the answer came');
+      await slow.close();
+    }
     for (const e of errors) fail(`${code} errors`, e);
     await page.context().close();
     server.close();

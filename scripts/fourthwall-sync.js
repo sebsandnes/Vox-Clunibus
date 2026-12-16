@@ -70,10 +70,22 @@ async function main() {
   const template = config.templateId ? { id: config.templateId } : (matches.length === 1 ? { id: matches[0].productId } : null);
   if (!template) { note('stop', { reason: 'Could not pick exactly one template. Set templateId in fourthwall.json.' }); saveLog(); process.exit(1); }
 
-  // 2. Create each shirt that is not in the state file yet.
+  // 2. Create each shirt that is new, or whose design, price or print placement changed.
+  //    Fourthwall has no way to change a price afterwards, so a changed shirt is made
+  //    again and the old one is retired (archived) once the shop no longer uses it.
   let failed = false;
+  state._retired = state._retired || [];
+  const archive = async id => {
+    const gone = await api('DELETE', '/products/' + id);
+    note('archive', { productId: id, status: gone.status });
+    return gone.status === 204;
+  };
   for (const p of config.products) {
-    if (state[p.key] && state[p.key].design === p.design) { note('skip', { key: p.key, reason: 'already created' }); continue; }
+    const placement = p.placement || config.placement || 'AUTO';
+    const old = state[p.key];
+    if (old && old.design === p.design && old.price === p.price && (old.placement || 'AUTO') === placement) {
+      note('skip', { key: p.key, reason: 'already created' }); continue;
+    }
     const file = fs.readFileSync(path.join(ROOT, p.design));
     const { width, height } = pngSize(file);
 
@@ -92,25 +104,28 @@ async function main() {
       productTemplateId: template.id,
       name: p.name,
       description: p.description || '',
-      regions: [{ region: 'front', imageId: img.json.id, placementStrategy: 'AUTO' }],
+      regions: [{ region: 'front', imageId: img.json.id, placementStrategy: placement }],
       colors: config.colors,
       sizes: config.sizes,
       profitMargin: Math.round((p.price - config.baseCost) * 100) / 100,
       publishOnCreate: true,
     };
-    const made = await api('POST', '/products', body);
-    if (!made.ok) { note('create', { key: p.key, status: made.status, body: made.text }); failed = true; continue; }
-
-    // Size -> variant id, so the shop can send the right shirt to the checkout.
-    const variants = {};
-    for (const v of made.json.variants || []) {
-      const size = v.attributes && v.attributes.size && (v.attributes.size.name || v.attributes.size);
-      if (size && v.id) variants[size] = v.id;
+    let made = await api('POST', '/products', body);
+    let oldArchived = false;
+    if (made.status === 409 && old) {
+      // The name is taken by the old version: retire it first, then try again.
+      note('create-conflict', { key: p.key, body: made.text.slice(0, 200) });
+      oldArchived = await archive(old.productId);
+      await new Promise(r => setTimeout(r, 15000));
+      made = await api('POST', '/products', body);
     }
-    state[p.key] = { design: p.design, productId: made.json.productId, slug: made.json.slug, name: p.name, price: p.price,
-      preview: (made.json.images || []).slice(0, 2).map(i => i.url), variants };
+    if (!made.ok) { note('create', { key: p.key, status: made.status, body: made.text }); failed = true; continue; }
+    if (old && !oldArchived) state._retired.push(old.productId);
+
+    state[p.key] = { design: p.design, productId: made.json.productId, name: p.name, price: p.price, placement,
+      preview: (made.json.images || []).slice(0, 2).map(i => i.url), variants: {} };
     // Keep a copy of the product photos in the shop's own image folder.
-    const dir = path.join(ROOT, 'images', 'fw');
+    const dir = path.join(ROOT, 'images', 'fw-raw');
     fs.mkdirSync(dir, { recursive: true });
     for (let i = 0; i < state[p.key].preview.length; i++) {
       try {
@@ -120,11 +135,13 @@ async function main() {
       } catch (e) { note('photo', { key: p.key, error: String(e.message || e) }); }
     }
     fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
-    note('created', { key: p.key, productId: made.json.productId });
+    note('created', { key: p.key, productId: made.json.productId, placement });
     await new Promise(r => setTimeout(r, 15000)); // stay well under 5 creations per minute
   }
+
   // 3. Fill in size -> variant id for every shirt that lacks it.
   for (const key of Object.keys(state)) {
+    if (key.startsWith('_')) continue;
     if (state[key].variants && Object.keys(state[key].variants).length) continue;
     const got = await api('GET', '/products/' + state[key].productId);
     if (!got.ok) { note('variants', { key, status: got.status, body: got.text.slice(0, 300) }); failed = true; continue; }
@@ -137,6 +154,13 @@ async function main() {
     if (!Object.keys(variants).length) note('variants', { key, sample: JSON.stringify((got.json.variants || [])[0] || got.json).slice(0, 380) });
     state[key].variants = variants;
     state[key].slug = got.json.slug;
+    fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
+  }
+  // 4. Retire old versions, but only when fourthwall.json says the shop has moved on.
+  if (config.archiveRetired && state._retired.length) {
+    const left = [];
+    for (const id of state._retired) { if (!(await archive(id))) left.push(id); }
+    state._retired = left;
     fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
   }
   saveLog();

@@ -18,8 +18,9 @@
       "key": "taco_a",
       "name": "Jeg elsker taco (A)",
       "design": "designs/taco_a.png",
-      "price": 19.99,
-      "description": "Norwegian for I love tacos. One half of a matching pair with shirt B."
+      "price": 24.99,
+      "description": "Norwegian for I love tacos. One half of a matching pair with shirt B.",
+      "placement": "FULL_REGION"
     },
     {
       "key": "taco_b",

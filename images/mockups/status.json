@@ -1,0 +1,64 @@
+{
+  "products": {
+    "par_taco_a": {
+      "variant": "Gildan 64000 Unisex Softstyle T-Shirt with Tear Away (White / M)",
+      "printArea": "1800x2400",
+      "images": [
+        {
+          "file": "images/mockups/par_taco_a-00-main.jpg",
+          "title": "main"
+        },
+        {
+          "file": "images/mockups/par_taco_a-01-front.jpg",
+          "title": "Front"
+        },
+        {
+          "file": "images/mockups/par_taco_a-02-back.jpg",
+          "title": "Back"
+        },
+        {
+          "file": "images/mockups/par_taco_a-03-left.jpg",
+          "title": "Left"
+        },
+        {
+          "file": "images/mockups/par_taco_a-04-right.jpg",
+          "title": "Right"
+        },
+        {
+          "file": "images/mockups/par_taco_a-05-back.jpg",
+          "title": "Back"
+        }
+      ]
+    },
+    "par_taco_b": {
+      "variant": "Gildan 64000 Unisex Softstyle T-Shirt with Tear Away (White / M)",
+      "printArea": "1800x2400",
+      "images": [
+        {
+          "file": "images/mockups/par_taco_b-00-main.jpg",
+          "title": "main"
+        },
+        {
+          "file": "images/mockups/par_taco_b-01-front.jpg",
+          "title": "Front"
+        },
+        {
+          "file": "images/mockups/par_taco_b-02-back.jpg",
+          "title": "Back"
+        },
+        {
+          "file": "images/mockups/par_taco_b-03-left.jpg",
+          "title": "Left"
+        },
+        {
+          "file": "images/mockups/par_taco_b-04-right.jpg",
+          "title": "Right"
+        },
+        {
+          "file": "images/mockups/par_taco_b-05-back.jpg",
+          "title": "Back"
+        }
+      ]
+    }
+  }
+}

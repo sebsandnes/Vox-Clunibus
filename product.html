@@ -8,7 +8,7 @@
   <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261216h" />
+  <link rel="stylesheet" href="style.css?v=20261216i" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -271,14 +271,19 @@
 
   <header id="header">
     <a href="/" class="logo">voxclunibus</a>
-    <nav>
-      <a href="/#shop">Shop</a>
-      <a href="/faq.html">FAQ</a>
+    <nav id="siteNav">
+      <a href="pairs.html">Pairs</a>
+      <a href="singles.html">Singles</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <div class="header-right">
       <button class="cart-btn" onclick="openCart()" aria-label="Open your bag">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
         <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu" aria-controls="siteNav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
       </button>
     </div>
   </header>
@@ -313,8 +318,8 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="cart.js?v=20261216h"></script>
-  <script src="products.js?v=20261216h"></script>
+  <script src="cart.js?v=20261216i"></script>
+  <script src="products.js?v=20261216i"></script>
   <script>
     let activeImg = 0;
 
@@ -389,7 +394,7 @@
           <div class="gallery-thumbs">${thumbsHTML}</div>
         </div>
         <div class="product-page-info">
-          <a href="/#shop" class="product-page-back">← Back to shop</a>
+          <a href="/" class="product-page-back">Back to shop</a>
           <h1>${p.name}</h1>
           <div class="product-page-price">${priceHTML}</div>
           <p class="price-note">Free shipping when you buy two</p>
@@ -513,6 +518,6 @@
       if (box) setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
     }
   </script>
-  <script src="cookie-banner.js?v=20261216h"></script>
+  <script src="cookie-banner.js?v=20261216i"></script>
 </body>
 </html>

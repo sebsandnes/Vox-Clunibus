@@ -27,7 +27,26 @@ function loadCart() {
   } catch(e) {}
 }
 
+// The bag is saved in the browser, so it can be older than the shop.
+// Always take name and price from the current product list, and drop
+// items that are no longer sold.
+function syncCart() {
+  if (typeof PRODUCTS === 'undefined') return;
+  const before = JSON.stringify(cart);
+  cart = cart
+    .map(item => {
+      const p = PRODUCTS.find(x => x.id === item.id);
+      if (!p) return null;
+      const copy = { ...item, name: p.name, price: p.price, image: p.image };
+      delete copy.originalPrice;
+      return copy;
+    })
+    .filter(Boolean);
+  if (JSON.stringify(cart) !== before) saveCart();
+}
+
 function updateBadge() {
+  syncCart();
   const total = cart.reduce((s, i) => s + i.qty, 0);
   document.getElementById('cartCount').textContent = total;
 }
@@ -59,6 +78,7 @@ function renderShippingProgress() {
 }
 
 function renderCart() {
+  syncCart();
   const container = document.getElementById('cartItems');
   const totalEl = document.getElementById('cartTotal');
 
@@ -108,6 +128,7 @@ function showToast(msg) {
 }
 
 async function startCheckout() {
+  syncCart();
   if (cart.length === 0) { showToast('Your bag is empty.'); return; }
   const btn = document.querySelector('.btn-checkout');
   btn.textContent = '...';

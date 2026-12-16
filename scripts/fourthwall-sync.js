@@ -1,0 +1,109 @@
+// Creates shirts in the Fourthwall shop from fourthwall.json.
+// Runs in GitHub Actions. The API user and password are GitHub secrets and
+// are never written to the log. What was created is saved in
+// scripts/fourthwall-state.json, and a readable report in
+// scripts/fourthwall-log.json, so the result can be checked without the
+// Actions log.
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const API = 'https://api.fourthwall.com/open-api/v1.0';
+const STATE_FILE = path.join(__dirname, 'fourthwall-state.json');
+const LOG_FILE = path.join(__dirname, 'fourthwall-log.json');
+
+const user = process.env.FOURTHWALL_API_USER;
+const pass = process.env.FOURTHWALL_API_PASS;
+const log = { ranAt: new Date().toISOString(), steps: [] };
+const note = (step, data) => { log.steps.push({ step, ...data }); console.log(step, JSON.stringify(data).slice(0, 400)); };
+const saveLog = () => fs.writeFileSync(LOG_FILE, JSON.stringify(log, null, 2) + '\n');
+
+async function api(method, url, body) {
+  const res = await fetch(url.startsWith('http') ? url : API + url, {
+    method,
+    headers: {
+      Authorization: 'Basic ' + Buffer.from(`${user}:${pass}`).toString('base64'),
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await res.text();
+  let json = null;
+  try { json = JSON.parse(text); } catch (e) {}
+  return { ok: res.ok, status: res.status, json, text: text.slice(0, 1500) };
+}
+
+// Width and height are stored in the first bytes of every PNG file.
+function pngSize(buf) {
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+const listOf = j => (Array.isArray(j) ? j : (j && (j.results || j.items || j.data || j.content)) || []);
+
+async function main() {
+  if (!user || !pass) { note('secrets', { error: 'FOURTHWALL_API_USER or FOURTHWALL_API_PASS is missing' }); saveLog(); process.exit(1); }
+  const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'fourthwall.json'), 'utf8'));
+  const state = fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) : {};
+
+  // 1. Find the shirt template.
+  const want = config.template.toLowerCase().split(/\s+/);
+  let templates = [];
+  for (let page = 0; page < 20; page++) {
+    const r = await api('GET', `/product-templates?page=${page}&size=100`);
+    if (!r.ok) { note('templates', { status: r.status, body: r.text }); break; }
+    const items = listOf(r.json);
+    if (page === 0) note('templates-shape', { keys: Object.keys(r.json || {}), sample: JSON.stringify(items[0] || null).slice(0, 600) });
+    templates = templates.concat(items);
+    const p = r.json && (r.json.paging || r.json.page || {});
+    const hasNext = p && (p.hasNextPage === true || (typeof p.totalPages === 'number' && page + 1 < p.totalPages));
+    if (!items.length || !hasNext) break;
+  }
+  const label = t => [t.name, t.title, t.brand, t.model, t.sku].filter(Boolean).join(' ');
+  const matches = templates.filter(t => want.every(w => label(t).toLowerCase().includes(w)));
+  note('templates', { total: templates.length, matches: matches.map(t => ({ id: t.id, label: label(t) })),
+    tees: templates.filter(t => /gildan/i.test(label(t))).map(t => ({ id: t.id, label: label(t) })).slice(0, 40) });
+  const template = config.templateId ? { id: config.templateId } : (matches.length === 1 ? matches[0] : null);
+  if (!template) { note('stop', { reason: 'Could not pick exactly one template. Set templateId in fourthwall.json.' }); saveLog(); process.exit(matches.length ? 1 : 1); }
+
+  // 2. Create each shirt that is not in the state file yet.
+  let failed = false;
+  for (const p of config.products) {
+    if (state[p.key] && state[p.key].design === p.design) { note('skip', { key: p.key, reason: 'already created' }); continue; }
+    const file = fs.readFileSync(path.join(ROOT, p.design));
+    const { width, height } = pngSize(file);
+
+    const up = await api('POST', '/media/upload-url', { fileName: path.basename(p.design), contentType: 'image/png', size: file.length });
+    if (!up.ok) { note('upload-url', { key: p.key, status: up.status, body: up.text }); failed = true; continue; }
+
+    const put = await fetch(up.json.uploadUrl, { method: 'PUT', body: file,
+      headers: { 'Content-Type': 'image/png', 'x-goog-content-length-range': `0,${file.length}` } });
+    if (!put.ok) { note('upload', { key: p.key, status: put.status, body: (await put.text()).slice(0, 600) }); failed = true; continue; }
+
+    const img = await api('POST', '/media/images', { fileUrl: up.json.fileUrl, width, height });
+    if (!img.ok) { note('register-image', { key: p.key, status: img.status, body: img.text }); failed = true; continue; }
+
+    const body = {
+      type: 'design',
+      productTemplateId: template.id,
+      name: p.name,
+      description: p.description || '',
+      regions: [{ region: 'front', imageId: img.json.id, placementStrategy: 'AUTO' }],
+      colors: config.colors,
+      sizes: config.sizes,
+      profitMargin: Math.round((p.price - config.baseCost) * 100) / 100,
+      publishOnCreate: true,
+    };
+    const made = await api('POST', '/products', body);
+    if (!made.ok) { note('create', { key: p.key, status: made.status, body: made.text }); failed = true; continue; }
+
+    state[p.key] = { design: p.design, productId: made.json.productId, name: p.name, price: p.price,
+      preview: (made.json.images || []).slice(0, 2).map(i => i.url) };
+    fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
+    note('created', { key: p.key, productId: made.json.productId });
+    await new Promise(r => setTimeout(r, 15000)); // stay well under 5 creations per minute
+  }
+  saveLog();
+  process.exit(failed ? 1 : 0);
+}
+
+main().catch(e => { note('crash', { message: String(e && e.message || e) }); saveLog(); process.exit(1); });

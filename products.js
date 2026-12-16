@@ -81,6 +81,134 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
+    id: "par_tap_a",
+    pair: "par_tap_b",
+    name: "I'd Tap That",
+    pairName: "I'd tap that",
+    pairBlurb: "One of you says it. The other one is wearing the answer.",
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    emoji: "👕",
+    image: "images/fw/tap_a-0.webp",
+    images: ["images/fw/tap_a-0.webp", "images/fw/tap_a-1.webp"],
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    variants: {
+      White: { S: "7251ad63-682a-4b9d-afb9-db9b431d5ce6", M: "51d9e787-5973-4e36-9c61-ebda39dfb918", L: "cf917b4d-bf2e-47ff-a6c6-af814fa7db44", XL: "c8d39a1c-aa70-4ef9-9461-9cd02c03461e", "2XL": "458a41c3-b90f-439d-85b2-201e89beb7c9", "3XL": "db5dea67-6d61-4854-ab27-f6de7b3562fc" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_tap_b",
+    pair: "par_tap_a",
+    name: "I'm That",
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    emoji: "👕",
+    image: "images/fw/tap_b-0.webp",
+    images: ["images/fw/tap_b-0.webp", "images/fw/tap_b-1.webp"],
+    description: "The other half of the pair. Stand next to the mate wearing shirt A.",
+    variants: {
+      White: { S: "2d346ea8-537a-4796-b9ff-53eb093525c6", M: "b4c926a8-9ded-4a97-8f56-4e3fe8f0d4e9", L: "eb04afa1-20a3-40e9-b628-dc4afa1f2e13", XL: "c7ae1d35-4592-41d5-af0b-e3b31f7ba0f8", "2XL": "fad22557-b57a-4f5d-9b9a-e5b473e317b6", "3XL": "cdc3d468-eba4-44a7-baad-bfcb36c96943" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_eat_a",
+    pair: "par_eat_b",
+    name: "I Love Eating Out",
+    pairName: "I love eating out",
+    pairBlurb: "One of you says it. The other one is wearing the answer.",
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    emoji: "👕",
+    image: "images/fw/eat_a-0.webp",
+    images: ["images/fw/eat_a-0.webp", "images/fw/eat_a-1.webp"],
+    description: "A man who enjoys a good restaurant. One half of a matching pair with shirt B.",
+    variants: {
+      White: { S: "ac576e14-73b7-482c-afc7-d255abaa05e7", M: "46320bf1-d97d-445a-8d3c-b49bb2bcff78", L: "463568ea-da17-4c88-bfba-a6ab3e3bd340", XL: "75404e28-2314-4d79-a65c-e99fcbc982f6", "2XL": "784e2c10-bfcd-48df-8fa9-6b54589326a6", "3XL": "05c8a705-7149-49c5-9ff2-f88f54b22b58" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_eat_b",
+    pair: "par_eat_a",
+    name: "I'm Out",
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    emoji: "👕",
+    image: "images/fw/eat_b-0.webp",
+    images: ["images/fw/eat_b-0.webp", "images/fw/eat_b-1.webp"],
+    description: "The other half of the pair. Stand next to the mate wearing shirt A.",
+    variants: {
+      White: { S: "7a791756-ce14-4fdb-82ef-6db8165c2876", M: "517289fb-c068-4d00-87dd-bba961f82f69", L: "7e539e23-b793-40d8-9fb4-63e0ef5c4e7e", XL: "6b11d034-5717-4c46-b655-01d1510fa72b", "2XL": "47d48a25-c3f9-472d-bb19-0ff9818378c3", "3XL": "e270efe9-d94d-41b3-9dee-3deb00b754fc" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_blow_a",
+    pair: "par_blow_b",
+    name: "I Blow Money",
+    pairName: "I blow money",
+    pairBlurb: "One of you says it. The other one is wearing the answer.",
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    emoji: "👕",
+    image: "images/fw/blow_a-0.webp",
+    images: ["images/fw/blow_a-0.webp", "images/fw/blow_a-1.webp"],
+    description: "Bad with a budget. One half of a matching pair, and it only gets funny next to shirt B.",
+    variants: {
+      White: { S: "98260603-1e92-4999-8ef9-533ac723c8f3", M: "ad4bdb60-022e-4f1d-84ce-6dbd1fd18b87", L: "7b152037-2865-4c80-b454-28c4db7fd99d", XL: "8468721a-875d-4dda-825e-40afe485c079", "2XL": "9c5ff8f4-8469-49e4-9d73-a6d52b8aa0b6", "3XL": "959e2b33-7a58-432f-9fab-2416fc56afbf" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_blow_b",
+    pair: "par_blow_a",
+    name: "I'm Money",
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    emoji: "👕",
+    image: "images/fw/blow_b-0.webp",
+    images: ["images/fw/blow_b-0.webp", "images/fw/blow_b-1.webp"],
+    description: "The other half of the pair. Stand next to the mate wearing shirt A.",
+    variants: {
+      White: { S: "0896da74-8cae-4167-a6a5-f0ecdbfa2607", M: "514eef95-04bc-4bd5-8dff-8f59e19a260c", L: "0df1b214-1b92-4f29-bbe0-f62d5c8569be", XL: "273c3e4a-6090-4a50-a0e6-242447eeac50", "2XL": "d23da50f-16b4-4bee-b5c1-5893cd952bf6", "3XL": "5a594dd6-adac-4097-8592-2a56f0ff645c" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_screw_a",
+    pair: "par_screw_b",
+    name: "I Screw Around",
+    pairName: "I screw around",
+    pairBlurb: "One of you says it. The other one is wearing the answer.",
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    emoji: "👕",
+    image: "images/fw/screw_a-0.webp",
+    images: ["images/fw/screw_a-0.webp", "images/fw/screw_a-1.webp"],
+    description: "Not a serious person. One half of a matching pair with shirt B.",
+    variants: {
+      White: { S: "796effd7-f0da-405c-bd97-20ad4112777c", M: "1b44c721-52bd-4d57-be03-525fb92cc397", L: "ff74243b-9116-4f55-a150-a213ab4e7aeb", XL: "e625a4df-3d79-4d92-bf21-ccef9f6f456d", "2XL": "26f14f2d-b902-4049-bb65-19e0020a5096", "3XL": "29c6a2f3-4a28-42b5-82cd-1bb97342ef70" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_screw_b",
+    pair: "par_screw_a",
+    name: "I'm Around",
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    emoji: "👕",
+    image: "images/fw/screw_b-0.webp",
+    images: ["images/fw/screw_b-0.webp", "images/fw/screw_b-1.webp"],
+    description: "The other half of the pair. Stand next to the mate wearing shirt A.",
+    variants: {
+      White: { S: "dae70224-625c-4a38-8583-68211d800e1b", M: "70acd3b8-b590-46cf-820f-453877a2ae3e", L: "eddc95ae-5eeb-43a4-be8e-248b0d49ff2b", XL: "b50b4b6e-66a6-4b9e-937d-55081077e179", "2XL": "8cc19533-3ccb-4bfe-9fba-6d74697b899f", "3XL": "e8f77da2-3b2a-4708-94d8-04805a201435" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
     id: "prod_001",
     hidden: true,
     name: "It's Not a Chair, It's a Throne",

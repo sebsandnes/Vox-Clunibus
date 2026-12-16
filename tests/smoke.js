@@ -103,6 +103,17 @@ async function run() {
     const b = shown.find(p => p.id === a.pair);
     await page.goto(`${base}product.html?id=${a.id}`, { waitUntil: 'load' });
     await page.waitForTimeout(900);
+    // A link to the second shirt of a pair shows the same pair page, with the shirts in the same order.
+    await page.goto(`${base}product.html?id=${b.id}`, { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    const order = await page.locator('.pick-img img').evaluateAll(els => els.map(e => e.getAttribute('src')));
+    if (order[0] !== a.image || order[1] !== b.image) fail(`${code} pair page from second shirt`, `shirts shown as ${order.join(', ')}`);
+    await page.goto(`${base}product.html?id=${a.id}`, { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    // The arrows move between the pictures.
+    await page.locator('.gal-next').click();
+    await page.waitForTimeout(700);
+    if (await page.evaluate(() => activeImg) !== 1) fail(`${code} pair page`, 'the arrow did not move to the next picture');
     // Nothing on the product page may be wider than the phone screen.
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (wide > 2) fail(`${code} pair page`, `page is ${wide} px wider than the screen`);

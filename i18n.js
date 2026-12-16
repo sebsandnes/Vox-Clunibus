@@ -52,6 +52,12 @@ const NB = {
   'Please select a size!': 'Velg en størrelse først!', 'Added to bag!': 'Lagt i handlekurven!',
   'Pick a size for this shirt first!': 'Velg størrelse på denne skjorten først!',
   'Pick a size for the second shirt too!': 'Velg størrelse på den andre skjorten også!', 'Both shirts added!': 'Begge skjortene er lagt til!',
+  'Size, shirt 1': 'Størrelse, skjorte 1', 'Size, shirt 2': 'Størrelse, skjorte 2', 'Add the pair to bag': 'Legg paret i handlekurven',
+  'Only want one?': 'Vil du bare ha én?', 'Shirt 1 alone': 'Bare skjorte 1', 'Shirt 2 alone': 'Bare skjorte 2',
+  'Shipping {x} for one shirt.': 'Frakt {x} for én skjorte.', 'for both shirts': 'for begge skjortene', 'Free shipping on the pair': 'Gratis frakt på paret',
+  'Each shirt is innocent on its own. The joke lands when the two stand side by side.': 'Hver skjorte er uskyldig alene. Vitsen kommer når de to står ved siden av hverandre.',
+  'Pick a size for shirt 1 first!': 'Velg størrelse på skjorte 1 først!', 'Pick a size for shirt 2 first!': 'Velg størrelse på skjorte 2 først!',
+  'Previous picture': 'Forrige bilde', 'Next picture': 'Neste bilde',
   'Just this shirt': 'Bare denne skjorten', 'A good gift for a couple or two mates': 'En god gave til et par eller to kompiser',
   'Complete the pair': 'Fullfør paret', 'Add {name} and shipping is free': 'Legg til {name}, så er frakten gratis',
   // cookie notice

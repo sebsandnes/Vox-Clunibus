@@ -8,7 +8,7 @@
   <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261217i" />
+  <link rel="stylesheet" href="style.css?v=20261217j" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -269,6 +269,30 @@
       .sticky-buy { border-top: 2px solid var(--black); }
       .sticky-buy button { background: var(--accent); border: 2px solid var(--black); font-size: 15px; letter-spacing: 0; text-transform: none; }
     }
+    /* Pictures in a row that can be swiped, with arrows and a counter. */
+    .gallery-wrap { position: relative; flex: 1; min-height: 0; }
+    .gallery-main { display: flex; flex: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .gallery-main::-webkit-scrollbar { display: none; }
+    .gallery-main img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; transition: none; }
+    @media (min-width: 769px) { .gallery-main { height: 100%; } }
+    @media (max-width: 768px) { .gallery-wrap { flex: none; } }
+    .gal-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 2px solid var(--black); background: var(--white); font-size: 26px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 0 4px; color: var(--black); }
+    .gal-arrow:disabled { opacity: 0.25; cursor: default; }
+    .gal-prev { left: 12px; } .gal-next { right: 12px; }
+    .gal-count { position: absolute; right: 12px; bottom: 10px; font-size: 13px; font-weight: 600; background: var(--white); border: 2px solid var(--black); padding: 1px 8px; }
+    .gallery-thumbs { scrollbar-width: none; }
+    .gallery-thumbs::-webkit-scrollbar { display: none; }
+    /* A pair: one size row per shirt, each with its own small picture. */
+    .pick { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
+    .pick > div { min-width: 0; flex: 1; }
+    .pick-img { width: 72px; height: 72px; flex-shrink: 0; padding: 0; border: 2px solid var(--black); background: var(--tile); cursor: pointer; }
+    .pick-img img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; display: block; }
+    .pick .product-page-sizes, .pick .pair-sizes { margin-bottom: 0; }
+    .pick .product-page-label { display: block; margin-bottom: 8px; }
+    .pair-box.is-plain { border: 0; padding: 0; margin-top: 26px; background: none; }
+    .one-only { font-size: 14px; color: #444; margin: 0 0 8px; line-height: 2; }
+    .one-only button { background: none; border: 0; padding: 0; margin-right: 12px; font: inherit; color: var(--black); text-decoration: underline; cursor: pointer; white-space: nowrap; }
+    .one-only span { display: block; color: var(--gray); line-height: 1.5; }
   </style>
   <!-- Visitor counting without cookies (Vercel Web Analytics). -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -325,10 +349,10 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20261217i"></script>
-  <script src="i18n.js?v=20261217i"></script>
-  <script src="cart.js?v=20261217i"></script>
-  <script src="products.js?v=20261217i"></script>
+  <script src="pricing.js?v=20261217j"></script>
+  <script src="i18n.js?v=20261217j"></script>
+  <script src="cart.js?v=20261217j"></script>
+  <script src="products.js?v=20261217j"></script>
   <script>
     let activeImg = 0;
 
@@ -338,18 +362,50 @@
       return PRODUCTS.find(p => p.id === id && !p.hidden) || PRODUCTS.find(p => !p.hidden);
     }
 
+    // The pictures sit in a row that can be swiped. Arrows and the small
+    // pictures move the same row.
     function switchImage(index) {
+      const row = document.getElementById('slides');
+      if (!row) return;
+      const n = row.children.length;
+      index = Math.max(0, Math.min(n - 1, index));
+      row.scrollTo({ left: index * row.clientWidth, behavior: 'smooth' });
+      markImage(index);
+    }
+    function stepImage(d) { switchImage(activeImg + d); }
+    function markImage(index) {
       activeImg = index;
-      const imgs = document.querySelectorAll('.gallery-main img');
       const thumbs = document.querySelectorAll('.gallery-thumb');
-      imgs.forEach((img, i) => img.style.display = i === index ? 'block' : 'none');
       thumbs.forEach((t, i) => t.classList.toggle('active', i === index));
+      if (thumbs[index] && thumbs[index].parentNode.scrollTo) {
+        const box = thumbs[index].parentNode;
+        box.scrollTo({ left: thumbs[index].offsetLeft - box.clientWidth / 2 + 32, behavior: 'smooth' });
+      }
+      const count = document.getElementById('galCount');
+      if (count) count.textContent = (index + 1) + ' / ' + thumbs.length;
+      const prev = document.querySelector('.gal-prev'), next = document.querySelector('.gal-next');
+      if (prev) prev.disabled = index === 0;
+      if (next) next.disabled = index === thumbs.length - 1;
+    }
+    function watchSwipes() {
+      const row = document.getElementById('slides');
+      if (!row) return;
+      let timer;
+      row.addEventListener('scroll', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => markImage(Math.round(row.scrollLeft / row.clientWidth)), 80);
+      }, { passive: true });
+      markImage(0);
     }
 
     function renderProduct() {
-      currentProduct = getProductFromUrl();
-      const p = currentProduct;
-      document.title = `${p.name} — Voxclunibus`;
+      let p = getProductFromUrl();
+      // A pair is one page. It is always shown through its first shirt, also
+      // when the link points at the second one.
+      let mate = p.pair && PRODUCTS.find(x => x.id === p.pair && !x.hidden);
+      if (mate && !p.pairName) { const second = p; p = mate; mate = second; }
+      currentProduct = p;
+      document.title = `${mate ? p.pairName : p.name} — Voxclunibus`;
 
       // Product facts for search engines (name, picture, price).
       const ld = document.createElement('script');
@@ -376,7 +432,7 @@
       }
 
       const mainImgs = images.map((src, i) =>
-        `<img src="${src}" alt="${p.name}" style="display:${i === 0 ? 'block' : 'none'};width:100%;height:100%;object-fit:contain;">`
+        `<img src="${src}" alt="${p.name}"${i ? ' loading="lazy"' : ''}>`
       ).join('') || `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:120px;">${p.emoji}</div>`;
 
       const thumbsHTML = images.length > 1
@@ -401,41 +457,64 @@
           ${soldOut.includes(s) ? 'disabled' : ''}>${s}</button>`
       ).join('');
 
-      const partner = p.pair ? PRODUCTS.find(x => x.id === p.pair) : null;
+      const partner = mate || null;
       const pairTotal = partner ? p.price + partner.price : 0;
-      const pairHTML = partner ? `
-          <div class="pair-box" id="pair">
-            <div class="pair-box-head">
-              <span class="pair-thumb"><img src="${partner.image}" alt="${partner.name}"></span>
-              <div>
-                <strong>${tr('Get the pair')}</strong>
-                <span>${tr('Both shirts for {x} {tax}, with free shipping. Pick the size for {name}:', { x: fmt(pairTotal), tax: taxNote(), name: partner.name })}</span>
-              </div>
+      const oneShip = shippingText(p.price);
+      // A pair: one price, a size for each shirt, one button. Buying a single
+      // shirt is still possible, as a quiet choice underneath.
+      const pairBuy = partner ? `
+          <div class="pick">
+            <button class="pick-img" onclick="switchImage(1)" aria-label="${p.name}"><img src="${p.image}" alt=""></button>
+            <div>
+              <span class="product-page-label">${tr('Size, shirt 1')}</span>
+              <div class="product-page-sizes">${sizeButtons}</div>
             </div>
-            <div class="pair-sizes">${Object.keys(partner.variants[partner.defaultColor]).map(s =>
-              `<button class="size-btn" onclick="selectPairSize('${s}', this)">${s}</button>`).join('')}</div>
-            <button class="product-page-add" onclick="addPairToCart()">${tr('Add both to bag')} · ${fmt(pairTotal)}</button>
-          </div>` : '';
-      // With a pair on offer the pair is the main button and the single shirt the quiet one.
-      const singleBtn = `<button class="product-page-add${partner ? ' is-second' : ''}" onclick="addToCartFromPage()">${partner ? tr('Just this shirt') : tr('Add to bag')} · ${fmt(p.price)}</button>`;
+          </div>
+          <div class="pick" id="pair">
+            <button class="pick-img" onclick="switchImage(2)" aria-label="${partner.name}"><img src="${partner.image}" alt=""></button>
+            <div>
+              <span class="product-page-label">${tr('Size, shirt 2')}</span>
+              <div class="pair-sizes">${Object.keys(partner.variants[partner.defaultColor]).map(s =>
+                `<button class="size-btn" onclick="selectPairSize('${s}', this)">${s}</button>`).join('')}</div>
+            </div>
+          </div>
+          <div class="pair-box is-plain">
+            <button class="product-page-add" onclick="addPairToCart()">${tr('Add the pair to bag')} · ${fmt(pairTotal)}</button>
+          </div>
+          <p class="one-only">${tr('Only want one?')}
+            <button onclick="addOne(0)">${tr('Shirt 1 alone')} · ${fmt(p.price)}</button>
+            <button onclick="addOne(1)">${tr('Shirt 2 alone')} · ${fmt(partner.price)}</button>
+            ${oneShip ? `<span>${tr('Shipping {x} for one shirt.', { x: oneShip })}</span>` : ''}
+          </p>` : '';
+      const singleBuy = partner ? '' : `
+          <span class="product-page-label">${tr('Size')}</span>
+          <div class="product-page-sizes">${sizeButtons}</div>
+          <button class="product-page-add" onclick="addToCartFromPage()">${tr('Add to bag')} · ${fmt(p.price)}</button>`;
+      const head = partner ? `
+          <h1>${p.pairName}</h1>
+          <div class="product-page-price"><span style="font-size:22px;font-weight:700;">${fmt(pairTotal)}</span> <small class="tax-note">${tr('for both shirts')}, ${taxNote()}</small></div>
+          <p class="price-note">${tr('Free shipping on the pair')}</p>
+          <p class="product-page-desc">${tr('Each shirt is innocent on its own. The joke lands when the two stand side by side.')}</p>` : `
+          <h1>${p.name}</h1>
+          <div class="product-page-price">${priceHTML}</div>
+          <p class="price-note">${oneShip ? tr('Shipping {x} for one shirt. Free on two.', { x: oneShip }) : tr('Free shipping on two shirts')}</p>
+          <p class="product-page-desc">${tr(p.description || '')}</p>`;
 
       document.getElementById('productPage').innerHTML = `
         <div class="product-page-gallery">
-          <div class="gallery-main">${mainImgs}</div>
+          <div class="gallery-wrap">
+            <div class="gallery-main" id="slides">${mainImgs}</div>
+            ${images.length > 1 ? `<button class="gal-arrow gal-prev" onclick="stepImage(-1)" aria-label="${tr('Previous picture')}">&#8249;</button>
+            <button class="gal-arrow gal-next" onclick="stepImage(1)" aria-label="${tr('Next picture')}">&#8250;</button>
+            <span class="gal-count" id="galCount">1 / ${images.length}</span>` : ''}
+          </div>
           <div class="gallery-thumbs">${thumbsHTML}</div>
         </div>
         <div class="product-page-info">
           <a href="/" class="product-page-back">${tr('Back to shop')}</a>
-          <h1>${p.name}</h1>
-          <div class="product-page-price">${priceHTML}</div>
-          <p class="price-note">${shippingText(p.price) ? tr('Shipping {x} for one shirt. Free on two.', { x: shippingText(p.price) }) : tr('Free shipping on two shirts')}</p>
-          <p class="product-page-desc">${tr(p.description || '')}</p>
-
-          <span class="product-page-label">${tr('Size')}</span>
-          <div class="product-page-sizes">${sizeButtons}</div>
-
-          ${pairHTML}
-          ${singleBtn}
+          ${head}
+          ${pairBuy}
+          ${singleBuy}
           <ul class="buy-facts">
             ${partner ? `<li>${tr('A good gift for a couple or two mates')}</li>` : ''}
             <li><strong>${tr('Free shipping')}</strong> ${tr('when you buy two shirts or more')}</li>
@@ -505,13 +584,25 @@
     function addPairToCart() {
       const partner = PRODUCTS.find(x => x.id === currentProduct.pair);
       if (!partner) return;
-      if (!selectedSize) { showToast(tr('Pick a size for this shirt first!')); return; }
+      if (!selectedSize) { showToast(tr('Pick a size for shirt 1 first!')); return; }
       if (!selectedPairSize) { showToast(tr('Pick a size for the second shirt too!')); return; }
       addToCart({ ...currentProduct, size: selectedSize, color: currentProduct.defaultColor,
         variantId: currentProduct.variants[currentProduct.defaultColor][selectedSize] }, selectedSize);
       addToCart({ ...partner, size: selectedPairSize, color: partner.defaultColor,
         variantId: partner.variants[partner.defaultColor][selectedPairSize] }, selectedPairSize);
       showToast(tr('Both shirts added!'));
+      openCart();
+    }
+
+    // One shirt out of a pair, for the one who only wants half.
+    function addOne(which) {
+      const partner = PRODUCTS.find(x => x.id === currentProduct.pair);
+      const shirt = which ? partner : currentProduct;
+      const size = which ? selectedPairSize : selectedSize;
+      if (!shirt) return;
+      if (!size) { showToast(tr(which ? 'Pick a size for shirt 2 first!' : 'Pick a size for shirt 1 first!')); return; }
+      addToCart({ ...shirt, size, color: shirt.defaultColor, variantId: shirt.variants[shirt.defaultColor][size] }, size);
+      showToast(tr('Added to bag!'));
       openCart();
     }
 
@@ -541,9 +632,9 @@
       const mainBtn = document.querySelector('.product-page-add');
       if (!bar || !mainBtn || !('IntersectionObserver' in window)) return;
       const partner = PRODUCTS.find(x => x.id === currentProduct.pair && !x.hidden);
-      document.getElementById('stickyName').textContent = partner ? tr('Get the pair') : currentProduct.name;
+      document.getElementById('stickyName').textContent = partner ? currentProduct.pairName : currentProduct.name;
       document.getElementById('stickyPrice').textContent = fmt(currentProduct.price + (partner ? partner.price : 0));
-      bar.querySelector('button').textContent = partner ? tr('Add both to bag') : tr('Add to bag');
+      bar.querySelector('button').textContent = partner ? tr('Add the pair to bag') : tr('Add to bag');
       new IntersectionObserver(entries => {
         const e = entries[0];
         bar.classList.toggle('show', !e.isIntersecting);
@@ -552,6 +643,7 @@
 
     whenPricing(() => {
       renderProduct();
+      watchSwipes();
       setupSticky();
       updateBadge();
       if (location.hash === '#pair') {
@@ -560,6 +652,6 @@
       }
     });
   </script>
-  <script src="cookie-banner.js?v=20261217i"></script>
+  <script src="cookie-banner.js?v=20261217j"></script>
 </body>
 </html>

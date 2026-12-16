@@ -19,7 +19,13 @@
       "4XL": "b4ca66aa-9bab-4fc4-9d07-0ee70dc5fe96",
       "5XL": "d5fb6f3b-5125-4535-b26d-a679f3ea7cff"
     },
-    "slug": "jeg-elsker-taco-b-2"
+    "slug": "jeg-elsker-taco-b-2",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   },
   "taco_a": {
     "design": "designs/taco_a.png",
@@ -41,7 +47,13 @@
       "4XL": "339d02a3-e902-4118-9622-d96dd0305c5d",
       "5XL": "fb0f2dca-00f6-4d21-985a-28c8ceb92dde"
     },
-    "slug": "jeg-elsker-taco-a-2"
+    "slug": "jeg-elsker-taco-a-2",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   },
   "summer_a": {
     "design": "designs/summer_a.png",
@@ -63,7 +75,13 @@
       "4XL": "a368b2bb-c293-43f6-83b5-ac5c65b8ed7b",
       "5XL": "7b566ea7-f0b5-43ab-83a5-ea5145456be1"
     },
-    "slug": "i-wish-summer-lasted-longer-a-2"
+    "slug": "i-wish-summer-lasted-longer-a-2",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   },
   "summer_b": {
     "design": "designs/summer_b.png",
@@ -85,7 +103,13 @@
       "4XL": "dbf523de-a468-47b9-a677-0a425081f3c9",
       "5XL": "0934b496-a675-418c-8e68-8c9e609e566a"
     },
-    "slug": "im-summer-b-2"
+    "slug": "im-summer-b-2",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   },
   "tap_a": {
     "design": "designs/tap_a.png",
@@ -107,7 +131,13 @@
       "4XL": "14c63760-a89d-462a-a802-9813347ab7ad",
       "5XL": "6b62606b-76ea-47ba-8229-19d7a8bb6fbb"
     },
-    "slug": "id-tap-that-a-2"
+    "slug": "id-tap-that-a-2",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   },
   "tap_b": {
     "design": "designs/tap_b.png",
@@ -129,7 +159,13 @@
       "4XL": "0daa4d2e-aae1-4ebf-9b95-3d9c2fec1c0d",
       "5XL": "25874c6c-dd35-4ef2-ba4d-33ac6872df67"
     },
-    "slug": "im-that-b-2"
+    "slug": "im-that-b-2",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   },
   "eat_a": {
     "design": "designs/eat_a.png",
@@ -151,7 +187,13 @@
       "4XL": "43c1bbfd-2bab-4ac8-8075-97038b129c7c",
       "5XL": "2b83b57b-4968-4871-bd02-48c0a24a0611"
     },
-    "slug": "i-love-eating-out-a-2"
+    "slug": "i-love-eating-out-a-2",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   },
   "eat_b": {
     "design": "designs/eat_b.png",
@@ -173,7 +215,13 @@
       "4XL": "e5f7cd7b-3ca6-4bc7-8688-885e81a003c0",
       "5XL": "fbed4e11-0a94-430f-8751-48e89f67bf5c"
     },
-    "slug": "im-out-b-2"
+    "slug": "im-out-b-2",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   },
   "blow_a": {
     "design": "designs/blow_a.png",
@@ -195,7 +243,13 @@
       "4XL": "b1dd81ae-3042-4da4-80ec-8c6254cffa78",
       "5XL": "15cfd18d-7a93-45e0-b3ce-813e0d908c9b"
     },
-    "slug": "i-blow-money-a-2"
+    "slug": "i-blow-money-a-2",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   },
   "blow_b": {
     "design": "designs/blow_b.png",
@@ -217,7 +271,13 @@
       "4XL": "2c4ea344-ea2b-4d5b-b22b-b4f011d9f86f",
       "5XL": "4e89bb19-4144-4ff9-b9fa-d707ee727573"
     },
-    "slug": "im-money-b-2"
+    "slug": "im-money-b-2",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   },
   "screw_a": {
     "design": "designs/screw_a.png",
@@ -239,7 +299,13 @@
       "4XL": "1901582a-a3a9-4f30-a59d-d074b82a57bf",
       "5XL": "e5b5a554-7e96-4d53-95d2-5de06630041c"
     },
-    "slug": "i-screw-around-a-2"
+    "slug": "i-screw-around-a-2",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   },
   "screw_b": {
     "design": "designs/screw_b.png",
@@ -261,7 +327,13 @@
       "4XL": "265211ee-0bf8-4263-8e5a-940145bf2992",
       "5XL": "a9ac5be3-b911-4d8c-a6ea-eee492dddb44"
     },
-    "slug": "im-around-b-2"
+    "slug": "im-around-b-2",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   },
   "_retired": []
 }

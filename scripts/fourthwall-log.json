@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-16T12:04:59.620Z",
+  "ranAt": "2026-12-16T12:06:11.622Z",
   "steps": [
     {
       "step": "templates",
@@ -125,12 +125,76 @@
       "reason": "already created"
     },
     {
-      "step": "photo-probe",
+      "step": "photos",
+      "key": "taco_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "taco_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "summer_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "summer_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
       "key": "tap_a",
-      "status": 200,
-      "count": 14,
-      "meta": "0::::1536:2048 | 1::::1536:2048 | 2::::1536:2048 | 3::::1536:2048 | 4::::1536:2048 | 5::::1536:2048 | 6::::1536:2048 | 7::::1536:2048 | 8::::1536:2048 | 9::::1536:2048 | 10::::1536:2048 | 11::::1536:2048 | 12::::1536:2048 | 13::::1536:2048",
-      "keys": "[\"id\",\"name\",\"slug\",\"description\",\"type\",\"state\",\"access\",\"thumbnailImage\",\"images\",\"variants\",\"additionalInformation\",\"sizeGuide\",\"customsInformation\",\"createdAt\",\"updatedAt\"]"
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "tap_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "eat_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "eat_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "blow_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "blow_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "screw_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "screw_b",
+      "ok": true,
+      "available": 14
     }
   ]
 }

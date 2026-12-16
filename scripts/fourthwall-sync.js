@@ -123,6 +123,22 @@ async function main() {
     note('created', { key: p.key, productId: made.json.productId });
     await new Promise(r => setTimeout(r, 15000)); // stay well under 5 creations per minute
   }
+  // 3. Fill in size -> variant id for every shirt that lacks it.
+  for (const key of Object.keys(state)) {
+    if (state[key].variants && Object.keys(state[key].variants).length) continue;
+    const got = await api('GET', '/products/' + state[key].productId);
+    if (!got.ok) { note('variants', { key, status: got.status, body: got.text.slice(0, 300) }); failed = true; continue; }
+    const variants = {};
+    for (const v of got.json.variants || []) {
+      const a = v.attributes || {};
+      const size = a.size && (a.size.name || a.size);
+      if (typeof size === 'string' && v.id) variants[size] = v.id;
+    }
+    if (!Object.keys(variants).length) note('variants', { key, sample: JSON.stringify((got.json.variants || [])[0] || got.json).slice(0, 380) });
+    state[key].variants = variants;
+    state[key].slug = got.json.slug;
+    fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
+  }
   saveLog();
   process.exit(failed ? 1 : 0);
 }

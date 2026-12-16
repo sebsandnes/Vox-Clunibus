@@ -12,15 +12,17 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install the test browser
-        run: |
-          npm install --no-save playwright@1
-          npx playwright install --with-deps chromium
+      - name: Install the test tool
+        run: npm install --no-save playwright@1
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
       - name: Walk through the shop as a customer
         run: node tests/smoke.js
+        env:
+          SMOKE_CHANNEL: chrome

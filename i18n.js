@@ -12,7 +12,7 @@ const NB = {
   '© 2026 Voxclunibus. All rights reserved. Printed on demand.': '© 2026 Voxclunibus. Alle rettigheter forbeholdt. Trykkes på bestilling.',
   // front page and pairs page
   'Or pick another pair': 'Eller velg et annet par',
-  'Wait for it': 'Vent litt', 'Get the pair': 'Kjøp paret', 'See all pairs': 'Se alle par',
+  'Get the pair': 'Kjøp paret', 'See all pairs': 'Se alle par',
   'More pairs': 'Flere par', 'Two shirts, one joke.': 'To skjorter, én vits.',
   'Two shirts, one joke. Free shipping on every pair.': 'To skjorter, én vits. Gratis frakt på alle par.',
   'Pair': 'Par', 'for both': 'for begge', 'free shipping': 'gratis frakt',

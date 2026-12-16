@@ -77,9 +77,7 @@ nav a:hover { border-bottom-color: var(--accent); }
 .duo-half img { flex: none; width: 100%; height: auto; min-height: 0; max-width: min(620px, 62vh); margin: 0 auto; aspect-ratio: 1; object-fit: cover; mix-blend-mode: multiply; transition: transform 0.5s; }
 .duo-half:hover img { transform: scale(1.04) rotate(-1deg); }
 .duo-b:hover img { transform: scale(1.04) rotate(1deg); }
-.duo-curtain { position: absolute; inset: 0; background: var(--accent); color: var(--white); display: flex; align-items: flex-end; padding: clamp(14px, 3vw, 40px); font-family: var(--font-display); font-stretch: 76%; font-weight: 800; font-size: clamp(30px, 6.6vw, 104px); line-height: 0.9; letter-spacing: -0.035em; animation: curtain 0.75s cubic-bezier(.7,0,.2,1) 1.3s forwards; }
-@keyframes curtain { to { transform: translateY(-101%); } }
-@media (prefers-reduced-motion: reduce) { .duo-curtain { display: none; } .duo-half img, .btn-red { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .duo-half img, .btn-red { transition: none; } }
 
 .duo-buy { display: grid; grid-template-columns: 1fr auto; gap: 20px 48px; align-items: center; padding: 28px 32px 34px; border-top: 2px solid var(--black); max-width: 1400px; margin: 0 auto; }
 .duo-buy h1 { font-size: clamp(30px, 3.6vw, 48px); margin-bottom: 8px; }

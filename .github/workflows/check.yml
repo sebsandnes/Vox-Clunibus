@@ -1,0 +1,26 @@
+name: Check the shop
+
+# Runs the customer walk-through on every pull request, so a change is tested
+# by something other than the one who wrote it before it can be published.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the test browser
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Walk through the shop as a customer
+        run: node tests/smoke.js

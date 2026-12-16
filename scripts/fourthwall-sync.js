@@ -83,7 +83,7 @@ async function main() {
   for (const p of config.products) {
     const placement = p.placement || config.placement || 'AUTO';
     const old = state[p.key];
-    if (old && old.design === p.design && old.price === p.price && (old.placement || 'AUTO') === placement) {
+    if (old && old.design === p.design && old.price === p.price && old.name === p.name && (old.placement || 'AUTO') === placement) {
       note('skip', { key: p.key, reason: 'already created' }); continue;
     }
     const file = fs.readFileSync(path.join(ROOT, p.design));

@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-16T10:21:52.381Z",
+  "ranAt": "2026-12-16T10:23:20.366Z",
   "steps": [
     {
       "step": "templates",
-      "total": 670,
+      "total": 679,
       "matches": [
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
@@ -66,8 +66,23 @@
     },
     {
       "step": "created",
+      "key": "taco_a",
+      "productId": "878304cd-26e5-4c03-935e-52c9b1177e29"
+    },
+    {
+      "step": "skip",
       "key": "taco_b",
-      "productId": "b54a884f-3ab2-4bd2-95b4-ff3720dd2c83"
+      "reason": "already created"
+    },
+    {
+      "step": "created",
+      "key": "summer_a",
+      "productId": "680a3c19-a339-43ca-be0e-3b90de162304"
+    },
+    {
+      "step": "created",
+      "key": "summer_b",
+      "productId": "61254bd2-170f-47e2-ab40-0b416afa7f5b"
     }
   ]
 }

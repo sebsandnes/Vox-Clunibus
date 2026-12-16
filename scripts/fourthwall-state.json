@@ -8,5 +8,35 @@
       "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/cc1cedd7-3251-4a33-8e3b-202cb52f08de.webp",
       "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/bbf52580-b639-44c7-873b-57388dc74ca6.webp"
     ]
+  },
+  "taco_a": {
+    "design": "designs/taco_a.png",
+    "productId": "878304cd-26e5-4c03-935e-52c9b1177e29",
+    "name": "Jeg elsker taco (A)",
+    "price": 19.99,
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/c9541e4f-9f66-4637-b4a6-6e47c8c16ec1.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/3a857422-5e95-4b44-8dda-a0fbe4864671.webp"
+    ]
+  },
+  "summer_a": {
+    "design": "designs/summer_a.png",
+    "productId": "680a3c19-a339-43ca-be0e-3b90de162304",
+    "name": "I Wish Summer Lasted Longer (A)",
+    "price": 19.99,
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/5fa7e86b-2ad3-4a45-bb50-3753b9312cb7.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/90cc0815-a210-477f-818f-804c09dc9ee7.webp"
+    ]
+  },
+  "summer_b": {
+    "design": "designs/summer_b.png",
+    "productId": "61254bd2-170f-47e2-ab40-0b416afa7f5b",
+    "name": "I'm Summer (B)",
+    "price": 19.99,
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f97f35ec-0f61-4bab-842d-081bc9e11c07.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/4d78bf47-4a5e-401d-ac1c-36d829bea7b7.webp"
+    ]
   }
 }

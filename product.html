@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111111" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:site_name" content="Voxclunibus" />
   <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
   <title>Product — Voxclunibus</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261216e" />
+  <link rel="stylesheet" href="style.css?v=20261216f" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -231,12 +229,48 @@
       .gallery-main { height: 70vw; }
       .product-page-info { padding: 32px 20px 60px; }
     }
+
+    /* 2026-12 redesign */
+    .product-page-gallery { background: var(--tile); border-right: 2px solid var(--black); }
+    .gallery-thumbs { background: var(--tile); gap: 8px; padding: 12px; }
+    .gallery-thumb { opacity: 1; border: 2px solid transparent; background: var(--white); }
+    .gallery-thumb.active { border-color: var(--black); }
+    .product-page-back { font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 600; margin-bottom: 28px; text-decoration: underline; text-underline-offset: 3px; }
+    .product-page-info h1 { font-size: clamp(40px, 5vw, 72px); line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .product-page-price span { font-family: var(--font-display); font-stretch: 80%; font-size: 30px !important; font-weight: 800 !important; }
+    .price-note { font-size: 15px; color: var(--black); background: var(--yellow); display: inline-block; padding: 2px 10px; border: 2px solid var(--black); margin: -6px 0 22px; font-weight: 600; }
+    .product-page-desc { font-size: 17px; color: #222; border-bottom: 0; padding-bottom: 0; margin-bottom: 26px; max-width: 52ch; }
+    .product-page-label { font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--black); font-weight: 800; }
+    .product-page-sizes { margin-bottom: 24px; }
+    .product-page-add { background: var(--accent); border: 2px solid var(--black); box-shadow: 5px 5px 0 var(--black); font-size: 17px; letter-spacing: 0; text-transform: none; margin-bottom: 18px; transition: transform 0.12s, box-shadow 0.12s; }
+    .product-page-add:hover { background: var(--accent); transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--black); }
+    .pair-box { border: 2px solid var(--black); background: var(--white); padding: 18px; }
+    .pair-box-head strong { font-size: 24px; font-stretch: 80%; font-weight: 800; letter-spacing: -0.02em; }
+    .pair-box-head span { font-size: 15px; color: #333; }
+    .pair-box-head .pair-thumb { border: 0; }
+    .pair-box .product-page-add { background: var(--black); box-shadow: 5px 5px 0 var(--accent); margin-bottom: 4px; }
+    .pair-box .product-page-add:hover { background: var(--black); box-shadow: 3px 3px 0 var(--accent); }
+    .buy-facts { border-top: 2px solid var(--black); }
+    .buy-facts li { font-size: 15px; color: #222; }
+    .product-page-details, .size-guide { border-top: 2px solid var(--black); }
+    .product-page-details h3, .size-guide h3 { font-size: 22px; letter-spacing: -0.02em; text-transform: none; font-weight: 800; }
+    .product-page-details ul li, .size-guide-table td, .size-guide-table p { font-size: 15px; color: #222; }
+    .product-page-details ul li::before { content: ''; width: 6px; height: 6px; background: var(--accent); top: 11px; }
+    .size-guide-table table { font-size: 15px; }
+    .size-guide-table th { font-size: 14px; background: var(--yellow); border-color: var(--black); }
+    .size-guide-table td { border-color: var(--black); }
+    @media (max-width: 768px) {
+      .product-page-gallery { border-right: 0; border-bottom: 2px solid var(--black); }
+      .gallery-main { height: 100vw; }
+      .sticky-buy { border-top: 2px solid var(--black); }
+      .sticky-buy button { background: var(--accent); border: 2px solid var(--black); font-size: 15px; letter-spacing: 0; text-transform: none; }
+    }
   </style>
 </head>
 <body>
 
   <header id="header">
-    <a href="/" class="logo">VOXCLUNIBUS</a>
+    <a href="/" class="logo">voxclunibus</a>
     <nav>
       <a href="/#shop">Shop</a>
       <a href="/faq.html">FAQ</a>
@@ -278,8 +312,8 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="cart.js?v=20261216e"></script>
-  <script src="products.js?v=20261216e"></script>
+  <script src="cart.js?v=20261216f"></script>
+  <script src="products.js?v=20261216f"></script>
   <script>
     let activeImg = 0;
 
@@ -373,10 +407,10 @@
           <div class="product-page-details">
             <h3>Product details</h3>
             <ul>
-              <li>Gildan 64000 SoftStyle — 100% ring-spun cotton</li>
+              <li>Gildan 64000 SoftStyle, 100% ring-spun cotton</li>
               <li>Pre-shrunk, true to size</li>
               <li>Direct-to-garment (DTG) print</li>
-              <li>Printed on demand — no waste, no stock</li>
+              <li>Printed on demand, so nothing is wasted</li>
               <li>Ships within 2–5 business days</li>
             </ul>
           </div>
@@ -476,6 +510,6 @@
       if (box) setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
     }
   </script>
-  <script src="cookie-banner.js?v=20261216e"></script>
+  <script src="cookie-banner.js?v=20261216f"></script>
 </body>
 </html>

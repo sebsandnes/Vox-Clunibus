@@ -5,39 +5,72 @@ function thumb(src) {
 
 function money(n) { return '$' + n.toFixed(2); }
 
-// The first pair in the product list is shown big at the top of the page.
+// Products marked hidden are in Printful but not shown in the shop yet.
+const SHOWN = PRODUCTS.filter(p => !p.hidden);
+// A pair is listed once, through the shirt that carries pairName.
+const PAIRS = SHOWN.filter(p => p.pair && p.pairName)
+  .map(a => [a, SHOWN.find(p => p.id === a.pair)]).filter(x => x[1]);
+
+// The first pair opens the page: one half says it, the other half is held
+// back behind a red curtain for a moment, then shown.
 function renderFeature() {
   const el = document.getElementById('feature');
-  if (!el) return;
-  const a = PRODUCTS.find(p => p.pair && p.pairName);
-  const b = a && PRODUCTS.find(p => p.id === a.pair);
-  if (!a || !b) return;
+  if (!el || !PAIRS.length) return;
+  const [a, b] = PAIRS[0];
   el.innerHTML = `
-    <div class="feature-inner">
-      <div class="feature-images">
-        <a href="product.html?id=${a.id}"><img src="${a.image}" alt="${a.name}" width="1000" height="1000"></a>
-        <a href="product.html?id=${b.id}"><img src="${b.image}" alt="${b.name}" width="1000" height="1000"></a>
-      </div>
-      <div class="feature-text">
-        <p class="eyebrow">Matching pair</p>
+    <div class="duo">
+      <a class="duo-half duo-a" href="product.html?id=${a.id}#pair">
+        <span class="duo-line">One shirt says it.</span>
+        <img src="${a.image}" alt="${a.name}" width="1000" height="1000">
+      </a>
+      <a class="duo-half duo-b" href="product.html?id=${b.id}#pair">
+        <span class="duo-line">The other one is it.</span>
+        <img src="${b.image}" alt="${b.name}" width="1000" height="1000">
+        <span class="duo-curtain" aria-hidden="true">Wait for it</span>
+      </a>
+    </div>
+    <div class="duo-buy">
+      <div>
         <h1>${a.pairName}</h1>
         <p>${a.pairBlurb || ''}</p>
-        <div class="feature-price"><strong>${money(a.price + b.price)}</strong><span>for both shirts · free shipping</span></div>
-        <a class="btn-dark" href="product.html?id=${a.id}#pair">Get the pair</a>
+      </div>
+      <div class="duo-cta">
+        <div class="duo-price"><strong>${money(a.price + b.price)}</strong>for both, free shipping</div>
+        <a class="btn-red" href="product.html?id=${a.id}#pair">Get the pair</a>
         <a class="feature-alt" href="#shop">or pick single shirts, ${money(a.price)} each</a>
       </div>
     </div>`;
   el.hidden = false;
 }
 
+// Every pair after the first gets a wide card with both shirts in it.
+function renderPairs() {
+  const rest = PAIRS.slice(1);
+  const sec = document.getElementById('pairs');
+  if (!sec || !rest.length) return;
+  document.getElementById('pairsGrid').innerHTML = rest.map(([a, b]) => `
+    <a class="product-card is-pair" href="product.html?id=${a.id}#pair">
+      <div class="product-img">
+        <span class="product-tag">Pair</span>
+        <img src="${thumb(a.image)}" alt="${a.name}" width="640" height="640" loading="lazy">
+        <img src="${thumb(b.image)}" alt="${b.name}" width="640" height="640" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-name">${a.pairName}</div>
+        <div class="product-price">${money(a.price + b.price)} for both</div>
+      </div>
+    </a>`).join('');
+  sec.hidden = false;
+}
+
 function renderProducts() {
-  if (typeof PRODUCTS === 'undefined' || PRODUCTS.length === 0) return;
   const grid = document.getElementById('productsGrid');
-  grid.innerHTML = PRODUCTS.map((p, i) => `
+  if (!grid) return;
+  grid.innerHTML = SHOWN.map((p, i) => `
     <a class="product-card" href="product.html?id=${p.id}">
       <div class="product-img">
-        ${p.pair ? '<span class="product-tag">Pair</span>' : ''}
-        <img src="${thumb(p.image)}" alt="${p.name}" width="640" height="640" ${i > 3 ? 'loading="lazy"' : ''}>
+        ${p.pair ? '<span class="product-tag">Half of a pair</span>' : ''}
+        <img src="${thumb(p.image)}" alt="${p.name}" width="640" height="640" loading="lazy">
       </div>
       <div class="product-info">
         <div class="product-name">${p.name}</div>
@@ -47,6 +80,7 @@ function renderProducts() {
 }
 
 renderFeature();
+renderPairs();
 renderProducts();
 updateBadge();
 

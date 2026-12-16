@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-16T11:46:38.375Z",
+  "ranAt": "2026-12-16T11:47:53.791Z",
   "steps": [
     {
       "step": "templates",
@@ -65,65 +65,75 @@
       ]
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "taco_a",
-      "productId": "59a090c2-f62c-437a-a65b-db09b7902340",
+      "reason": "already created"
+    },
+    {
+      "step": "created",
+      "key": "taco_b",
+      "productId": "5403c296-266d-4f27-bf5c-b0b31ed4c28b",
       "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
-      "key": "taco_b",
-      "reason": "already created"
-    },
-    {
-      "step": "skip",
+      "step": "created",
       "key": "summer_a",
-      "reason": "already created"
+      "productId": "3cbaafbd-5f88-45d3-991a-d0770d164a70",
+      "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "summer_b",
-      "reason": "already created"
+      "productId": "726bb557-5816-44d4-acf7-ed1340badd1c",
+      "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "tap_a",
-      "reason": "already created"
+      "productId": "7d4588c2-be05-48b0-b97f-c6640572eb0f",
+      "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "tap_b",
-      "reason": "already created"
+      "productId": "4f5e4a35-a5af-4f83-b34e-7fd7dee0631e",
+      "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "eat_a",
-      "reason": "already created"
+      "productId": "baaf4d79-ec33-4684-812a-73cfa6093cbb",
+      "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "eat_b",
-      "reason": "already created"
+      "productId": "6bda9fa6-b08f-401f-8b64-0b4304c81979",
+      "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "blow_a",
-      "reason": "already created"
+      "productId": "d20bf470-10ea-44fd-981e-bab1742fcdf0",
+      "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "blow_b",
-      "reason": "already created"
+      "productId": "af220fc5-2429-4b56-8d02-fd59dee968ce",
+      "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "screw_a",
-      "reason": "already created"
+      "productId": "9b76c9f7-7cd8-4aad-9da2-16da2d7b76bc",
+      "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "screw_b",
-      "reason": "already created"
+      "productId": "cec879bc-3634-4541-bae3-206f2f8db902",
+      "placement": "FULL_REGION"
     }
   ]
 }

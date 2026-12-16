@@ -1,24 +1,25 @@
 {
   "taco_b": {
     "design": "designs/taco_b_v2.png",
-    "productId": "b54a884f-3ab2-4bd2-95b4-ff3720dd2c83",
+    "productId": "5403c296-266d-4f27-bf5c-b0b31ed4c28b",
     "name": "Jeg elsker taco (B)",
-    "price": 19.99,
+    "price": 25,
+    "placement": "FULL_REGION",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/cc1cedd7-3251-4a33-8e3b-202cb52f08de.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/bbf52580-b639-44c7-873b-57388dc74ca6.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/791fd727-f43f-4fc0-ad6f-397ef247e0da.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/870c6038-e12b-4b72-ad47-8e7d5db9af09.webp"
     ],
     "variants": {
-      "S": "2bc5efeb-8a8e-4444-a11c-c5e79373f004",
-      "M": "686a0d56-dbe3-45c7-8374-cfdcca84cfa9",
-      "L": "3921e34d-417c-4728-be83-4f3458a62549",
-      "XL": "96de1ef7-ac00-4504-91d6-2195759fc2c0",
-      "2XL": "074ae306-5e4a-4cb9-a8b6-e5775a25b0eb",
-      "3XL": "c1480eb4-69d4-41fd-a66c-61673e2dbeec",
-      "4XL": "12c2df18-779d-4090-8632-832a0f792989",
-      "5XL": "b8c26315-6795-4339-8b52-a58153ff94e5"
+      "S": "238caec6-03d2-438a-8f50-ba9541091e76",
+      "M": "aab9c21e-04b9-41d1-ae86-6cd4d2a1e3e9",
+      "L": "c936cedf-0382-416a-b382-ff3effa21a22",
+      "XL": "5b3a05f3-80d2-45d4-a76e-37eeaaa5dbb2",
+      "2XL": "1bfad24d-754d-4d41-801b-4841a23420f4",
+      "3XL": "34f97611-29e5-4fa2-ac8e-19e89e8657b8",
+      "4XL": "b4ca66aa-9bab-4fc4-9d07-0ee70dc5fe96",
+      "5XL": "d5fb6f3b-5125-4535-b26d-a679f3ea7cff"
     },
-    "slug": "jeg-elsker-taco-b"
+    "slug": "jeg-elsker-taco-b-2"
   },
   "taco_a": {
     "design": "designs/taco_a.png",
@@ -44,215 +45,236 @@
   },
   "summer_a": {
     "design": "designs/summer_a.png",
-    "productId": "680a3c19-a339-43ca-be0e-3b90de162304",
+    "productId": "3cbaafbd-5f88-45d3-991a-d0770d164a70",
     "name": "I Wish Summer Lasted Longer (A)",
-    "price": 19.99,
+    "price": 24.99,
+    "placement": "FULL_REGION",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/5fa7e86b-2ad3-4a45-bb50-3753b9312cb7.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/90cc0815-a210-477f-818f-804c09dc9ee7.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/12a180c8-67f9-41a9-a124-aa4d268dff6d.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/dbfb720d-6ef6-4f3f-977e-70d9aa6238b7.webp"
     ],
     "variants": {
-      "S": "0a4fdc65-9a6f-4e92-b64b-59abfc48b6e6",
-      "M": "e5a7efbb-d141-4dce-9ea3-a676e78db873",
-      "L": "cfc6bdeb-fffc-4ee0-b99b-3a4c33a802a6",
-      "XL": "c8483bd0-016f-46d5-ad5d-671d5a1e3da7",
-      "2XL": "180a5da9-442e-4d5b-843f-b33fcb16f54d",
-      "3XL": "09af22a8-5c28-464c-aa27-e368f6cca910",
-      "4XL": "835188ab-bed5-4979-b738-c991ea6b1f99",
-      "5XL": "6a01774c-e49a-4edb-b4a7-336e30bdd133"
+      "S": "ab962217-da0d-4ffa-ae93-6555bad4267d",
+      "M": "4fb86734-273b-4fa9-b028-06e26069bcb2",
+      "L": "45f9b29c-d05e-4944-8c98-4c7bb47151f2",
+      "XL": "bbd9ad22-1fd6-4eb6-b00f-88ebba1495e3",
+      "2XL": "e4617215-cf28-43ae-8854-fda694f2d699",
+      "3XL": "10a45418-f18a-47a0-80a1-6da3f90a94f6",
+      "4XL": "a368b2bb-c293-43f6-83b5-ac5c65b8ed7b",
+      "5XL": "7b566ea7-f0b5-43ab-83a5-ea5145456be1"
     },
-    "slug": "i-wish-summer-lasted-longer-a"
+    "slug": "i-wish-summer-lasted-longer-a-2"
   },
   "summer_b": {
     "design": "designs/summer_b.png",
-    "productId": "61254bd2-170f-47e2-ab40-0b416afa7f5b",
+    "productId": "726bb557-5816-44d4-acf7-ed1340badd1c",
     "name": "I'm Summer (B)",
-    "price": 19.99,
+    "price": 25,
+    "placement": "FULL_REGION",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f97f35ec-0f61-4bab-842d-081bc9e11c07.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/4d78bf47-4a5e-401d-ac1c-36d829bea7b7.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/a92c3a89-94df-4ac2-b649-3d2b96deb93e.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/8753d8d4-8f88-41e1-ae56-0dc00f50e724.webp"
     ],
     "variants": {
-      "S": "893d8453-6b56-478b-b030-d13557400985",
-      "M": "724f2044-02e8-4ced-9a66-478f1a9bd253",
-      "L": "164dd071-497d-40f0-9dc3-a83e507bf9c5",
-      "XL": "568b2c27-9da1-44a7-8b31-bba24fccdbff",
-      "2XL": "a2ca16d5-68b4-4535-b20a-e9ec59628bb7",
-      "3XL": "9a4c238c-535f-4864-9eff-6f497b07b06d",
-      "4XL": "8a9749f6-21ad-4763-a965-409b512dbe6c",
-      "5XL": "c3f1c2ce-4369-4928-8632-86c5467a9c27"
+      "S": "8f8ea391-5d63-4413-8fac-360c6e6b8687",
+      "M": "dc3f4923-5e20-4e2b-a059-e10c01be0b34",
+      "L": "923bab04-cb66-4cab-a73e-5d18ad27863b",
+      "XL": "e7ef41a1-807d-452f-b12c-a154d2c86413",
+      "2XL": "62069c67-d52e-454f-9bc5-27a50647cf65",
+      "3XL": "87f22c9d-27fa-4fd0-8cbe-141109914edc",
+      "4XL": "dbf523de-a468-47b9-a677-0a425081f3c9",
+      "5XL": "0934b496-a675-418c-8e68-8c9e609e566a"
     },
-    "slug": "im-summer-b"
+    "slug": "im-summer-b-2"
   },
   "tap_a": {
     "design": "designs/tap_a.png",
-    "productId": "f0274889-7a12-4325-a3f6-6c9664a6f145",
+    "productId": "7d4588c2-be05-48b0-b97f-c6640572eb0f",
     "name": "I'd Tap That (A)",
-    "price": 23.99,
+    "price": 24.99,
+    "placement": "FULL_REGION",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/8d93e504-009d-49ee-b73a-31a3dd1aad47.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/14fa1032-63e0-4910-811f-b6f413b51122.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/2dff11af-f9a3-4540-b9a4-8d85736c563a.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/e8033084-e365-44f0-821d-8945f5719701.webp"
     ],
     "variants": {
-      "S": "7251ad63-682a-4b9d-afb9-db9b431d5ce6",
-      "M": "51d9e787-5973-4e36-9c61-ebda39dfb918",
-      "L": "cf917b4d-bf2e-47ff-a6c6-af814fa7db44",
-      "XL": "c8d39a1c-aa70-4ef9-9461-9cd02c03461e",
-      "2XL": "458a41c3-b90f-439d-85b2-201e89beb7c9",
-      "3XL": "db5dea67-6d61-4854-ab27-f6de7b3562fc",
-      "4XL": "7e894a86-438d-41db-87fd-8ac034e5ac1c",
-      "5XL": "4adc43bc-a99f-4a6d-bec2-a823719ecd93"
+      "S": "c678e128-e232-45c5-89a5-58b980abe3f9",
+      "M": "178b8ec2-bcfc-4b66-9734-d05294cc264d",
+      "L": "a079e66f-1296-4d97-86a7-196c7f4b1e2c",
+      "XL": "9499e7bb-56a7-4802-81df-4f3062eea83c",
+      "2XL": "2f117e3d-a4b9-405b-af4e-25fa9241fcf8",
+      "3XL": "ec85824d-ace2-428b-a287-308cf97b11e2",
+      "4XL": "14c63760-a89d-462a-a802-9813347ab7ad",
+      "5XL": "6b62606b-76ea-47ba-8229-19d7a8bb6fbb"
     },
-    "slug": "id-tap-that-a"
+    "slug": "id-tap-that-a-2"
   },
   "tap_b": {
     "design": "designs/tap_b.png",
-    "productId": "2e1647c2-5da0-44ef-bffb-4befa4711871",
+    "productId": "4f5e4a35-a5af-4f83-b34e-7fd7dee0631e",
     "name": "I'm That (B)",
-    "price": 23.99,
+    "price": 25,
+    "placement": "FULL_REGION",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/38369a7a-4ea3-44db-8a93-7da18e0082ed.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/1785d229-2bdf-4c97-81e6-5b4bb6fafca6.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/c4e946e3-c653-4b71-80bd-8b66ba00ac8d.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/0f027197-118b-4172-aacf-1acf5e855720.webp"
     ],
     "variants": {
-      "S": "2d346ea8-537a-4796-b9ff-53eb093525c6",
-      "M": "b4c926a8-9ded-4a97-8f56-4e3fe8f0d4e9",
-      "L": "eb04afa1-20a3-40e9-b628-dc4afa1f2e13",
-      "XL": "c7ae1d35-4592-41d5-af0b-e3b31f7ba0f8",
-      "2XL": "fad22557-b57a-4f5d-9b9a-e5b473e317b6",
-      "3XL": "cdc3d468-eba4-44a7-baad-bfcb36c96943",
-      "4XL": "25bd0f47-3fcb-415b-b2f8-adebdbc2076b",
-      "5XL": "37680ac7-0e51-4d04-9674-53fc47eeed37"
+      "S": "547fa60b-5e57-4a07-b416-01e09334b70f",
+      "M": "9467c903-99ab-409e-b6f8-081e008e1000",
+      "L": "4d5ff6be-199b-4860-841c-6a8fc044915b",
+      "XL": "aaeff11f-611f-4865-9dee-007f08477981",
+      "2XL": "56eb736d-7bcf-4c53-8e37-1448af36a835",
+      "3XL": "854082e4-9e09-4221-aa97-0db092d431c2",
+      "4XL": "0daa4d2e-aae1-4ebf-9b95-3d9c2fec1c0d",
+      "5XL": "25874c6c-dd35-4ef2-ba4d-33ac6872df67"
     },
-    "slug": "im-that-b"
+    "slug": "im-that-b-2"
   },
   "eat_a": {
     "design": "designs/eat_a.png",
-    "productId": "20251279-7e03-467b-8015-476f262dfafd",
+    "productId": "baaf4d79-ec33-4684-812a-73cfa6093cbb",
     "name": "I Love Eating Out (A)",
-    "price": 23.99,
+    "price": 24.99,
+    "placement": "FULL_REGION",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f3917352-85aa-4ede-872d-e46eb0e0be45.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/96da8238-0802-4c6c-b525-a448dca45efa.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/b9f2fd90-9f4d-42ce-9113-5acff4d41dc1.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/0e4c03e0-24ae-4901-81f9-b9481c3f1b7c.webp"
     ],
     "variants": {
-      "S": "ac576e14-73b7-482c-afc7-d255abaa05e7",
-      "M": "46320bf1-d97d-445a-8d3c-b49bb2bcff78",
-      "L": "463568ea-da17-4c88-bfba-a6ab3e3bd340",
-      "XL": "75404e28-2314-4d79-a65c-e99fcbc982f6",
-      "2XL": "784e2c10-bfcd-48df-8fa9-6b54589326a6",
-      "3XL": "05c8a705-7149-49c5-9ff2-f88f54b22b58",
-      "4XL": "a7a02575-153e-49e4-bbf3-4cc34f881352",
-      "5XL": "d2435ab9-7c85-411a-b982-890af2340366"
+      "S": "e78e77db-9c27-47a8-9d31-5962b361656d",
+      "M": "f1ed0365-d52d-4d4b-bd96-b76f637cbeda",
+      "L": "13d97136-db1a-482e-9bc8-516d82b2bb43",
+      "XL": "d955c6cf-9f85-467a-aa36-41fbde5643d0",
+      "2XL": "9f11ade6-0ef8-4f6b-8fb9-8d442febd777",
+      "3XL": "4d946bb7-fbf5-41a9-b380-26bcbaeeaffa",
+      "4XL": "43c1bbfd-2bab-4ac8-8075-97038b129c7c",
+      "5XL": "2b83b57b-4968-4871-bd02-48c0a24a0611"
     },
-    "slug": "i-love-eating-out-a"
+    "slug": "i-love-eating-out-a-2"
   },
   "eat_b": {
     "design": "designs/eat_b.png",
-    "productId": "4060b68b-a143-46e0-bc90-d3402f6b46ee",
+    "productId": "6bda9fa6-b08f-401f-8b64-0b4304c81979",
     "name": "I'm Out (B)",
-    "price": 23.99,
+    "price": 25,
+    "placement": "FULL_REGION",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/bfae13eb-cd77-47f4-ba29-46a7d970483b.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/770d7d3d-1972-4e3c-beb7-9e754e574d28.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/0d2c3898-ea30-4ff8-9f76-b4da874b4ba5.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/bc1c56bb-2ec4-47e4-9010-549a584e43c7.webp"
     ],
     "variants": {
-      "S": "7a791756-ce14-4fdb-82ef-6db8165c2876",
-      "M": "517289fb-c068-4d00-87dd-bba961f82f69",
-      "L": "7e539e23-b793-40d8-9fb4-63e0ef5c4e7e",
-      "XL": "6b11d034-5717-4c46-b655-01d1510fa72b",
-      "2XL": "47d48a25-c3f9-472d-bb19-0ff9818378c3",
-      "3XL": "e270efe9-d94d-41b3-9dee-3deb00b754fc",
-      "4XL": "cd69e686-c037-46cc-8440-149578bba669",
-      "5XL": "1cd7b65a-fbe9-4d2d-9fe9-6f244af3e2db"
+      "S": "aea2ac0a-0722-4824-983a-bbac68ea4c64",
+      "M": "4becbab6-5881-476e-95be-91f68046a753",
+      "L": "d9ecddf2-2fba-485c-966b-494f7d6f511f",
+      "XL": "02b0564e-6616-4b96-bd63-860d60b7e1c3",
+      "2XL": "3291d444-fb77-43ba-a321-493aa9ce22bd",
+      "3XL": "2c88fa51-e658-4728-aac1-c95ceb347a3e",
+      "4XL": "e5f7cd7b-3ca6-4bc7-8688-885e81a003c0",
+      "5XL": "fbed4e11-0a94-430f-8751-48e89f67bf5c"
     },
-    "slug": "im-out-b"
+    "slug": "im-out-b-2"
   },
   "blow_a": {
     "design": "designs/blow_a.png",
-    "productId": "f693994a-5efb-499a-a428-30a4daeb41e2",
+    "productId": "d20bf470-10ea-44fd-981e-bab1742fcdf0",
     "name": "I Blow Money (A)",
-    "price": 23.99,
+    "price": 24.99,
+    "placement": "FULL_REGION",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/49996209-c80b-4737-8192-a1271136e91b.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/62013ada-52e3-4815-8d52-5fec4cf14ab0.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/9b7d08bf-e9e4-4428-ba18-5b01ae460291.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/a9579fee-3bb3-4cd5-be8f-a9e1be604ed9.webp"
     ],
     "variants": {
-      "S": "98260603-1e92-4999-8ef9-533ac723c8f3",
-      "M": "ad4bdb60-022e-4f1d-84ce-6dbd1fd18b87",
-      "L": "7b152037-2865-4c80-b454-28c4db7fd99d",
-      "XL": "8468721a-875d-4dda-825e-40afe485c079",
-      "2XL": "9c5ff8f4-8469-49e4-9d73-a6d52b8aa0b6",
-      "3XL": "959e2b33-7a58-432f-9fab-2416fc56afbf",
-      "4XL": "0f707c22-431e-4f55-940f-f344c6dfbf61",
-      "5XL": "619678b7-bda7-4efc-bb5e-b11d68857e89"
+      "S": "49284a54-4fcb-4ef5-9e97-e479dfa9e1cf",
+      "M": "c3898cd5-9da8-4167-b064-29c67c1e9ace",
+      "L": "a91c0c28-8ae5-4273-a25b-48d2666c1b90",
+      "XL": "1380290b-e7e2-4985-b93c-44e71bda1013",
+      "2XL": "d525e0ec-5c67-49a9-b8c9-ca2384961a68",
+      "3XL": "11c0b6e1-eb89-492d-8d7e-6ee96d970d6a",
+      "4XL": "b1dd81ae-3042-4da4-80ec-8c6254cffa78",
+      "5XL": "15cfd18d-7a93-45e0-b3ce-813e0d908c9b"
     },
-    "slug": "i-blow-money-a"
+    "slug": "i-blow-money-a-2"
   },
   "blow_b": {
     "design": "designs/blow_b.png",
-    "productId": "6627b22d-87e9-420d-a5a6-d384d8f29d39",
+    "productId": "af220fc5-2429-4b56-8d02-fd59dee968ce",
     "name": "I'm Money (B)",
-    "price": 23.99,
+    "price": 25,
+    "placement": "FULL_REGION",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/92e50ea3-e33f-4fdc-8b46-ca4d218dc4d7.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/fab80953-feb4-4e9f-980e-fed35f0484cf.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/67447914-b252-4fb5-8382-4fbfc05fd1be.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/21ae9eac-5f96-465c-ad81-54014df526f2.webp"
     ],
     "variants": {
-      "S": "0896da74-8cae-4167-a6a5-f0ecdbfa2607",
-      "M": "514eef95-04bc-4bd5-8dff-8f59e19a260c",
-      "L": "0df1b214-1b92-4f29-bbe0-f62d5c8569be",
-      "XL": "273c3e4a-6090-4a50-a0e6-242447eeac50",
-      "2XL": "d23da50f-16b4-4bee-b5c1-5893cd952bf6",
-      "3XL": "5a594dd6-adac-4097-8592-2a56f0ff645c",
-      "4XL": "6e9c4916-c6f4-405f-92f9-7fadcc7c9c01",
-      "5XL": "3bd38d48-8859-4533-9b16-17ed57e92486"
+      "S": "aac51944-1674-461f-a91a-e136744792dc",
+      "M": "39d8062e-bbd4-46c4-8685-ecf142905df2",
+      "L": "58089d26-a85c-400e-af23-526c47a1bb75",
+      "XL": "f156b917-e398-4856-9669-36805c9bd1ca",
+      "2XL": "ec091885-fc94-4cb3-bce5-5ace7bc1a28c",
+      "3XL": "3fa509c2-2fe1-47b9-a331-4e4c39eb3077",
+      "4XL": "2c4ea344-ea2b-4d5b-b22b-b4f011d9f86f",
+      "5XL": "4e89bb19-4144-4ff9-b9fa-d707ee727573"
     },
-    "slug": "im-money-b"
+    "slug": "im-money-b-2"
   },
   "screw_a": {
     "design": "designs/screw_a.png",
-    "productId": "56b85217-9d7a-4ff2-9ccc-736c86225dba",
+    "productId": "9b76c9f7-7cd8-4aad-9da2-16da2d7b76bc",
     "name": "I Screw Around (A)",
-    "price": 23.99,
+    "price": 24.99,
+    "placement": "FULL_REGION",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/ec430092-6bcb-481a-8e5e-57a15ae3f341.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/8d2538d6-0362-417a-9295-60e487747eee.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/87e0c3b3-352e-4859-b10d-a181d2c18cbc.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/d01d9ae5-28e5-44e1-87dc-b7bfcbb3989e.webp"
     ],
     "variants": {
-      "S": "796effd7-f0da-405c-bd97-20ad4112777c",
-      "M": "1b44c721-52bd-4d57-be03-525fb92cc397",
-      "L": "ff74243b-9116-4f55-a150-a213ab4e7aeb",
-      "XL": "e625a4df-3d79-4d92-bf21-ccef9f6f456d",
-      "2XL": "26f14f2d-b902-4049-bb65-19e0020a5096",
-      "3XL": "29c6a2f3-4a28-42b5-82cd-1bb97342ef70",
-      "4XL": "0ccaf490-50cb-4084-b48d-fe29ade18644",
-      "5XL": "22cc968c-87cf-4673-8a53-576cb2bdfce6"
+      "S": "793e4998-f29a-477b-956c-142c86adb198",
+      "M": "34a4e7c4-cce2-4e03-8d99-7c4bee7cecd9",
+      "L": "d7aee289-6195-4dac-9e02-e136bcec3fca",
+      "XL": "6f5a5540-e98d-4998-8f3e-2aef596a3814",
+      "2XL": "bb8461e9-5f2e-487e-aa92-32e467673f2d",
+      "3XL": "f2761fe8-194b-42b4-bc93-1a3002a43e12",
+      "4XL": "1901582a-a3a9-4f30-a59d-d074b82a57bf",
+      "5XL": "e5b5a554-7e96-4d53-95d2-5de06630041c"
     },
-    "slug": "i-screw-around-a"
+    "slug": "i-screw-around-a-2"
   },
   "screw_b": {
     "design": "designs/screw_b.png",
-    "productId": "596a6373-6fe4-49c5-b2a0-4dc6983eca82",
+    "productId": "cec879bc-3634-4541-bae3-206f2f8db902",
     "name": "I'm Around (B)",
-    "price": 23.99,
+    "price": 25,
+    "placement": "FULL_REGION",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/cb3bdf8b-05a4-48c7-8096-cc8058b09bb0.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f66eac75-9a71-41de-8932-8f623cb73902.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/9d38816c-7ab1-49d5-8692-47327debcdd8.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/bd6c108d-d423-4da8-a3de-07214886f6b5.webp"
     ],
     "variants": {
-      "S": "dae70224-625c-4a38-8583-68211d800e1b",
-      "M": "70acd3b8-b590-46cf-820f-453877a2ae3e",
-      "L": "eddc95ae-5eeb-43a4-be8e-248b0d49ff2b",
-      "XL": "b50b4b6e-66a6-4b9e-937d-55081077e179",
-      "2XL": "8cc19533-3ccb-4bfe-9fba-6d74697b899f",
-      "3XL": "e8f77da2-3b2a-4708-94d8-04805a201435",
-      "4XL": "63c6437c-ab5a-480e-b2fb-388c9651dd27",
-      "5XL": "1392ac9e-d376-4141-9b96-461c41fc6127"
+      "S": "a9139873-9ff7-4dbc-bfa9-679bf8310208",
+      "M": "20aa2b17-822e-453a-b060-99a4e51f9785",
+      "L": "b4e0e11a-7630-4270-9f7e-17690fa0bcc1",
+      "XL": "47486083-6310-4dba-910d-9ad6cfde5adb",
+      "2XL": "fe1bd932-4dca-4dc6-99af-d395dbe8309e",
+      "3XL": "426276c9-1cab-4239-83bd-0302e9f0d57c",
+      "4XL": "265211ee-0bf8-4263-8e5a-940145bf2992",
+      "5XL": "a9ac5be3-b911-4d8c-a6ea-eee492dddb44"
     },
-    "slug": "im-around-b"
+    "slug": "im-around-b-2"
   },
   "_retired": [
-    "878304cd-26e5-4c03-935e-52c9b1177e29"
+    "878304cd-26e5-4c03-935e-52c9b1177e29",
+    "b54a884f-3ab2-4bd2-95b4-ff3720dd2c83",
+    "680a3c19-a339-43ca-be0e-3b90de162304",
+    "61254bd2-170f-47e2-ab40-0b416afa7f5b",
+    "f0274889-7a12-4325-a3f6-6c9664a6f145",
+    "2e1647c2-5da0-44ef-bffb-4befa4711871",
+    "20251279-7e03-467b-8015-476f262dfafd",
+    "4060b68b-a143-46e0-bc90-d3402f6b46ee",
+    "f693994a-5efb-499a-a428-30a4daeb41e2",
+    "6627b22d-87e9-420d-a5a6-d384d8f29d39",
+    "56b85217-9d7a-4ff2-9ccc-736c86225dba",
+    "596a6373-6fe4-49c5-b2a0-4dc6983eca82"
   ]
 }

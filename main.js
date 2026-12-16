@@ -11,9 +11,27 @@ const SHOWN = PRODUCTS.filter(p => !p.hidden);
 let PAIRS = SHOWN.filter(p => p.pair && p.pairName)
   .map(a => [a, SHOWN.find(p => p.id === a.pair)]).filter(x => x[1]);
 // A pair written in Norwegian opens the page for Norwegian visitors only.
+const pairKey = a => a.id.replace(/^par_/, '').replace(/_a$/, '');
 function orderPairs() {
-  if (PRICING.country === 'NO') return;
-  PAIRS = PAIRS.filter(x => x[0].lang !== 'nb').concat(PAIRS.filter(x => x[0].lang === 'nb'));
+  if (PRICING.country !== 'NO') PAIRS = PAIRS.filter(x => x[0].lang !== 'nb').concat(PAIRS.filter(x => x[0].lang === 'nb'));
+  // A link like voxclunibus.com/?p=tap opens with that pair, so the link in a
+  // video's bio can show the same shirts as the video.
+  const asked = new URLSearchParams(location.search).get('p');
+  if (asked) showPairFirst(asked);
+}
+function showPairFirst(key) {
+  const i = PAIRS.findIndex(x => pairKey(x[0]) === key);
+  if (i > 0) PAIRS.unshift(PAIRS.splice(i, 1)[0]);
+  return i >= 0;
+}
+// Tapping a pair in the row under the buy button puts it at the top.
+function pickPair(key) {
+  if (!showPairFirst(key)) return;
+  renderFeature();
+  renderPairs();
+  const b = document.querySelector('.duo-curtain');
+  if (b) b.remove(); // the visitor chose it, so nothing to reveal
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // The first pair opens the page: one half says it, the other half is held
@@ -40,9 +58,13 @@ function renderFeature() {
       <div class="duo-cta">
         <div class="duo-price"><strong>${money(a.price + b.price)}</strong>${tr('for both')}, ${taxNote()}, ${tr('free shipping')}</div>
         <a class="btn-red" href="product.html?id=${a.id}#pair">${tr('Get the pair')}</a>
-        <a class="feature-alt" href="pairs.html">${tr('See all pairs')}</a>
+        <p class="duo-trust">${tr('14 days to change your mind.')} ${tr('Secure checkout, run by Fourthwall')}</p>
       </div>
-    </div>`;
+    </div>
+    ${PAIRS.length > 1 ? `<div class="pair-row">
+      <span>${tr('Or pick another pair')}</span>
+      <div class="pair-chips">${PAIRS.slice(1).map(([x]) => `<button type="button" onclick="pickPair('${pairKey(x)}')"><img src="${x.image}" alt="" width="64" height="64">${x.pairName}</button>`).join('')}</div>
+    </div>` : ''}`;
   el.hidden = false;
 }
 

@@ -67,5 +67,15 @@ whenPricing(() => {
   sel.setAttribute('aria-label', 'Country for prices');
   sel.innerHTML = Object.keys(names).map(c => `<option value="${c}"${c === PRICING.country ? ' selected' : ''}>${tr(names[c])}</option>`).join('');
   sel.addEventListener('change', () => setCountry(sel.value));
-  strip.appendChild(sel);
+  // On a phone the picker sits at the bottom of the page, so the yellow strip
+  // stays one line and the shirts come sooner.
+  const foot = document.querySelector('.footer-bottom');
+  if (foot && window.matchMedia('(max-width: 768px)').matches) {
+    const wrap = document.createElement('p');
+    wrap.className = 'country-foot';
+    wrap.appendChild(sel);
+    foot.prepend(wrap);
+  } else {
+    strip.appendChild(sel);
+  }
 });

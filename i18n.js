@@ -53,6 +53,7 @@ const NB = {
   'Complete the pair': 'Fullfør paret', 'Add {name} and shipping is free': 'Legg til {name}, så er frakten gratis',
   // cookie notice
   'We only store what the shop needs to work: your bag. The checkout is run by Fourthwall, which sets its own cookies there. No tracking or advertising cookies.': 'Vi lagrer bare det butikken trenger for å virke: handlekurven din. Kassen drives av Fourthwall, som setter egne informasjonskapsler der. Ingen sporing eller reklame.',
+  'We only store your bag. No tracking.': 'Vi lagrer bare handlekurven din. Ingen sporing.',
   'Learn more': 'Les mer', 'Got it': 'Greit',
   // what each shirt says about itself
   'Norwegian for I love tacos.': 'En helt uskyldig setning.',

@@ -5,7 +5,7 @@
   banner.id = 'cookie-banner';
   banner.innerHTML = `
     <div class="cookie-content">
-      <p>We only store what the shop needs to work: your bag. The checkout is run by Fourthwall, which sets its own cookies there. No tracking or advertising cookies. <a href="privacy.html">Learn more</a></p>
+      <p><span class="cookie-long">We only store what the shop needs to work: your bag. The checkout is run by Fourthwall, which sets its own cookies there. No tracking or advertising cookies.</span><span class="cookie-short">We only store your bag. No tracking.</span> <a href="privacy.html">Learn more</a></p>
       <button onclick="acceptCookies()">Got it</button>
     </div>
   `;
@@ -54,15 +54,33 @@
       flex-shrink: 0;
     }
     .cookie-content button:hover { opacity: 0.85; }
+    .cookie-short { display: none; }
+    /* On a phone the notice is one short line, so it never covers the size buttons. */
     @media (max-width: 768px) {
-      #cookie-banner { padding: 16px 20px; }
-      .cookie-content { flex-direction: column; align-items: flex-start; gap: 12px; }
-      .cookie-content button { width: 100%; text-align: center; }
+      #cookie-banner { padding: 8px 14px; }
+      .cookie-content { gap: 10px; }
+      .cookie-content p { font-size: 13px; line-height: 1.35; }
+      .cookie-content button { padding: 6px 14px; font-size: 13px; }
+      .cookie-long { display: none; }
+      .cookie-short { display: inline; }
     }
   `;
 
   document.head.appendChild(style);
   document.body.appendChild(banner);
+
+  // The notice only informs; nothing here needs consent. So it also goes away by
+  // itself once the visitor starts using the page, instead of sitting on top of
+  // the buy button.
+  const seen = e => {
+    if (e.type === 'scroll' && window.scrollY < 120) return;
+    if (e.target && e.target.closest && e.target.closest('#cookie-banner')) return;
+    window.removeEventListener('scroll', seen);
+    document.removeEventListener('pointerdown', seen);
+    if (document.getElementById('cookie-banner')) acceptCookies();
+  };
+  window.addEventListener('scroll', seen, { passive: true });
+  document.addEventListener('pointerdown', seen);
 })();
 
 function acceptCookies() {

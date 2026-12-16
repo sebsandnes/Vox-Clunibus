@@ -106,6 +106,12 @@ async function run() {
     // Nothing on the product page may be wider than the phone screen.
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (wide > 2) fail(`${code} pair page`, `page is ${wide} px wider than the screen`);
+    // The same on a laptop: both columns must fit and be about equally wide.
+    await page.setViewportSize({ width: 1100, height: 800 });
+    await page.waitForTimeout(200);
+    const cols = await page.evaluate(() => ['.product-page-gallery', '.product-page-info'].map(s => Math.round(document.querySelector(s).getBoundingClientRect().width)).concat(document.documentElement.scrollWidth - window.innerWidth));
+    if (cols[2] > 2 || Math.abs(cols[0] - cols[1]) > 40) fail(`${code} pair page on a laptop`, `columns are ${cols[0]} and ${cols[1]} px, overflow ${cols[2]} px`);
+    await page.setViewportSize({ width: 390, height: 800 });
     // A pair shows both shirts in the first picture.
     const firstPic = await page.locator('.gallery-main img').first().getAttribute('src');
     if (!/^images\/pair\//.test(firstPic || '') || !fs.existsSync(path.join(ROOT, firstPic))) fail(`${code} pair page`, `first picture is "${firstPic}"`);

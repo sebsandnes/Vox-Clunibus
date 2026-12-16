@@ -321,7 +321,7 @@
     function getProductFromUrl() {
       const params = new URLSearchParams(window.location.search);
       const id = params.get('id');
-      return PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
+      return PRODUCTS.find(p => p.id === id && !p.hidden) || PRODUCTS[0];
     }
 
     function switchImage(index) {

@@ -40,6 +40,48 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
+    id: "par_summer_a",
+    pair: "par_summer_b",
+    hidden: true,
+    name: "I Wish Summer Lasted Longer",
+    pairName: "I wish summer lasted longer",
+    pairBlurb: "One of you says it. The other one is wearing the answer.",
+    price: 27.99,
+    emoji: "☀️",
+    image: "images/mockups/par_summer_a-00-main.jpg",
+    images: [
+      "images/mockups/par_summer_a-00-main.jpg",
+      "images/mockups/par_summer_a-01-front.jpg",
+      "images/mockups/par_summer_a-02-back.jpg"
+    ],
+    description: "A perfectly innocent wish. One half of a matching pair, and it only gets funny next to shirt B.",
+    printful: { blank: 12, color: "White", design: "designs/summer_a.png" },
+    variants: {
+      White: { S: "par_summer_a_S", M: "par_summer_a_M", L: "par_summer_a_L", XL: "par_summer_a_XL", "2XL": "par_summer_a_2XL", "3XL": "par_summer_a_3XL" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_summer_b",
+    pair: "par_summer_a",
+    hidden: true,
+    name: "I'm Summer",
+    price: 27.99,
+    emoji: "☀️",
+    image: "images/mockups/par_summer_b-00-main.jpg",
+    images: [
+      "images/mockups/par_summer_b-00-main.jpg",
+      "images/mockups/par_summer_b-01-front.jpg",
+      "images/mockups/par_summer_b-02-back.jpg"
+    ],
+    description: "The other half of the pair. Stand next to the person wearing shirt A.",
+    printful: { blank: 12, color: "White", design: "designs/summer_b.png" },
+    variants: {
+      White: { S: "par_summer_b_S", M: "par_summer_b_M", L: "par_summer_b_L", XL: "par_summer_b_XL", "2XL": "par_summer_b_2XL", "3XL": "par_summer_b_3XL" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
     id: "prod_001",
     name: "It's Not a Chair, It's a Throne",
     price: 27.99,

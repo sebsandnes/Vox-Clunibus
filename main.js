@@ -29,13 +29,10 @@ function pickPair(key) {
   if (!showPairFirst(key)) return;
   renderFeature();
   renderPairs();
-  const b = document.querySelector('.duo-curtain');
-  if (b) b.remove(); // the visitor chose it, so nothing to reveal
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// The first pair opens the page: one half says it, the other half is held
-// back behind a red curtain for a moment, then shown.
+// The first pair opens the page, both halves side by side.
 function renderFeature() {
   const el = document.getElementById('feature');
   if (!el || !PAIRS.length) return;
@@ -47,7 +44,6 @@ function renderFeature() {
       </a>
       <a class="duo-half duo-b" href="product.html?id=${b.id}#pair">
         <img src="${b.image}" alt="${b.name}" width="1000" height="1000">
-        <span class="duo-curtain" aria-hidden="true">${tr('Wait for it')}</span>
       </a>
     </div>
     <div class="duo-buy">

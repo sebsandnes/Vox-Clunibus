@@ -27,8 +27,11 @@ const fail = (where, what) => { problems.push(`${where}: ${what}`); console.log(
 function serve(visitor) {
   return http.createServer((req, res) => {
     const url = req.url.split('?')[0];
+    // The visitor counter only exists on Vercel; here it is an empty file.
+    if (url.startsWith('/_vercel/')) { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end(''); }
     if (url.startsWith('/api/prices')) { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(visitor)); }
-    const file = path.join(ROOT, url === '/' ? 'index.html' : decodeURIComponent(url));
+    // Short addresses for links in videos (see vercel.json) show the front page.
+    const file = path.join(ROOT, url === '/' || /^\/(tt|ig|sc|jo|yt)[a-z0-9]{0,8}$/.test(url) ? 'index.html' : decodeURIComponent(url));
     if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('not found'); }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);
@@ -86,6 +89,14 @@ async function run() {
     await page.waitForTimeout(2500);
     const hero = await page.locator('.duo-price').innerText().catch(() => '');
     if (!(code === 'NO' ? /kr/.test(hero) && /mva/.test(hero) : /\$/.test(hero))) fail(`${code} front page`, `price line reads "${hero.replace(/\s+/g, ' ')}"`);
+
+    // A link from a video (voxclunibus.com/tt3?p=tap) opens the front page with that pair.
+    await page.goto(base + 'tt3?p=tap', { waitUntil: 'load' });
+    await page.waitForTimeout(2500);
+    const fromVideo = await page.locator('.duo-half img').first().getAttribute('src').catch(() => '');
+    if (!/tap_a/.test(fromVideo || '')) fail(`${code} video link`, `front page opened with "${fromVideo}"`);
+    // Every shirt has a picture for link previews.
+    for (const p of shown) if (!fs.existsSync(path.join(ROOT, 'images/share', p.id.replace(/^par_/, '') + '.jpg'))) fail(p.id, 'no picture for link previews');
 
     // Product page: buy a pair, then check the bag and the link to the checkout.
     const a = shown.find(p => p.pair && p.pairName);

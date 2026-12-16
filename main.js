@@ -27,14 +27,62 @@ function showPairFirst(key) {
 // Tapping a pair in the row under the buy button puts it at the top.
 function pickPair(key) {
   if (!showPairFirst(key)) return;
-  renderFeature();
+  renderPairHero();
   renderPairs();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// The two featured single shirts, when they apply to this visitor right now.
+// A link that asks for a pair (?p=) wins over them.
+function featuredSingles() {
+  if (typeof FEATURED === 'undefined' || !FEATURED) return null;
+  if (new URLSearchParams(location.search).get('p')) return null;
+  if (FEATURED.country && PRICING.country !== FEATURED.country) return null;
+  if (FEATURED.until && new Date() > new Date(FEATURED.until + 'T23:59:59')) return null;
+  const shirts = FEATURED.ids.map(id => SHOWN.find(p => p.id === id));
+  return shirts.length === 2 && shirts.every(Boolean) ? shirts : null;
+}
+let heroIsPair = true;
+
 // The first pair opens the page, both halves side by side.
 function renderFeature() {
   const el = document.getElementById('feature');
+  if (!el) return;
+  const feat = heroIsPair ? featuredSingles() : null;
+  if (feat) {
+    const [x, y] = feat;
+    heroIsPair = false;
+    el.innerHTML = `
+    <div class="duo">
+      <a class="duo-half duo-a" href="product.html?id=${x.id}"><img src="${x.image}" alt="${x.name}" width="1000" height="1000"></a>
+      <a class="duo-half duo-b" href="product.html?id=${y.id}"><img src="${y.image}" alt="${y.name}" width="1000" height="1000"></a>
+    </div>
+    <div class="duo-buy">
+      <div>
+        <h1>${FEATURED.title}</h1>
+        <p>${FEATURED.blurb}</p>
+      </div>
+      <div class="duo-cta">
+        <div class="duo-price"><strong>${money(x.price)}</strong>${tr('per shirt')}, ${taxNote()}. ${tr('Free shipping on two')}</div>
+        <div class="duo-two">
+          <a class="btn-red" href="product.html?id=${x.id}">${FEATURED.buttons[0]}</a>
+          <a class="btn-red" href="product.html?id=${y.id}">${FEATURED.buttons[1]}</a>
+        </div>
+        <p class="duo-trust">${tr('14 days to change your mind.')} ${tr('Secure checkout, run by Fourthwall')}</p>
+      </div>
+    </div>
+    <div class="pair-row">
+      <span>${tr('Or pick a pair')}</span>
+      <div class="pair-chips">${PAIRS.map(([a]) => `<button type="button" onclick="pickPair('${pairKey(a)}')"><img src="${a.image}" alt="" width="64" height="64">${a.pairName}</button>`).join('')}</div>
+    </div>`;
+    el.hidden = false;
+    return;
+  }
+  renderPairHero();
+}
+function renderPairHero() {
+  const el = document.getElementById('feature');
+  heroIsPair = true;
   if (!el || !PAIRS.length) return;
   const [a, b] = PAIRS[0];
   el.innerHTML = `
@@ -69,7 +117,7 @@ function renderPairs() {
   const grid = document.getElementById('pairsGrid');
   if (!grid) return;
   // pairs.html lists every pair; the front page skips the one in the hero.
-  const rest = grid.dataset.all ? PAIRS : PAIRS.slice(1);
+  const rest = grid.dataset.all || !heroIsPair ? PAIRS : PAIRS.slice(1);
   const sec = document.getElementById('pairs');
   if (!rest.length) return;
   grid.innerHTML = rest.map(([a, b]) => `

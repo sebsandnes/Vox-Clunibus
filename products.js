@@ -358,3 +358,14 @@ const PRODUCTS = [
 
 // Lets the server (api/checkout.js, api/webhook.js) read the same list.
 if (typeof module !== 'undefined' && module.exports) { module.exports = PRODUCTS; }
+
+// Two single shirts that open the front page for a while, in place of a pair.
+// Only for visitors in the given country, and only until the given date.
+const FEATURED = {
+  ids: ["par_bedok_a", "par_bedok_b"],
+  country: "NO",
+  until: "2027-01-15",
+  title: "Bedøk 2026",
+  blurb: "Sensuren kommer 22. desember. Velg skjorte etter karakter.",
+  buttons: ["Jeg strøk", "Jeg fikk A"]
+};

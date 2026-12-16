@@ -5,7 +5,7 @@ function thumb(src) {
 
 function money(n) { return '$' + n.toFixed(2); }
 
-// Products marked hidden are in Printful but not shown in the shop yet.
+// Products marked hidden are not sold right now.
 const SHOWN = PRODUCTS.filter(p => !p.hidden);
 // A pair is listed once, through the shirt that carries pairName.
 const PAIRS = SHOWN.filter(p => p.pair && p.pairName)
@@ -33,7 +33,7 @@ function renderFeature() {
         <p>${a.pairBlurb || ''}</p>
       </div>
       <div class="duo-cta">
-        <div class="duo-price"><strong>${money(a.pairPrice || a.price + b.price)}</strong>for both, free shipping</div>
+        <div class="duo-price"><strong>${money(a.price + b.price)}</strong>for both, plus shipping and VAT</div>
         <a class="btn-red" href="product.html?id=${a.id}#pair">Get the pair</a>
         <a class="feature-alt" href="pairs.html">See all pairs</a>
       </div>
@@ -58,7 +58,7 @@ function renderPairs() {
       </div>
       <div class="product-info">
         <div class="product-name">${a.pairName}</div>
-        <div class="product-price">${money(a.pairPrice || a.price + b.price)} for both</div>
+        <div class="product-price">${money(a.price + b.price)} for both</div>
       </div>
     </a>`).join('');
   if (sec) sec.hidden = false;
@@ -69,6 +69,12 @@ function renderProducts() {
   if (!grid) return;
   // Shirts that belong to a pair are sold from the pair pages.
   let list = SHOWN.filter(p => !p.pair);
+  // No single shirts for sale: hide the section and the menu link.
+  if (!list.length) {
+    const sec = grid.closest('section');
+    if (sec && sec.id === 'shop') sec.hidden = true;
+    else grid.innerHTML = '<p>No single shirts right now. Have a look at the <a href="pairs.html" style="text-decoration:underline">pairs</a>.</p>';
+  }
   if (grid.dataset.limit) list = list.slice(0, Number(grid.dataset.limit));
   grid.innerHTML = list.map((p, i) => `
     <a class="product-card" href="product.html?id=${p.id}">

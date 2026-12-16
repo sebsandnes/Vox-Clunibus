@@ -1,0 +1,48 @@
+name: Printful mockups
+
+# Fetches product photos from Printful for new shirts and saves them in the repo.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'products.js'
+      - 'designs/**'
+      - 'scripts/printful-mockups.js'
+      - '.github/workflows/printful-mockups.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: printful-mockups
+  cancel-in-progress: false
+
+jobs:
+  mockups:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for the site to publish new print files
+        run: sleep 90
+      - name: Fetch product photos from Printful
+        env:
+          PRINTFUL_API_KEY: ${{ secrets.PRINTFUL_API_KEY }}
+          SITE_URL: https://www.voxclunibus.com
+        run: node scripts/printful-mockups.js
+      - name: Save photos in the repository
+        run: |
+          git config user.name "voxclunibus-bot"
+          git config user.email "bot@voxclunibus.com"
+          git add images/mockups
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+          else
+            git commit -m "Add product photos from Printful"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

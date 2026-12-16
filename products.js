@@ -1,39 +1,6 @@
 // Variant ids are Fourthwall variant ids. They are sent to the Fourthwall checkout.
 const PRODUCTS = [
   {
-    id: "par_bedok_a",
-    pair: "par_bedok_b",
-    name: "Jeg strøk i Bedøk",
-    pairName: "Jeg strøk i Bedøk",
-    lang: "nb",
-    pairBlurb: "One failed the exam. The other got an A and has heard enough.",
-    price: 24.99,
-    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
-    emoji: "👕",
-    image: "images/fw/bedok_a-0.webp",
-    images: ["images/fw/bedok_a-0.webp", "images/fw/bedok_a-m1.webp", "images/fw/bedok_a-m2.webp", "images/fw/bedok_a-1.webp"],
-    description: "Norwegian for 'I failed business economics'. One half of a pair with shirt B, and it works alone too.",
-    variants: {
-      White: { S: "bebd1255-696f-49b7-a390-b2cc12bd5a68", M: "7b8e9d40-0c9b-48cb-8e06-7f8d1281fa09", L: "0dca6eb7-7878-414d-87f1-b70c925b73d6", XL: "38c0329e-845f-46ed-aece-5a727ecd625e", "2XL": "ef232919-8296-457b-8da5-401557126e6a", "3XL": "087c0c5d-6b9e-4b25-8699-295c19e429de" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_bedok_b",
-    pair: "par_bedok_a",
-    name: "Jeg fikk A i Bedøk",
-    price: 25.00,
-    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
-    emoji: "👕",
-    image: "images/fw/bedok_b-0.webp",
-    images: ["images/fw/bedok_b-0.webp", "images/fw/bedok_b-m1.webp", "images/fw/bedok_b-m2.webp", "images/fw/bedok_b-1.webp"],
-    description: "Norwegian for 'I got an A in business economics (stop whining)'. The other half of the pair with shirt A.",
-    variants: {
-      White: { S: "5103d721-fe5b-42b7-b180-65d1e631c2ee", M: "90941e7e-39ca-4033-8e9c-22aae093d829", L: "a988a670-9e7a-443b-ada4-1b5cb8c1082a", XL: "e643c164-4f59-4ab2-8b97-30048b38055b", "2XL": "e934432c-4637-4b9f-879a-b22a787b9625", "3XL": "5b033f1f-1f12-45dc-82a8-c41d36fe00f3" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
     id: "par_taco_a",
     pair: "par_taco_b",
     name: "Jeg elsker taco (A)",
@@ -223,6 +190,34 @@ const PRODUCTS = [
     description: "The other half of the pair. Stand next to the mate wearing shirt A.",
     variants: {
       White: { S: "a9139873-9ff7-4dbc-bfa9-679bf8310208", M: "20aa2b17-822e-453a-b060-99a4e51f9785", L: "b4e0e11a-7630-4270-9f7e-17690fa0bcc1", XL: "47486083-6310-4dba-910d-9ad6cfde5adb", "2XL": "fe1bd932-4dca-4dc6-99af-d395dbe8309e", "3XL": "426276c9-1cab-4239-83bd-0302e9f0d57c" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_bedok_a",
+    name: "Jeg strøk i Bedøk",
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
+    emoji: "👕",
+    image: "images/fw/bedok_a-0.webp",
+    images: ["images/fw/bedok_a-0.webp", "images/fw/bedok_a-m1.webp", "images/fw/bedok_a-m2.webp", "images/fw/bedok_a-1.webp"],
+    description: "Norwegian for 'I failed business economics'. For everyone who walked out of that exam and knew.",
+    variants: {
+      White: { S: "0e12832a-e783-4f7b-b68e-79d6a29370f7", M: "9aae8936-7c36-43b3-954f-a29519774481", L: "eadf8885-b0d1-436c-af75-c59f16116e23", XL: "1f30379b-5b64-4679-be21-529b83eafb35", "2XL": "9dcd2abe-c1d3-4d15-9859-a3655907bdfa", "3XL": "6524de92-330f-4555-a0fa-3c8a47645ab7" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_bedok_b",
+    name: "Jeg fikk A i Bedøk",
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
+    emoji: "👕",
+    image: "images/fw/bedok_b-0.webp",
+    images: ["images/fw/bedok_b-0.webp", "images/fw/bedok_b-m1.webp", "images/fw/bedok_b-m2.webp", "images/fw/bedok_b-1.webp"],
+    description: "Norwegian for 'I got an A in business economics (stop whining)'. For the one who thought the exam was fine.",
+    variants: {
+      White: { S: "183f797f-a4ad-4bfd-a90a-b9c084d83642", M: "e7739933-18c2-41a6-bcae-a4c3eeed83ea", L: "a9e1d30f-01e9-4e63-a8b8-3ed1f89d2826", XL: "4d96fc7a-3dbb-4839-8a4b-2f483d01a798", "2XL": "32477964-fe76-4fa1-9609-5425c29ac661", "3XL": "ad240669-d58b-4227-8b5c-94fdea5fb72b" }
     },
     defaultColor: "White", availableColors: ["White"]
   },

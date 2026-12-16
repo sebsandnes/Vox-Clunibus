@@ -8,7 +8,13 @@
 // The ids under "variants" are chosen by us and become the Printful external ids,
 // so nothing has to be copied back from Printful afterwards.
 
+const fs = require('fs');
+const path = require('path');
 const PRODUCTS = require('../products.js');
+
+// Remembers which print file each product was last sent to Printful with.
+const STATE_FILE = path.join(__dirname, 'printful-state.json');
+const state = fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) : {};
 
 const API = 'https://api.printful.com';
 const SITE = (process.env.SITE_URL || 'https://www.voxclunibus.com').replace(/\/$/, '');
@@ -16,12 +22,12 @@ const KEY = process.env.PRINTFUL_API_KEY;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function pf(path, options = {}) {
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 6; attempt++) {
     const res = await fetch(API + path, {
       ...options,
       headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
     });
-    if (res.status === 429) { await sleep(15000); continue; }
+    if (res.status === 429) { await sleep(65000); continue; }
     const data = await res.json().catch(() => ({}));
     return { ok: res.ok, status: res.status, data };
   }
@@ -41,7 +47,23 @@ async function waitForFile(url) {
 async function ensureProduct(product) {
   const cfg = product.printful;
   const existing = await pf(`/store/products/@${product.id}`);
-  if (existing.ok) { console.log(`= ${product.id} already exists in Printful`); return; }
+  if (existing.ok) {
+    if (state[product.id] === cfg.design) { console.log(`= ${product.id} is up to date in Printful`); return; }
+    // The design was changed: give every size the new print file.
+    const fileUrl = `${SITE}/${cfg.design}`;
+    await waitForFile(fileUrl);
+    for (const externalId of Object.values(product.variants[cfg.color] || {})) {
+      const updated = await pf(`/store/variants/@${externalId}`, {
+        method: 'PUT',
+        body: JSON.stringify({ files: [{ type: cfg.placement || 'default', url: fileUrl }] }),
+      });
+      if (!updated.ok) throw new Error(`Updating ${externalId} failed (${updated.status}): ${JSON.stringify(updated.data.error || updated.data).slice(0, 300)}`);
+      await sleep(7000);
+    }
+    state[product.id] = cfg.design;
+    console.log(`~ ${product.id} now uses ${cfg.design}`);
+    return;
+  }
   if (existing.status !== 404) throw new Error(`Lookup of ${product.id} failed (${existing.status})`);
 
   const fileUrl = `${SITE}/${cfg.design}`;
@@ -74,6 +96,7 @@ async function ensureProduct(product) {
   if (!created.ok) {
     throw new Error(`Creating ${product.id} failed (${created.status}): ${JSON.stringify(created.data.error || created.data)}`);
   }
+  state[product.id] = cfg.design;
   console.log(`+ ${product.id} created in Printful with ${sync_variants.length} sizes`);
   await sleep(7000); // Printful allows about 10 product creations per minute
 }
@@ -82,7 +105,11 @@ async function main() {
   if (!KEY) throw new Error('PRINTFUL_API_KEY is missing. Add it under Settings, Secrets and variables, Actions.');
   const managed = PRODUCTS.filter(p => p.printful);
   if (!managed.length) { console.log('No products with a "printful" block. Nothing to do.'); return; }
-  for (const product of managed) await ensureProduct(product);
+  try {
+    for (const product of managed) await ensureProduct(product);
+  } finally {
+    fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
+  }
   console.log('Done.');
 }
 

@@ -98,6 +98,7 @@ async function makeMockups(product) {
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const statusFile = path.join(OUT, 'status.json');
+  const previous = fs.existsSync(statusFile) ? JSON.parse(fs.readFileSync(statusFile, 'utf8')) : { products: {} };
   const status = { products: {} };
   if (!KEY) {
     status.error = 'PRINTFUL_API_KEY is missing';
@@ -106,14 +107,22 @@ async function main() {
     let first = true;
     for (const product of managed) {
       const have = fs.readdirSync(OUT).filter(f => f.startsWith(product.id + '-'));
-      if (have.length) { status.products[product.id] = { skipped: `already has ${have.length} photos` }; continue; }
+      const before = (previous.products || {})[product.id];
+      if (have.length && before && before.design === product.printful.design) {
+        status.products[product.id] = before; // photos already match the current design
+        continue;
+      }
       if (!first) await sleep(35000); // new stores may only start 2 mockup tasks per minute
       first = false;
       try {
-        status.products[product.id] = await makeMockups(product);
+        const fresh = await makeMockups(product);
+        // New photos are saved; remove old ones that were not overwritten.
+        const keep = new Set(fresh.images.map(i => path.basename(i.file)));
+        for (const f of have) if (!keep.has(f)) fs.unlinkSync(path.join(OUT, f));
+        status.products[product.id] = { design: product.printful.design, ...fresh };
         console.log(`+ ${product.id}: ${status.products[product.id].images.length} photos`);
       } catch (err) {
-        status.products[product.id] = { error: err.message };
+        status.products[product.id] = { ...(before || {}), error: err.message };
         console.error(`! ${product.id}: ${err.message}`);
       }
     }

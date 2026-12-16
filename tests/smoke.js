@@ -79,8 +79,7 @@ async function run() {
       await page.waitForTimeout(name === 'index.html' ? 2500 : 900);
       const text = await page.locator('body').innerText();
       const wrong = code === 'NO' ? text.match(ENGLISH) : text.match(NORWEGIAN);
-      // about.html has no Norwegian version yet, so it is only checked for errors.
-      if (wrong && name !== 'about.html') fail(`${code} ${name}`, `text in the wrong language: "${wrong[0]}"`);
+      if (wrong) fail(`${code} ${name}`, `text in the wrong language: "${wrong[0]}"`);
       if (text.trim().length < 200) fail(`${code} ${name}`, 'page is almost empty');
     }
 
@@ -97,6 +96,13 @@ async function run() {
     if (!/tap_a/.test(fromVideo || '')) fail(`${code} video link`, `front page opened with "${fromVideo}"`);
     // Every shirt has a picture for link previews.
     for (const p of shown) if (!fs.existsSync(path.join(ROOT, 'images/share', p.id.replace(/^par_/, '') + '.jpg'))) fail(p.id, 'no picture for link previews');
+
+    // Shirts written in Norwegian are not listed for visitors from other countries.
+    const front = await page.locator('body').innerText();
+    if (code === 'US' && /Bedøk/.test(front)) fail('US front page', 'lists a shirt that is written in Norwegian');
+    if (code === 'NO' && !/Bedøk/.test(front)) fail('NO front page', 'the Norwegian single shirts are missing');
+    // Every shirt has a close picture for the lists.
+    for (const p of shown) if (!fs.existsSync(path.join(ROOT, 'images/crop', p.id.replace(/^par_/, '') + '.webp'))) fail(p.id, 'no close picture for the lists');
 
     // Product page: buy a pair, then check the bag and the link to the checkout.
     const a = shown.find(p => p.pair && p.pairName);

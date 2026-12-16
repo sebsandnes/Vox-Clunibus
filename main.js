@@ -2,6 +2,10 @@
 function thumb(src) {
   return src && src.indexOf('images/p/') === 0 ? src.replace('.webp', '-s.webp') : src;
 }
+// A close picture of the chest, so the text on the shirt can be read in a list.
+function close(p) {
+  return 'images/crop/' + p.id.replace(/^par_/, '') + '.webp';
+}
 
 function money(n) { return fmt(n); }
 
@@ -54,8 +58,8 @@ function renderFeature() {
     heroIsPair = false;
     el.innerHTML = `
     <div class="duo">
-      <a class="duo-half duo-a" href="product.html?id=${x.id}"><img src="${x.image}" alt="${x.name}" width="1000" height="1000"></a>
-      <a class="duo-half duo-b" href="product.html?id=${y.id}"><img src="${y.image}" alt="${y.name}" width="1000" height="1000"></a>
+      <a class="duo-half duo-a" href="product.html?id=${x.id}"><img src="${close(x)}" alt="${x.name}" width="800" height="800"></a>
+      <a class="duo-half duo-b" href="product.html?id=${y.id}"><img src="${close(y)}" alt="${y.name}" width="800" height="800"></a>
     </div>
     <div class="duo-buy">
       <div>
@@ -68,12 +72,8 @@ function renderFeature() {
           <a class="btn-red" href="product.html?id=${x.id}">${FEATURED.buttons[0]}</a>
           <a class="btn-red" href="product.html?id=${y.id}">${FEATURED.buttons[1]}</a>
         </div>
-        <p class="duo-trust">${tr('14 days to change your mind.')} ${tr('Secure checkout, run by Fourthwall')}</p>
+        <p class="duo-trust">${tr('14 days to change your mind.')} ${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')}</p>
       </div>
-    </div>
-    <div class="pair-row">
-      <span>${tr('Or pick a pair')}</span>
-      <div class="pair-chips">${PAIRS.map(([a]) => `<button type="button" onclick="pickPair('${pairKey(a)}')"><img src="${a.image}" alt="" width="64" height="64">${a.pairName}</button>`).join('')}</div>
     </div>`;
     el.hidden = false;
     return;
@@ -88,10 +88,10 @@ function renderPairHero() {
   el.innerHTML = `
     <div class="duo">
       <a class="duo-half duo-a" href="product.html?id=${a.id}#pair">
-        <img src="${a.image}" alt="${a.name}" width="1000" height="1000">
+        <img src="${close(a)}" alt="${a.name}" width="800" height="800">
       </a>
       <a class="duo-half duo-b" href="product.html?id=${b.id}#pair">
-        <img src="${b.image}" alt="${b.name}" width="1000" height="1000">
+        <img src="${close(b)}" alt="${b.name}" width="800" height="800">
       </a>
     </div>
     <div class="duo-buy">
@@ -102,13 +102,9 @@ function renderPairHero() {
       <div class="duo-cta">
         <div class="duo-price"><strong>${money(a.price + b.price)}</strong>${tr('for both')}, ${taxNote()}, ${tr('free shipping')}</div>
         <a class="btn-red" href="product.html?id=${a.id}#pair">${tr('Get the pair')}</a>
-        <p class="duo-trust">${tr('14 days to change your mind.')} ${tr('Secure checkout, run by Fourthwall')}</p>
+        <p class="duo-trust">${tr('14 days to change your mind.')} ${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')}</p>
       </div>
-    </div>
-    ${PAIRS.length > 1 ? `<div class="pair-row">
-      <span>${tr('Or pick another pair')}</span>
-      <div class="pair-chips">${PAIRS.slice(1).map(([x]) => `<button type="button" onclick="pickPair('${pairKey(x)}')"><img src="${x.image}" alt="" width="64" height="64">${x.pairName}</button>`).join('')}</div>
-    </div>` : ''}`;
+    </div>`;
   el.hidden = false;
 }
 
@@ -124,8 +120,8 @@ function renderPairs() {
     <a class="product-card is-pair" href="product.html?id=${a.id}#pair">
       <div class="product-img">
         <span class="product-tag">${tr('Pair')}</span>
-        <img src="${thumb(a.image)}" alt="${a.name}" width="640" height="640" loading="lazy">
-        <img src="${thumb(b.image)}" alt="${b.name}" width="640" height="640" loading="lazy">
+        <img src="${close(a)}" alt="${a.name}" width="800" height="800" loading="lazy">
+        <img src="${close(b)}" alt="${b.name}" width="800" height="800" loading="lazy">
       </div>
       <div class="product-info">
         <div class="product-name">${a.pairName}</div>
@@ -139,7 +135,8 @@ function renderProducts() {
   const grid = document.getElementById('productsGrid');
   if (!grid) return;
   // Shirts that belong to a pair are sold from the pair pages.
-  let list = SHOWN.filter(p => !p.pair);
+  // Shirts written in Norwegian are only listed for Norwegian visitors.
+  let list = SHOWN.filter(p => !p.pair && (PRICING.country === 'NO' || p.lang !== 'nb'));
   // No single shirts for sale: hide the section and the menu link.
   if (!list.length) {
     const sec = grid.closest('section');
@@ -154,7 +151,7 @@ function renderProducts() {
   grid.innerHTML = list.map((p, i) => `
     <a class="product-card" href="product.html?id=${p.id}">
       <div class="product-img">
-        <img src="${thumb(p.image)}" alt="${p.name}" width="640" height="640" loading="lazy">
+        <img src="${close(p)}" alt="${p.name}" width="800" height="800" loading="lazy">
       </div>
       <div class="product-info">
         <div class="product-name">${p.name}</div>

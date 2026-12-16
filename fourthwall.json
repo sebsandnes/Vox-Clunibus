@@ -100,5 +100,6 @@
     }
   ],
   "placement": "FULL_REGION",
-  "archiveRetired": true
+  "archiveRetired": true,
+  "photoProbe": "tap_a"
 }

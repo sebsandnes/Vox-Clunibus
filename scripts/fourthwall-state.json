@@ -38,5 +38,93 @@
       "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f97f35ec-0f61-4bab-842d-081bc9e11c07.webp",
       "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/4d78bf47-4a5e-401d-ac1c-36d829bea7b7.webp"
     ]
+  },
+  "tap_a": {
+    "design": "designs/tap_a.png",
+    "productId": "f0274889-7a12-4325-a3f6-6c9664a6f145",
+    "name": "I'd Tap That (A)",
+    "price": 23.99,
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/8d93e504-009d-49ee-b73a-31a3dd1aad47.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/14fa1032-63e0-4910-811f-b6f413b51122.webp"
+    ],
+    "variants": {}
+  },
+  "tap_b": {
+    "design": "designs/tap_b.png",
+    "productId": "2e1647c2-5da0-44ef-bffb-4befa4711871",
+    "name": "I'm That (B)",
+    "price": 23.99,
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/38369a7a-4ea3-44db-8a93-7da18e0082ed.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/1785d229-2bdf-4c97-81e6-5b4bb6fafca6.webp"
+    ],
+    "variants": {}
+  },
+  "eat_a": {
+    "design": "designs/eat_a.png",
+    "productId": "20251279-7e03-467b-8015-476f262dfafd",
+    "name": "I Love Eating Out (A)",
+    "price": 23.99,
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f3917352-85aa-4ede-872d-e46eb0e0be45.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/96da8238-0802-4c6c-b525-a448dca45efa.webp"
+    ],
+    "variants": {}
+  },
+  "eat_b": {
+    "design": "designs/eat_b.png",
+    "productId": "4060b68b-a143-46e0-bc90-d3402f6b46ee",
+    "name": "I'm Out (B)",
+    "price": 23.99,
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/bfae13eb-cd77-47f4-ba29-46a7d970483b.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/770d7d3d-1972-4e3c-beb7-9e754e574d28.webp"
+    ],
+    "variants": {}
+  },
+  "blow_a": {
+    "design": "designs/blow_a.png",
+    "productId": "f693994a-5efb-499a-a428-30a4daeb41e2",
+    "name": "I Blow Money (A)",
+    "price": 23.99,
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/49996209-c80b-4737-8192-a1271136e91b.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/62013ada-52e3-4815-8d52-5fec4cf14ab0.webp"
+    ],
+    "variants": {}
+  },
+  "blow_b": {
+    "design": "designs/blow_b.png",
+    "productId": "6627b22d-87e9-420d-a5a6-d384d8f29d39",
+    "name": "I'm Money (B)",
+    "price": 23.99,
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/92e50ea3-e33f-4fdc-8b46-ca4d218dc4d7.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/fab80953-feb4-4e9f-980e-fed35f0484cf.webp"
+    ],
+    "variants": {}
+  },
+  "screw_a": {
+    "design": "designs/screw_a.png",
+    "productId": "56b85217-9d7a-4ff2-9ccc-736c86225dba",
+    "name": "I Screw Around (A)",
+    "price": 23.99,
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/ec430092-6bcb-481a-8e5e-57a15ae3f341.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/8d2538d6-0362-417a-9295-60e487747eee.webp"
+    ],
+    "variants": {}
+  },
+  "screw_b": {
+    "design": "designs/screw_b.png",
+    "productId": "596a6373-6fe4-49c5-b2a0-4dc6983eca82",
+    "name": "I'm Around (B)",
+    "price": 23.99,
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/cb3bdf8b-05a4-48c7-8096-cc8058b09bb0.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f66eac75-9a71-41de-8932-8f623cb73902.webp"
+    ],
+    "variants": {}
   }
 }

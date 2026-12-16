@@ -8,7 +8,7 @@
   <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261216s" />
+  <link rel="stylesheet" href="style.css?v=20261216t" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -317,9 +317,10 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20261216s"></script>
-  <script src="cart.js?v=20261216s"></script>
-  <script src="products.js?v=20261216s"></script>
+  <script src="pricing.js?v=20261216t"></script>
+  <script src="i18n.js?v=20261216t"></script>
+  <script src="cart.js?v=20261216t"></script>
+  <script src="products.js?v=20261216t"></script>
   <script>
     let activeImg = 0;
 
@@ -378,13 +379,13 @@
             <div class="pair-box-head">
               <span class="pair-thumb"><img src="${partner.image}" alt="${partner.name}"></span>
               <div>
-                <strong>Get the pair</strong>
-                <span>Both shirts for ${fmt(pairTotal)} ${taxNote()}, with free shipping. Pick the size for ${partner.name}:</span>
+                <strong>${tr('Get the pair')}</strong>
+                <span>${tr('Both shirts for {x} {tax}, with free shipping. Pick the size for {name}:', { x: fmt(pairTotal), tax: taxNote(), name: partner.name })}</span>
               </div>
             </div>
             <div class="pair-sizes">${Object.keys(partner.variants[partner.defaultColor]).map(s =>
               `<button class="size-btn" onclick="selectPairSize('${s}', this)">${s}</button>`).join('')}</div>
-            <button class="product-page-add" onclick="addPairToCart()">Add both to bag</button>
+            <button class="product-page-add" onclick="addPairToCart()">${tr('Add both to bag')}</button>
           </div>` : '';
 
       document.getElementById('productPage').innerHTML = `
@@ -393,39 +394,39 @@
           <div class="gallery-thumbs">${thumbsHTML}</div>
         </div>
         <div class="product-page-info">
-          <a href="/" class="product-page-back">Back to shop</a>
+          <a href="/" class="product-page-back">${tr('Back to shop')}</a>
           <h1>${p.name}</h1>
           <div class="product-page-price">${priceHTML}</div>
-          <p class="price-note">${shippingText(p.price) ? `Shipping ${shippingText(p.price)} for one shirt. Free on two.` : `Free shipping on two shirts`}</p>
-          <p class="product-page-desc">${p.description || ''}</p>
+          <p class="price-note">${shippingText(p.price) ? tr('Shipping {x} for one shirt. Free on two.', { x: shippingText(p.price) }) : tr('Free shipping on two shirts')}</p>
+          <p class="product-page-desc">${tr(p.description || '')}</p>
 
-          <span class="product-page-label">Size</span>
+          <span class="product-page-label">${tr('Size')}</span>
           <div class="product-page-sizes">${sizeButtons}</div>
 
-          <button class="product-page-add" onclick="addToCartFromPage()">Add to bag</button>
+          <button class="product-page-add" onclick="addToCartFromPage()">${tr('Add to bag')}</button>
           ${pairHTML}
           <ul class="buy-facts">
-            <li><strong>Free shipping</strong> when you buy two shirts or more</li>
-            <li>Printed in 2–5 business days, usually delivered within 5–11 days</li>
-            <li>14 days to change your mind. <a href="returns.html">Returns</a></li>
-            <li>Secure checkout, run by Fourthwall</li>
+            <li><strong>${tr('Free shipping')}</strong> ${tr('when you buy two shirts or more')}</li>
+            <li>${tr('Printed in 2–5 business days, usually delivered within 5–11 days')}</li>
+            <li>${tr('14 days to change your mind.')} <a href="returns.html">${tr('Returns')}</a></li>
+            <li>${tr('Secure checkout, run by Fourthwall')}</li>
           </ul>
 
           <div class="product-page-details">
-            <h3>Product details</h3>
+            <h3>${tr('Product details')}</h3>
             <ul>
-              <li>Gildan 5000, 100% cotton, 180 g/m²</li>
-              <li>Pre-shrunk, true to size</li>
-              <li>Direct-to-garment (DTG) print</li>
-              <li>Printed on demand, so nothing is wasted</li>
+              <li>${tr('Gildan 5000, 100% cotton, 180 g/m²')}</li>
+              <li>${tr('Pre-shrunk, true to size')}</li>
+              <li>${tr('Direct-to-garment (DTG) print')}</li>
+              <li>${tr('Printed on demand, so nothing is wasted')}</li>
             </ul>
           </div>
 
           <div class="size-guide">
-            <h3 onclick="toggleSizeGuide(this)">Size guide</h3>
+            <h3 onclick="toggleSizeGuide(this)">${tr('Size guide')}</h3>
             <div class="size-guide-table">
               <table>
-                <tr><th>Size</th><th>Chest (cm)</th><th>Length (cm)</th></tr>
+                <tr><th>${tr('Size')}</th><th>${tr('Chest (cm)')}</th><th>${tr('Length (cm)')}</th></tr>
                 <tr><td>S</td><td>91–96</td><td>71</td></tr>
                 <tr><td>M</td><td>99–104</td><td>74</td></tr>
                 <tr><td>L</td><td>107–112</td><td>76</td></tr>
@@ -433,7 +434,7 @@
                 <tr><td>2XL</td><td>127–132</td><td>81</td></tr>
                 <tr><td>3XL</td><td>137–142</td><td>84</td></tr>
               </table>
-              <p>If you're between sizes, size up for a looser fit.</p>
+              <p>${tr("If you're between sizes, size up for a looser fit.")}</p>
             </div>
           </div>
         </div>
@@ -448,7 +449,7 @@
     }
 
     function addToCartFromPage() {
-      if (!selectedSize) { showToast('Please select a size!'); return; }
+      if (!selectedSize) { showToast(tr('Please select a size!')); return; }
       const item = {
         ...currentProduct,
         size: selectedSize,
@@ -456,7 +457,7 @@
         variantId: currentProduct.variants[currentProduct.defaultColor][selectedSize]
       };
       addToCart(item, selectedSize);
-      showToast('Added to bag!');
+      showToast(tr('Added to bag!'));
       openCart();
     }
 
@@ -471,13 +472,13 @@
     function addPairToCart() {
       const partner = PRODUCTS.find(x => x.id === currentProduct.pair);
       if (!partner) return;
-      if (!selectedSize) { showToast('Pick a size for this shirt first!'); return; }
-      if (!selectedPairSize) { showToast('Pick a size for the second shirt too!'); return; }
+      if (!selectedSize) { showToast(tr('Pick a size for this shirt first!')); return; }
+      if (!selectedPairSize) { showToast(tr('Pick a size for the second shirt too!')); return; }
       addToCart({ ...currentProduct, size: selectedSize, color: currentProduct.defaultColor,
         variantId: currentProduct.variants[currentProduct.defaultColor][selectedSize] }, selectedSize);
       addToCart({ ...partner, size: selectedPairSize, color: partner.defaultColor,
         variantId: partner.variants[partner.defaultColor][selectedPairSize] }, selectedPairSize);
-      showToast('Both shirts added!');
+      showToast(tr('Both shirts added!'));
       openCart();
     }
 
@@ -490,7 +491,7 @@
     function stickyAdd() {
       if (!selectedSize) {
         document.querySelector('.product-page-sizes').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        showToast('Please select a size!');
+        showToast(tr('Please select a size!'));
         return;
       }
       addToCartFromPage();
@@ -518,6 +519,6 @@
       }
     });
   </script>
-  <script src="cookie-banner.js?v=20261216s"></script>
+  <script src="cookie-banner.js?v=20261216t"></script>
 </body>
 </html>

@@ -24,18 +24,18 @@ function renderFeature() {
       </a>
       <a class="duo-half duo-b" href="product.html?id=${b.id}#pair">
         <img src="${b.image}" alt="${b.name}" width="1000" height="1000">
-        <span class="duo-curtain" aria-hidden="true">Wait for it</span>
+        <span class="duo-curtain" aria-hidden="true">${tr('Wait for it')}</span>
       </a>
     </div>
     <div class="duo-buy">
       <div>
         <h1>${a.pairName}</h1>
-        <p>${a.pairBlurb || ''}</p>
+        <p>${tr(a.pairBlurb || '')}</p>
       </div>
       <div class="duo-cta">
-        <div class="duo-price"><strong>${money(a.price + b.price)}</strong>for both, ${taxNote()}, free shipping</div>
-        <a class="btn-red" href="product.html?id=${a.id}#pair">Get the pair</a>
-        <a class="feature-alt" href="pairs.html">See all pairs</a>
+        <div class="duo-price"><strong>${money(a.price + b.price)}</strong>${tr('for both')}, ${taxNote()}, ${tr('free shipping')}</div>
+        <a class="btn-red" href="product.html?id=${a.id}#pair">${tr('Get the pair')}</a>
+        <a class="feature-alt" href="pairs.html">${tr('See all pairs')}</a>
       </div>
     </div>`;
   el.hidden = false;
@@ -52,13 +52,13 @@ function renderPairs() {
   grid.innerHTML = rest.map(([a, b]) => `
     <a class="product-card is-pair" href="product.html?id=${a.id}#pair">
       <div class="product-img">
-        <span class="product-tag">Pair</span>
+        <span class="product-tag">${tr('Pair')}</span>
         <img src="${thumb(a.image)}" alt="${a.name}" width="640" height="640" loading="lazy">
         <img src="${thumb(b.image)}" alt="${b.name}" width="640" height="640" loading="lazy">
       </div>
       <div class="product-info">
         <div class="product-name">${a.pairName}</div>
-        <div class="product-price">${money(a.price + b.price)} for both</div>
+        <div class="product-price">${money(a.price + b.price)} ${tr('for both')}</div>
       </div>
     </a>`).join('');
   if (sec) sec.hidden = false;

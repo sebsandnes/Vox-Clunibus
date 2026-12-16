@@ -19,12 +19,13 @@ function fmt(usd) {
 }
 const taxIncluded = () => PRICING.vat != null;
 // Short text to put next to a price.
-function taxNote() { return taxIncluded() ? 'incl. VAT' : 'plus tax at checkout'; }
+const tr = (text, vars) => (typeof t === 'function' ? t(text, vars) : text);
+function taxNote() { return tr(taxIncluded() ? 'incl. VAT' : 'plus tax at checkout'); }
 // What shipping costs for this bag, as text. null when it is not known for the country.
 function shippingText(subtotalUsd) {
-  if (subtotalUsd >= FREE_SHIPPING_FROM_USD) return 'Free';
+  if (subtotalUsd >= FREE_SHIPPING_FROM_USD) return tr('Free');
   if (PRICING.shippingUsd == null) return null;
-  return 'about ' + fmt(PRICING.shippingUsd);
+  return tr('about') + ' ' + fmt(PRICING.shippingUsd);
 }
 
 // Runs fn once the price setup is known. Waits at most 1.2 seconds on a first
@@ -64,7 +65,7 @@ whenPricing(() => {
   const sel = document.createElement('select');
   sel.className = 'country-select';
   sel.setAttribute('aria-label', 'Country for prices');
-  sel.innerHTML = Object.keys(names).map(c => `<option value="${c}"${c === PRICING.country ? ' selected' : ''}>${names[c]}</option>`).join('');
+  sel.innerHTML = Object.keys(names).map(c => `<option value="${c}"${c === PRICING.country ? ' selected' : ''}>${tr(names[c])}</option>`).join('');
   sel.addEventListener('change', () => setCountry(sel.value));
   strip.appendChild(sel);
 });

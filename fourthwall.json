@@ -100,21 +100,21 @@
     },
     {
       "key": "bedok_a",
-      "name": "Jeg strøk i Bedøk (A)",
+      "name": "Jeg strøk i Bedøk",
       "design": "designs/bedok_a.png",
       "price": 24.99,
-      "description": "One half of a matching pair with shirt B. Also works alone."
+      "description": "Norwegian for I failed business economics."
     },
     {
       "key": "bedok_b",
-      "name": "Jeg fikk A i Bedøk (B)",
+      "name": "Jeg fikk A i Bedøk",
       "design": "designs/bedok_b.png",
-      "price": 25.0,
-      "description": "The other half of the pair with shirt A. Also works alone."
+      "price": 24.99,
+      "description": "Norwegian for I got an A in business economics (stop whining)."
     }
   ],
   "placement": "FULL_REGION",
-  "archiveRetired": true,
+  "archiveRetired": false,
   "photos": [
     0,
     1,

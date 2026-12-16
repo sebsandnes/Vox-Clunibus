@@ -17,11 +17,11 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: #111;
-      color: rgba(255,255,255,0.85);
+      background: #ffd23f;
+      color: #000;
       z-index: 9999;
       padding: 16px 40px;
-      border-top: 1px solid rgba(255,255,255,0.1);
+      border-top: 2px solid #000;
     }
     .cookie-content {
       max-width: 960px;
@@ -32,25 +32,23 @@
       gap: 24px;
     }
     .cookie-content p {
-      font-family: 'Mulish', sans-serif;
-      font-size: 13px;
+      font-family: inherit;
+      font-size: 15px;
       line-height: 1.5;
       margin: 0;
     }
     .cookie-content a {
-      color: rgba(255,255,255,0.6);
+      color: #000;
       text-decoration: underline;
     }
     .cookie-content button {
-      background: white;
-      color: #111;
-      border: none;
+      background: #000;
+      color: #fff;
+      border: 2px solid #000;
       padding: 10px 24px;
-      font-family: 'Mulish', sans-serif;
-      font-size: 12px;
+      font-family: inherit;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;

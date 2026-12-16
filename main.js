@@ -35,7 +35,7 @@ function renderFeature() {
         <p>${a.pairBlurb || ''}</p>
       </div>
       <div class="duo-cta">
-        <div class="duo-price"><strong>${money(a.price + b.price)}</strong>for both, free shipping</div>
+        <div class="duo-price"><strong>${money(a.pairPrice || a.price + b.price)}</strong>for both, free shipping</div>
         <a class="btn-red" href="product.html?id=${a.id}#pair">Get the pair</a>
         <a class="feature-alt" href="#shop">or pick single shirts, ${money(a.price)} each</a>
       </div>
@@ -57,7 +57,7 @@ function renderPairs() {
       </div>
       <div class="product-info">
         <div class="product-name">${a.pairName}</div>
-        <div class="product-price">${money(a.price + b.price)} for both</div>
+        <div class="product-price">${money(a.pairPrice || a.price + b.price)} for both</div>
       </div>
     </a>`).join('');
   sec.hidden = false;

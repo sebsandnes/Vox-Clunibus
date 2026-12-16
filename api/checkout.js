@@ -1,7 +1,7 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const PRODUCTS = require('../products.js');
 
-const FREE_SHIPPING_THRESHOLD = 55; // USD
+const FREE_SHIPPING_MIN_SHIRTS = 2; // two or more shirts ship free
 const SHIPPING_CENTS = 599;
 const MAX_QTY_PER_LINE = 10;
 const MAX_LINES = 15;
@@ -49,17 +49,48 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'Too many different items in cart' });
     }
 
-    const lineItems = items.map(item => ({
-      price_data: {
-        currency: 'usd',
-        product_data: { name: `${item.product.name} - ${item.color} / ${item.size}` },
-        unit_amount: Math.round(item.product.price * 100),
-      },
-      quantity: item.qty,
-    }));
+    // Pair price: a product with pairPrice and its partner cost pairPrice
+    // together. The saving is taken off the partner shirt, once per full pair.
+    const discounted = new Map(); // variantId -> { units, cents }
+    for (const a of PRODUCTS) {
+      if (!a.pairPrice || !a.pair) continue;
+      const b = PRODUCTS.find(p => p.id === a.pair);
+      if (!b) continue;
+      const off = Math.round((a.price + b.price - a.pairPrice) * 100);
+      if (off <= 0) continue;
+      const count = id => items.filter(i => i.product.id === id).reduce((n, i) => n + i.qty, 0);
+      let pairs = Math.min(count(a.id), count(b.id));
+      for (const item of items) {
+        if (pairs <= 0) break;
+        if (item.product.id !== b.id) continue;
+        const units = Math.min(item.qty, pairs);
+        discounted.set(item.variantId, { units, cents: off });
+        pairs -= units;
+      }
+    }
 
-    const cartTotal = items.reduce((sum, i) => sum + i.product.price * i.qty, 0);
-    const freeShipping = cartTotal >= FREE_SHIPPING_THRESHOLD;
+    const lineItems = [];
+    for (const item of items) {
+      const full = Math.round(item.product.price * 100);
+      const d = discounted.get(item.variantId);
+      const line = (unit, qty, note) => ({
+        price_data: {
+          currency: 'usd',
+          product_data: { name: `${item.product.name} - ${item.color} / ${item.size}${note}` },
+          unit_amount: unit,
+        },
+        quantity: qty,
+      });
+      if (d) {
+        lineItems.push(line(full - d.cents, d.units, ' (pair price)'));
+        if (item.qty > d.units) lineItems.push(line(full, item.qty - d.units, ''));
+      } else {
+        lineItems.push(line(full, item.qty, ''));
+      }
+    }
+
+    const shirtCount = items.reduce((n, i) => n + i.qty, 0);
+    const freeShipping = shirtCount >= FREE_SHIPPING_MIN_SHIRTS;
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],

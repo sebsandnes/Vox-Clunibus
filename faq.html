@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FAQ — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261216g" />
+  <link rel="stylesheet" href="style.css?v=20261216h" />
   <style>
     .faq-page { max-width: 720px; margin: 0 auto; padding: 120px 40px 80px; }
-    .faq-page h1 { font-family: var(--font-display); font-size: 36px; font-weight: 700; margin-bottom: 48px; }
+    .faq-page h1 { font-size: 64px; margin-bottom: 40px; }
     .faq-section { margin-bottom: 48px; }
-    .faq-section h2 { font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 20px; }
+    .faq-section h2 { font-family: var(--font-display); font-size: 16px; font-weight: 600;   color: var(--gray); margin-bottom: 20px; }
     .faq-item { border-top: 1px solid var(--border); padding: 20px 0; }
     .faq-q { font-size: 15px; font-weight: 500; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
     .faq-q::after { content: '+'; font-size: 20px; font-weight: 300; color: var(--gray); flex-shrink: 0; }
     .faq-q.open::after { content: '−'; }
-    .faq-a { font-size: 14px; color: #555; line-height: 1.8; display: none; }
+    .faq-a { font-size: 16px; color: #222; line-height: 1.8; display: none; }
     .faq-a.open { display: block; }
-    .size-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    .size-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 16px; }
     .size-table th { text-align: left; padding: 8px 12px; background: var(--off-white); font-weight: 600; border: 1px solid var(--border); }
-    .size-table td { padding: 8px 12px; border: 1px solid var(--border); color: #555; }
+    .size-table td { padding: 8px 12px; border: 1px solid var(--border); color: #222; }
     @media (max-width: 768px) { .faq-page { padding: 100px 20px 60px; } }
   </style>
 </head>
@@ -41,7 +41,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">Do you ship worldwide?</div>
-        <div class="faq-a">We ship to Norway, Sweden, Denmark, Finland, Germany, France, the UK, the US, Canada, Australia and New Zealand. Shipping is a flat $5.99 per order and free on orders over $55, which means any two shirts. Outside the EU, including Norway and the UK, the carrier may charge import VAT or a handling fee on delivery.</div>
+        <div class="faq-a">We ship to Norway, Sweden, Denmark, Finland, Germany, France, the UK, the US, Canada, Australia and New Zealand. Shipping is a flat $5.99 per order and free when you order two or more shirts. Outside the EU, including Norway and the UK, the carrier may charge import VAT or a handling fee on delivery.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">Will I get a tracking number?</div>
@@ -107,9 +107,9 @@
   </div>
 
   <footer>
-    <div class="footer-bottom" style="border-top: 1px solid rgba(255,255,255,0.08);">
+    <div class="footer-bottom">
       <p>© 2026 Voxclunibus. All rights reserved.</p>
-      <p><a href="privacy.html" style="color:rgba(255,255,255,0.5)">Privacy</a> · <a href="terms.html" style="color:rgba(255,255,255,0.5)">Terms</a> · <a href="returns.html" style="color:rgba(255,255,255,0.5)">Returns</a></p>
+      <p><a href="privacy.html" style="text-decoration:underline">Privacy</a> · <a href="terms.html" style="text-decoration:underline">Terms</a> · <a href="returns.html" style="text-decoration:underline">Returns</a></p>
     </div>
   </footer>
 

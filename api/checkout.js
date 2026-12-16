@@ -1,7 +1,7 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const PRODUCTS = require('../products.js');
 
-const FREE_SHIPPING_THRESHOLD = 45; // USD
+const FREE_SHIPPING_THRESHOLD = 80; // USD
 const SHIPPING_CENTS = 599;
 const MAX_QTY_PER_LINE = 10;
 const MAX_LINES = 15;

@@ -156,6 +156,23 @@ async function main() {
     state[key].slug = got.json.slug;
     fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
   }
+  // Optional: fetch every photo Fourthwall has for one shirt, to see what is on offer.
+  if (config.photoProbe && state[config.photoProbe]) {
+    const got = await api('GET', '/products/' + state[config.photoProbe].productId);
+    const imgs = (got.json && got.json.images) || [];
+    note('photo-probe', { key: config.photoProbe, status: got.status, count: imgs.length,
+      meta: imgs.map((im, i) => [i, im.style, im.color, im.region, im.width, im.height].join(':')).join(' | ').slice(0, 900),
+      keys: JSON.stringify(Object.keys(got.json || {})).slice(0, 300) });
+    const dir = path.join(ROOT, 'images', 'fw-raw', 'probe');
+    fs.mkdirSync(dir, { recursive: true });
+    for (let i = 0; i < imgs.length && i < 20; i++) {
+      try {
+        const r = await fetch(imgs[i].url);
+        if (r.ok) fs.writeFileSync(path.join(dir, `${config.photoProbe}-${i}.webp`), Buffer.from(await r.arrayBuffer()));
+      } catch (e) {}
+    }
+  }
+
   // 4. Retire old versions, but only when fourthwall.json says the shop has moved on.
   if (config.archiveRetired && state._retired.length) {
     const left = [];

@@ -8,7 +8,7 @@
   <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261216p" />
+  <link rel="stylesheet" href="style.css?v=20261216q" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -34,7 +34,7 @@
     .gallery-main img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       transition: opacity 0.2s ease;
     }
     .gallery-thumbs {
@@ -226,7 +226,7 @@
     @media (max-width: 768px) {
       .product-page { grid-template-columns: 1fr; }
       .product-page-gallery { position: relative; top: 0; height: auto; }
-      .gallery-main { height: 70vw; }
+      .gallery-main { height: 100vw; }
       .product-page-info { padding: 32px 20px 60px; }
     }
 
@@ -317,9 +317,9 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20261216p"></script>
-  <script src="cart.js?v=20261216p"></script>
-  <script src="products.js?v=20261216p"></script>
+  <script src="pricing.js?v=20261216q"></script>
+  <script src="cart.js?v=20261216q"></script>
+  <script src="products.js?v=20261216q"></script>
   <script>
     let activeImg = 0;
 
@@ -346,7 +346,7 @@
       const images = p.images ? p.images : (p.image ? [p.image] : []);
 
       const mainImgs = images.map((src, i) =>
-        `<img src="${src}" alt="${p.name}" style="display:${i === 0 ? 'block' : 'none'};width:100%;height:100%;object-fit:cover;">`
+        `<img src="${src}" alt="${p.name}" style="display:${i === 0 ? 'block' : 'none'};width:100%;height:100%;object-fit:contain;">`
       ).join('') || `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:120px;">${p.emoji}</div>`;
 
       const thumbsHTML = images.length > 1
@@ -406,7 +406,7 @@
           ${pairHTML}
           <ul class="buy-facts">
             <li><strong>Free shipping</strong> when you buy two shirts or more</li>
-            <li>Usually delivered within 5–11 days</li>
+            <li>Printed in 2–5 business days, usually delivered within 5–11 days</li>
             <li>14 days to change your mind. <a href="returns.html">Returns</a></li>
             <li>Secure checkout, run by Fourthwall</li>
           </ul>
@@ -418,7 +418,6 @@
               <li>Pre-shrunk, true to size</li>
               <li>Direct-to-garment (DTG) print</li>
               <li>Printed on demand, so nothing is wasted</li>
-              <li>Ships within 2–5 business days</li>
             </ul>
           </div>
 
@@ -519,6 +518,6 @@
       }
     });
   </script>
-  <script src="cookie-banner.js?v=20261216p"></script>
+  <script src="cookie-banner.js?v=20261216q"></script>
 </body>
 </html>

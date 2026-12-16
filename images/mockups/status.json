@@ -32,6 +32,7 @@
       "design": "designs/taco_a.png"
     },
     "par_taco_b": {
+      "design": "designs/taco_b_v2.png",
       "variant": "Gildan 64000 Unisex Softstyle T-Shirt with Tear Away (White / M)",
       "printArea": "1800x2400",
       "images": [
@@ -59,8 +60,7 @@
           "file": "images/mockups/par_taco_b-05-back.jpg",
           "title": "Back"
         }
-      ],
-      "design": "designs/taco_b.png"
+      ]
     }
   }
 }

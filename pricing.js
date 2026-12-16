@@ -34,7 +34,9 @@ const pricingReady = new Promise(resolve => {
   const fresh = PRICING.at && Date.now() - PRICING.at < 30 * 60 * 1000;
   if (fresh) return resolve();
   const chosen = (() => { try { return localStorage.getItem('vox_country') || ''; } catch (e) { return ''; } })();
-  const timer = setTimeout(resolve, PRICING.at ? 0 : 1200);
+  // drawn becomes true if the page had to be drawn before the answer came.
+  let drawn = false;
+  const timer = setTimeout(() => { drawn = true; resolve(); }, PRICING.at ? 0 : 1200);
   fetch('/api/prices' + (chosen ? '?country=' + chosen : ''))
     .then(r => r.ok ? r.json() : null)
     .then(p => {
@@ -43,8 +45,10 @@ const pricingReady = new Promise(resolve => {
         const hadOld = !!PRICING.at;
         PRICING = { ...p, at: Date.now() };
         try { localStorage.setItem('vox_pricing', JSON.stringify(PRICING)); } catch (e) {}
-        // A returning visitor whose country changed gets the page drawn again.
-        if (hadOld && changed) location.reload();
+        // The page is drawn again when it was drawn with the wrong country:
+        // a returning visitor whose country changed, or a first visit where
+        // the answer came too late and the page was drawn as if from the US.
+        if (changed && (hadOld || drawn)) location.reload();
       }
     })
     .catch(() => {})

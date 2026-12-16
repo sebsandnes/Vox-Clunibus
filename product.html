@@ -8,7 +8,7 @@
   <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261216q" />
+  <link rel="stylesheet" href="style.css?v=20261216r" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -317,9 +317,9 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20261216q"></script>
-  <script src="cart.js?v=20261216q"></script>
-  <script src="products.js?v=20261216q"></script>
+  <script src="pricing.js?v=20261216r"></script>
+  <script src="cart.js?v=20261216r"></script>
+  <script src="products.js?v=20261216r"></script>
   <script>
     let activeImg = 0;
 
@@ -361,7 +361,7 @@
         ? `<span class="price-sale">$${p.price.toFixed(2)}</span>
            <span class="price-original">$${p.originalPrice.toFixed(2)}</span>
            <span class="price-badge">SALE</span>`
-        : `<span style="font-size:22px;font-weight:700;">${fmt(p.price)}</span> <small class="tax-note">${taxNote(p.price)}</small>`;
+        : `<span style="font-size:22px;font-weight:700;">${fmt(p.price)}</span> <small class="tax-note">${taxNote()}</small>`;
 
       const sizes = Object.keys(p.variants[p.defaultColor]);
       const soldOut = p.soldOutSizes || [];
@@ -379,7 +379,7 @@
               <span class="pair-thumb"><img src="${partner.image}" alt="${partner.name}"></span>
               <div>
                 <strong>Get the pair</strong>
-                <span>Both shirts for ${fmt(pairTotal)}, ${taxNote(pairTotal)}, with free shipping. Pick the size for ${partner.name}:</span>
+                <span>Both shirts for ${fmt(pairTotal)} ${taxNote()}, with free shipping. Pick the size for ${partner.name}:</span>
               </div>
             </div>
             <div class="pair-sizes">${Object.keys(partner.variants[partner.defaultColor]).map(s =>
@@ -518,6 +518,6 @@
       }
     });
   </script>
-  <script src="cookie-banner.js?v=20261216q"></script>
+  <script src="cookie-banner.js?v=20261216r"></script>
 </body>
 </html>

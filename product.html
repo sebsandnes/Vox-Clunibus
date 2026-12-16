@@ -8,7 +8,7 @@
   <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261216g" />
+  <link rel="stylesheet" href="style.css?v=20261216h" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -313,8 +313,8 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="cart.js?v=20261216g"></script>
-  <script src="products.js?v=20261216g"></script>
+  <script src="cart.js?v=20261216h"></script>
+  <script src="products.js?v=20261216h"></script>
   <script>
     let activeImg = 0;
 
@@ -367,13 +367,15 @@
       ).join('');
 
       const partner = p.pair ? PRODUCTS.find(x => x.id === p.pair) : null;
+      const pairOwner = partner && (p.pairPrice ? p : partner);
+      const pairTotal = partner ? (pairOwner.pairPrice || p.price + partner.price) : 0;
       const pairHTML = partner ? `
           <div class="pair-box" id="pair">
             <div class="pair-box-head">
               <span class="pair-thumb"><img src="${partner.image}" alt="${partner.name}"></span>
               <div>
                 <strong>Get the pair</strong>
-                <span>Add ${partner.name} and shipping is free. Pick its size:</span>
+                <span>Both shirts for $${pairTotal.toFixed(2)} with free shipping. Pick the size for ${partner.name}:</span>
               </div>
             </div>
             <div class="pair-sizes">${Object.keys(partner.variants[partner.defaultColor]).map(s =>
@@ -511,6 +513,6 @@
       if (box) setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
     }
   </script>
-  <script src="cookie-banner.js?v=20261216g"></script>
+  <script src="cookie-banner.js?v=20261216h"></script>
 </body>
 </html>

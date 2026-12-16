@@ -1,4 +1,4 @@
-const FREE_SHIPPING_THRESHOLD = 55;
+const FREE_SHIPPING_MIN_SHIRTS = 2;
 const SHIPPING_PRICE = 5.99;
 
 let cart = [];
@@ -56,10 +56,30 @@ function getCartTotal() {
   return cart.reduce((s, i) => s + i.price * i.qty, 0);
 }
 
+function getCartCount() {
+  return cart.reduce((n, i) => n + i.qty, 0);
+}
+
+// Same rule as the server: a shirt with pairPrice and its partner cost
+// pairPrice together, once per full pair in the bag.
+function getPairDiscount() {
+  if (typeof PRODUCTS === 'undefined') return 0;
+  const count = id => cart.filter(i => i.id === id).reduce((n, i) => n + i.qty, 0);
+  let cents = 0;
+  PRODUCTS.forEach(a => {
+    if (!a.pairPrice || !a.pair) return;
+    const b = PRODUCTS.find(p => p.id === a.pair);
+    if (!b) return;
+    const off = Math.round((a.price + b.price - a.pairPrice) * 100);
+    if (off > 0) cents += off * Math.min(count(a.id), count(b.id));
+  });
+  return cents / 100;
+}
+
 function renderShippingProgress() {
-  const total = getCartTotal();
-  const remaining = FREE_SHIPPING_THRESHOLD - total;
-  const pct = Math.min((total / FREE_SHIPPING_THRESHOLD) * 100, 100);
+  const total = getCartCount();
+  const remaining = FREE_SHIPPING_MIN_SHIRTS - total;
+  const pct = Math.min((total / FREE_SHIPPING_MIN_SHIRTS) * 100, 100);
 
   if (total === 0) return '';
 
@@ -113,13 +133,15 @@ function renderCart() {
 
   // Show the full cost before checkout: shirts, shipping and the sum.
   const subtotal = getCartTotal();
-  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_PRICE;
+  const pairOff = getPairDiscount();
+  const shipping = getCartCount() >= FREE_SHIPPING_MIN_SHIRTS ? 0 : SHIPPING_PRICE;
   if (linesEl) {
     linesEl.innerHTML = `
       <div><span>Shirts</span><span>$${subtotal.toFixed(2)}</span></div>
+      ${pairOff ? `<div><span>Pair price</span><span>−$${pairOff.toFixed(2)}</span></div>` : ''}
       <div><span>Shipping</span><span>${shipping === 0 ? 'Free' : '$' + shipping.toFixed(2)}</span></div>`;
   }
-  totalEl.textContent = '$' + (subtotal + shipping).toFixed(2);
+  totalEl.textContent = '$' + (subtotal - pairOff + shipping).toFixed(2);
 }
 
 function openCart() {

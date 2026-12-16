@@ -6,6 +6,7 @@ const PRODUCTS = [
     pairName: "Jeg elsker taco",
     pairBlurb: "Norwegian for I love tacos. One shirt says it. The other one is the tacos.",
     price: 27.99,
+    pairPrice: 54.99,
     emoji: "🌮",
     image: "images/mockups/par_taco_a-00-main.jpg",
     images: [
@@ -46,6 +47,7 @@ const PRODUCTS = [
     pairName: "I wish summer lasted longer",
     pairBlurb: "One of you says it. The other one is wearing the answer.",
     price: 27.99,
+    pairPrice: 54.99,
     emoji: "☀️",
     image: "images/mockups/par_summer_a-00-main.jpg",
     images: [

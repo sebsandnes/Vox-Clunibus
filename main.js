@@ -33,7 +33,7 @@ function renderFeature() {
         <p>${a.pairBlurb || ''}</p>
       </div>
       <div class="duo-cta">
-        <div class="duo-price"><strong>${money(a.price + b.price)}</strong>for both, ${taxNote()}, free shipping</div>
+        <div class="duo-price"><strong>${money(a.price + b.price)}</strong>for both, ${taxNote(a.price + b.price)}, free shipping</div>
         <a class="btn-red" href="product.html?id=${a.id}#pair">Get the pair</a>
         <a class="feature-alt" href="pairs.html">See all pairs</a>
       </div>

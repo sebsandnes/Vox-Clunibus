@@ -93,20 +93,21 @@ function renderCart() {
 
   container.innerHTML = itemsHTML;
 
-  // Shirts are shown the way the customer pays them. Shipping is free from
-  // the promotion limit; below it the amount is shown when it is known.
+  // Dollars for everyone. Shipping is free from the promotion limit. Where the
+  // country's VAT is known it gets its own line and is part of the total.
   const subtotal = getCartTotal();
-  const ship = shippingText(subtotal);
-  const free = ship === 'Free';
+  const free = subtotal >= FREE_SHIPPING_FROM_USD;
+  const shipKnown = free || PRICING.shippingUsd != null;
+  const shipUsd = free ? 0 : (PRICING.shippingUsd || 0);
+  const vat = vatKnown() && shipKnown ? cents((subtotal + shipUsd) * PRICING.vat) : null;
   if (linesEl) {
     linesEl.innerHTML = `
-      <div><span>Shirts${taxIncluded() ? ', incl. VAT' : ''}</span><span>${fmt(subtotal)}</span></div>
-      <div><span>Shipping</span><span>${ship || 'Shown at checkout'}</span></div>
+      <div><span>Shirts</span><span>${fmt(subtotal)}</span></div>
+      <div><span>Shipping</span><span>${free ? 'Free' : (shipKnown ? 'about ' + fmt(shipUsd) : 'Shown at checkout')}</span></div>
       ${free ? '' : '<div><span></span><span>Add a second shirt and shipping is free</span></div>'}
-      ${taxIncluded() ? '' : '<div><span>Tax</span><span>Added at checkout</span></div>'}`;
+      <div><span>${vat != null ? 'VAT ' + vatPct() + '%' : 'Tax'}</span><span>${vat != null ? fmt(vat) : 'Added at checkout'}</span></div>`;
   }
-  const shipUsd = free ? 0 : (PRICING.shippingUsd || 0);
-  totalEl.textContent = (free || PRICING.shippingUsd != null ? '' : 'from ') + fmt(subtotal + shipUsd);
+  totalEl.textContent = (vat != null ? '' : 'from ') + fmt(subtotal + shipUsd + (vat || 0));
 }
 
 function openCart() {

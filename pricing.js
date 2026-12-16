@@ -1,30 +1,30 @@
-// Shows prices the way the customer will pay them: local currency, and for
-// countries where it has been checked (Norway so far) including VAT.
-// The rate comes from Fourthwall through /api/prices. The checkout is always
-// the final word, so every other country is told that tax is added there.
+// Every price is in US dollars, the same for everyone. What differs by country
+// is tax and shipping, which the checkout adds. Where that has been checked
+// (Norway so far) the site says the amount up front; elsewhere it says that
+// tax is added at checkout. The checkout is always the final word.
 const FREE_SHIPPING_FROM_USD = 45; // the automatic promotion set up in Fourthwall
 let PRICING = { country: 'US', currency: 'USD', rate: 1, vat: null, shippingUsd: null };
 try {
   const saved = JSON.parse(localStorage.getItem('vox_pricing') || 'null');
-  if (saved && saved.rate > 0 && Date.now() - saved.at < 6 * 3600 * 1000) PRICING = saved;
+  if (saved && saved.currency === 'USD' && Date.now() - saved.at < 6 * 3600 * 1000) PRICING = saved;
 } catch (e) {}
 
-function fmt(usd) {
-  const p = PRICING;
-  const amount = usd * p.rate * (1 + (p.vat || 0));
-  if (p.currency === 'USD') return '$' + amount.toFixed(2);
-  if (['NOK', 'SEK', 'DKK'].includes(p.currency)) return Math.round(amount) + ' kr';
-  try { return new Intl.NumberFormat('en', { style: 'currency', currency: p.currency }).format(amount); }
-  catch (e) { return amount.toFixed(2) + ' ' + p.currency; }
+const cents = n => Math.round(n * 100) / 100;
+function fmt(usd) { return '$' + cents(usd).toFixed(2); }
+const vatKnown = () => PRICING.vat != null;
+const vatPct = () => Math.round((PRICING.vat || 0) * 100);
+// The same amount with the country's VAT added.
+function withVat(usd) { return cents(usd * (1 + (PRICING.vat || 0))); }
+// Short text to put next to a price. Give it the price to get the full amount.
+function taxNote(usd) {
+  if (!vatKnown()) return 'plus tax at checkout';
+  return usd == null ? `plus ${vatPct()}% VAT at checkout` : `${fmt(withVat(usd))} with ${vatPct()}% VAT`;
 }
-const taxIncluded = () => PRICING.vat != null;
-// Short text to put next to a price.
-function taxNote() { return taxIncluded() ? 'incl. VAT' : 'plus tax at checkout'; }
 // What shipping costs for this bag, as text. null when it is not known for the country.
 function shippingText(subtotalUsd) {
   if (subtotalUsd >= FREE_SHIPPING_FROM_USD) return 'Free';
   if (PRICING.shippingUsd == null) return null;
-  return 'about ' + fmt(PRICING.shippingUsd);
+  return 'about ' + fmt(withVat(PRICING.shippingUsd)) + (vatKnown() ? ' with VAT' : '');
 }
 
 // Runs fn once the price setup is known. Waits at most 1.2 seconds on a first
@@ -37,8 +37,8 @@ const pricingReady = new Promise(resolve => {
   fetch('/api/prices' + (chosen ? '?country=' + chosen : ''))
     .then(r => r.ok ? r.json() : null)
     .then(p => {
-      if (p && p.rate > 0) {
-        const changed = p.currency !== PRICING.currency || p.country !== PRICING.country;
+      if (p && p.country) {
+        const changed = p.country !== PRICING.country;
         const hadOld = !!PRICING.at;
         PRICING = { ...p, at: Date.now() };
         try { localStorage.setItem('vox_pricing', JSON.stringify(PRICING)); } catch (e) {}

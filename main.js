@@ -74,6 +74,8 @@ function renderProducts() {
     const sec = grid.closest('section');
     if (sec && sec.id === 'shop') sec.hidden = true;
     else grid.innerHTML = '<p>No single shirts right now. Have a look at the <a href="pairs.html" style="text-decoration:underline">pairs</a>.</p>';
+    document.querySelectorAll('a[href="singles.html"]').forEach(a => a.remove());
+    return;
   }
   if (grid.dataset.limit) list = list.slice(0, Number(grid.dataset.limit));
   grid.innerHTML = list.map((p, i) => `

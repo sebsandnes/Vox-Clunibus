@@ -41,6 +41,62 @@
       "design": "designs/summer_b.png",
       "price": 19.99,
       "description": "The other half of the pair with shirt A."
+    },
+    {
+      "key": "tap_a",
+      "name": "I'd Tap That (A)",
+      "design": "designs/tap_a.png",
+      "price": 23.99,
+      "description": "One half of a matching pair with shirt B."
+    },
+    {
+      "key": "tap_b",
+      "name": "I'm That (B)",
+      "design": "designs/tap_b.png",
+      "price": 23.99,
+      "description": "The other half of the pair with shirt A."
+    },
+    {
+      "key": "eat_a",
+      "name": "I Love Eating Out (A)",
+      "design": "designs/eat_a.png",
+      "price": 23.99,
+      "description": "One half of a matching pair with shirt B."
+    },
+    {
+      "key": "eat_b",
+      "name": "I'm Out (B)",
+      "design": "designs/eat_b.png",
+      "price": 23.99,
+      "description": "The other half of the pair with shirt A."
+    },
+    {
+      "key": "blow_a",
+      "name": "I Blow Money (A)",
+      "design": "designs/blow_a.png",
+      "price": 23.99,
+      "description": "One half of a matching pair with shirt B."
+    },
+    {
+      "key": "blow_b",
+      "name": "I'm Money (B)",
+      "design": "designs/blow_b.png",
+      "price": 23.99,
+      "description": "The other half of the pair with shirt A."
+    },
+    {
+      "key": "screw_a",
+      "name": "I Screw Around (A)",
+      "design": "designs/screw_a.png",
+      "price": 23.99,
+      "description": "One half of a matching pair with shirt B."
+    },
+    {
+      "key": "screw_b",
+      "name": "I'm Around (B)",
+      "design": "designs/screw_b.png",
+      "price": 23.99,
+      "description": "The other half of the pair with shirt A."
     }
   ]
 }

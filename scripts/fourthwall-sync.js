@@ -101,8 +101,24 @@ async function main() {
     const made = await api('POST', '/products', body);
     if (!made.ok) { note('create', { key: p.key, status: made.status, body: made.text }); failed = true; continue; }
 
-    state[p.key] = { design: p.design, productId: made.json.productId, name: p.name, price: p.price,
-      preview: (made.json.images || []).slice(0, 2).map(i => i.url) };
+    // Size -> variant id, so the shop can send the right shirt to the checkout.
+    const variants = {};
+    for (const v of made.json.variants || []) {
+      const size = v.attributes && v.attributes.size && (v.attributes.size.name || v.attributes.size);
+      if (size && v.id) variants[size] = v.id;
+    }
+    state[p.key] = { design: p.design, productId: made.json.productId, slug: made.json.slug, name: p.name, price: p.price,
+      preview: (made.json.images || []).slice(0, 2).map(i => i.url), variants };
+    // Keep a copy of the product photos in the shop's own image folder.
+    const dir = path.join(ROOT, 'images', 'fw');
+    fs.mkdirSync(dir, { recursive: true });
+    for (let i = 0; i < state[p.key].preview.length; i++) {
+      try {
+        const r = await fetch(state[p.key].preview[i]);
+        if (r.ok) fs.writeFileSync(path.join(dir, `${p.key}-${i}.webp`), Buffer.from(await r.arrayBuffer()));
+        else note('photo', { key: p.key, status: r.status });
+      } catch (e) { note('photo', { key: p.key, error: String(e.message || e) }); }
+    }
     fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
     note('created', { key: p.key, productId: made.json.productId });
     await new Promise(r => setTimeout(r, 15000)); // stay well under 5 creations per minute

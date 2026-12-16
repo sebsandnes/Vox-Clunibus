@@ -1,6 +1,7 @@
 const PRODUCTS = [
   {
     id: "par_taco_a",
+    pair: "par_taco_b",
     name: "Jeg elsker taco (A)",
     price: 27.99,
     emoji: "🌮",
@@ -15,6 +16,7 @@ const PRODUCTS = [
   },
   {
     id: "par_taco_b",
+    pair: "par_taco_a",
     name: "Jeg elsker taco (B)",
     price: 27.99,
     emoji: "🌮",

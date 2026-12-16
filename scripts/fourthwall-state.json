@@ -1,0 +1,12 @@
+{
+  "taco_b": {
+    "design": "designs/taco_b_v2.png",
+    "productId": "b54a884f-3ab2-4bd2-95b4-ff3720dd2c83",
+    "name": "Jeg elsker taco (B)",
+    "price": 19.99,
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/cc1cedd7-3251-4a33-8e3b-202cb52f08de.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/bbf52580-b639-44c7-873b-57388dc74ca6.webp"
+    ]
+  }
+}

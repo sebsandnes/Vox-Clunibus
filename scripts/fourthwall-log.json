@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-16T10:21:13.944Z",
+  "ranAt": "2026-12-16T10:21:52.381Z",
   "steps": [
     {
       "step": "templates",
-      "total": 679,
+      "total": 670,
       "matches": [
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
@@ -65,8 +65,9 @@
       ]
     },
     {
-      "step": "stop",
-      "reason": "Could not pick exactly one template. Set templateId in fourthwall.json."
+      "step": "created",
+      "key": "taco_b",
+      "productId": "b54a884f-3ab2-4bd2-95b4-ff3720dd2c83"
     }
   ]
 }

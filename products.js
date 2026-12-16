@@ -6,18 +6,14 @@ const PRODUCTS = [
     name: "Jeg elsker taco (A)",
     pairName: "Jeg elsker taco",
     pairBlurb: "Norwegian for I love tacos.",
-    price: 23.99,
-    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
     emoji: "🌮",
-    image: "images/mockups/par_taco_a-00-main.jpg",
-    images: [
-      "images/mockups/par_taco_a-00-main.jpg",
-      "images/mockups/par_taco_a-01-front.jpg",
-      "images/mockups/par_taco_a-02-back.jpg"
-    ],
+    image: "images/fw/taco_a-0.webp",
+    images: ["images/fw/taco_a-0.webp", "images/fw/taco_a-1.webp"],
     description: "Norwegian for 'I love tacos'. One half of a matching pair. Works alone, works a lot better next to shirt B.",
     variants: {
-      White: { S: "8d6ecfae-9bed-45b9-99a1-897b5efdd84f", M: "d0b749b8-6bdf-457e-9f85-1aaacc33d0f0", L: "0a0aa93f-161e-42ba-b676-b47098836c24", XL: "f9b048b6-a430-437d-88a0-2edc499a43f2", "2XL": "dcaa03df-130a-4ad5-96fe-777c23eaae38", "3XL": "03983070-294f-4cd6-8f88-d56ddc0c7fb5" }
+      White: { S: "16f15074-0305-41d5-ad29-65a5996ea6a1", M: "480343fc-d183-43ad-9b28-99da3c2df647", L: "c7d23df2-36a2-4d2f-aa14-5e2a517ed65f", XL: "b85e160f-0f24-4474-93b3-c5e59afdbe34", "2XL": "717807b8-b887-4afa-a788-f1beb854915d", "3XL": "5513799a-c157-4945-8b22-42318ec4617f" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -25,18 +21,14 @@ const PRODUCTS = [
     id: "par_taco_b",
     pair: "par_taco_a",
     name: "Jeg elsker taco (B)",
-    price: 23.99,
-    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    price: 25.00,
+    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
     emoji: "🌮",
-    image: "images/mockups/par_taco_b-00-main.jpg",
-    images: [
-      "images/mockups/par_taco_b-00-main.jpg",
-      "images/mockups/par_taco_b-01-front.jpg",
-      "images/mockups/par_taco_b-02-back.jpg"
-    ],
+    image: "images/fw/taco_b-0.webp",
+    images: ["images/fw/taco_b-0.webp", "images/fw/taco_b-1.webp"],
     description: "Two tacos. That is the whole shirt. The other half of the pair with shirt A.",
     variants: {
-      White: { S: "2bc5efeb-8a8e-4444-a11c-c5e79373f004", M: "686a0d56-dbe3-45c7-8374-cfdcca84cfa9", L: "3921e34d-417c-4728-be83-4f3458a62549", XL: "96de1ef7-ac00-4504-91d6-2195759fc2c0", "2XL": "074ae306-5e4a-4cb9-a8b6-e5775a25b0eb", "3XL": "c1480eb4-69d4-41fd-a66c-61673e2dbeec" }
+      White: { S: "238caec6-03d2-438a-8f50-ba9541091e76", M: "aab9c21e-04b9-41d1-ae86-6cd4d2a1e3e9", L: "c936cedf-0382-416a-b382-ff3effa21a22", XL: "5b3a05f3-80d2-45d4-a76e-37eeaaa5dbb2", "2XL": "1bfad24d-754d-4d41-801b-4841a23420f4", "3XL": "34f97611-29e5-4fa2-ac8e-19e89e8657b8" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -46,18 +38,14 @@ const PRODUCTS = [
     name: "I Wish Summer Lasted Longer",
     pairName: "I wish summer lasted longer",
     pairBlurb: "One of you says it. The other one is wearing the answer.",
-    price: 23.99,
-    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
     emoji: "☀️",
-    image: "images/mockups/par_summer_a-00-main.jpg",
-    images: [
-      "images/mockups/par_summer_a-00-main.jpg",
-      "images/mockups/par_summer_a-01-front.jpg",
-      "images/mockups/par_summer_a-02-back.jpg"
-    ],
+    image: "images/fw/summer_a-0.webp",
+    images: ["images/fw/summer_a-0.webp", "images/fw/summer_a-1.webp"],
     description: "A perfectly innocent wish. One half of a matching pair, and it only gets funny next to shirt B.",
     variants: {
-      White: { S: "0a4fdc65-9a6f-4e92-b64b-59abfc48b6e6", M: "e5a7efbb-d141-4dce-9ea3-a676e78db873", L: "cfc6bdeb-fffc-4ee0-b99b-3a4c33a802a6", XL: "c8483bd0-016f-46d5-ad5d-671d5a1e3da7", "2XL": "180a5da9-442e-4d5b-843f-b33fcb16f54d", "3XL": "09af22a8-5c28-464c-aa27-e368f6cca910" }
+      White: { S: "ab962217-da0d-4ffa-ae93-6555bad4267d", M: "4fb86734-273b-4fa9-b028-06e26069bcb2", L: "45f9b29c-d05e-4944-8c98-4c7bb47151f2", XL: "bbd9ad22-1fd6-4eb6-b00f-88ebba1495e3", "2XL": "e4617215-cf28-43ae-8854-fda694f2d699", "3XL": "10a45418-f18a-47a0-80a1-6da3f90a94f6" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -65,18 +53,14 @@ const PRODUCTS = [
     id: "par_summer_b",
     pair: "par_summer_a",
     name: "I'm Summer",
-    price: 23.99,
-    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    price: 25.00,
+    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
     emoji: "☀️",
-    image: "images/mockups/par_summer_b-00-main.jpg",
-    images: [
-      "images/mockups/par_summer_b-00-main.jpg",
-      "images/mockups/par_summer_b-01-front.jpg",
-      "images/mockups/par_summer_b-02-back.jpg"
-    ],
+    image: "images/fw/summer_b-0.webp",
+    images: ["images/fw/summer_b-0.webp", "images/fw/summer_b-1.webp"],
     description: "The other half of the pair. Stand next to the person wearing shirt A.",
     variants: {
-      White: { S: "893d8453-6b56-478b-b030-d13557400985", M: "724f2044-02e8-4ced-9a66-478f1a9bd253", L: "164dd071-497d-40f0-9dc3-a83e507bf9c5", XL: "568b2c27-9da1-44a7-8b31-bba24fccdbff", "2XL": "a2ca16d5-68b4-4535-b20a-e9ec59628bb7", "3XL": "9a4c238c-535f-4864-9eff-6f497b07b06d" }
+      White: { S: "8f8ea391-5d63-4413-8fac-360c6e6b8687", M: "dc3f4923-5e20-4e2b-a059-e10c01be0b34", L: "923bab04-cb66-4cab-a73e-5d18ad27863b", XL: "e7ef41a1-807d-452f-b12c-a154d2c86413", "2XL": "62069c67-d52e-454f-9bc5-27a50647cf65", "3XL": "87f22c9d-27fa-4fd0-8cbe-141109914edc" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -86,14 +70,14 @@ const PRODUCTS = [
     name: "I'd Tap That",
     pairName: "I'd tap that",
     pairBlurb: "One of you says it. The other one is wearing the answer.",
-    price: 23.99,
-    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
     emoji: "👕",
     image: "images/fw/tap_a-0.webp",
     images: ["images/fw/tap_a-0.webp", "images/fw/tap_a-1.webp"],
     description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
     variants: {
-      White: { S: "7251ad63-682a-4b9d-afb9-db9b431d5ce6", M: "51d9e787-5973-4e36-9c61-ebda39dfb918", L: "cf917b4d-bf2e-47ff-a6c6-af814fa7db44", XL: "c8d39a1c-aa70-4ef9-9461-9cd02c03461e", "2XL": "458a41c3-b90f-439d-85b2-201e89beb7c9", "3XL": "db5dea67-6d61-4854-ab27-f6de7b3562fc" }
+      White: { S: "c678e128-e232-45c5-89a5-58b980abe3f9", M: "178b8ec2-bcfc-4b66-9734-d05294cc264d", L: "a079e66f-1296-4d97-86a7-196c7f4b1e2c", XL: "9499e7bb-56a7-4802-81df-4f3062eea83c", "2XL": "2f117e3d-a4b9-405b-af4e-25fa9241fcf8", "3XL": "ec85824d-ace2-428b-a287-308cf97b11e2" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -101,14 +85,14 @@ const PRODUCTS = [
     id: "par_tap_b",
     pair: "par_tap_a",
     name: "I'm That",
-    price: 23.99,
-    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    price: 25.00,
+    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
     emoji: "👕",
     image: "images/fw/tap_b-0.webp",
     images: ["images/fw/tap_b-0.webp", "images/fw/tap_b-1.webp"],
     description: "The other half of the pair. Stand next to the mate wearing shirt A.",
     variants: {
-      White: { S: "2d346ea8-537a-4796-b9ff-53eb093525c6", M: "b4c926a8-9ded-4a97-8f56-4e3fe8f0d4e9", L: "eb04afa1-20a3-40e9-b628-dc4afa1f2e13", XL: "c7ae1d35-4592-41d5-af0b-e3b31f7ba0f8", "2XL": "fad22557-b57a-4f5d-9b9a-e5b473e317b6", "3XL": "cdc3d468-eba4-44a7-baad-bfcb36c96943" }
+      White: { S: "547fa60b-5e57-4a07-b416-01e09334b70f", M: "9467c903-99ab-409e-b6f8-081e008e1000", L: "4d5ff6be-199b-4860-841c-6a8fc044915b", XL: "aaeff11f-611f-4865-9dee-007f08477981", "2XL": "56eb736d-7bcf-4c53-8e37-1448af36a835", "3XL": "854082e4-9e09-4221-aa97-0db092d431c2" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -118,14 +102,14 @@ const PRODUCTS = [
     name: "I Love Eating Out",
     pairName: "I love eating out",
     pairBlurb: "One of you says it. The other one is wearing the answer.",
-    price: 23.99,
-    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
     emoji: "👕",
     image: "images/fw/eat_a-0.webp",
     images: ["images/fw/eat_a-0.webp", "images/fw/eat_a-1.webp"],
     description: "A man who enjoys a good restaurant. One half of a matching pair with shirt B.",
     variants: {
-      White: { S: "ac576e14-73b7-482c-afc7-d255abaa05e7", M: "46320bf1-d97d-445a-8d3c-b49bb2bcff78", L: "463568ea-da17-4c88-bfba-a6ab3e3bd340", XL: "75404e28-2314-4d79-a65c-e99fcbc982f6", "2XL": "784e2c10-bfcd-48df-8fa9-6b54589326a6", "3XL": "05c8a705-7149-49c5-9ff2-f88f54b22b58" }
+      White: { S: "e78e77db-9c27-47a8-9d31-5962b361656d", M: "f1ed0365-d52d-4d4b-bd96-b76f637cbeda", L: "13d97136-db1a-482e-9bc8-516d82b2bb43", XL: "d955c6cf-9f85-467a-aa36-41fbde5643d0", "2XL": "9f11ade6-0ef8-4f6b-8fb9-8d442febd777", "3XL": "4d946bb7-fbf5-41a9-b380-26bcbaeeaffa" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -133,14 +117,14 @@ const PRODUCTS = [
     id: "par_eat_b",
     pair: "par_eat_a",
     name: "I'm Out",
-    price: 23.99,
-    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    price: 25.00,
+    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
     emoji: "👕",
     image: "images/fw/eat_b-0.webp",
     images: ["images/fw/eat_b-0.webp", "images/fw/eat_b-1.webp"],
     description: "The other half of the pair. Stand next to the mate wearing shirt A.",
     variants: {
-      White: { S: "7a791756-ce14-4fdb-82ef-6db8165c2876", M: "517289fb-c068-4d00-87dd-bba961f82f69", L: "7e539e23-b793-40d8-9fb4-63e0ef5c4e7e", XL: "6b11d034-5717-4c46-b655-01d1510fa72b", "2XL": "47d48a25-c3f9-472d-bb19-0ff9818378c3", "3XL": "e270efe9-d94d-41b3-9dee-3deb00b754fc" }
+      White: { S: "aea2ac0a-0722-4824-983a-bbac68ea4c64", M: "4becbab6-5881-476e-95be-91f68046a753", L: "d9ecddf2-2fba-485c-966b-494f7d6f511f", XL: "02b0564e-6616-4b96-bd63-860d60b7e1c3", "2XL": "3291d444-fb77-43ba-a321-493aa9ce22bd", "3XL": "2c88fa51-e658-4728-aac1-c95ceb347a3e" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -150,14 +134,14 @@ const PRODUCTS = [
     name: "I Blow Money",
     pairName: "I blow money",
     pairBlurb: "One of you says it. The other one is wearing the answer.",
-    price: 23.99,
-    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
     emoji: "👕",
     image: "images/fw/blow_a-0.webp",
     images: ["images/fw/blow_a-0.webp", "images/fw/blow_a-1.webp"],
     description: "Bad with a budget. One half of a matching pair, and it only gets funny next to shirt B.",
     variants: {
-      White: { S: "98260603-1e92-4999-8ef9-533ac723c8f3", M: "ad4bdb60-022e-4f1d-84ce-6dbd1fd18b87", L: "7b152037-2865-4c80-b454-28c4db7fd99d", XL: "8468721a-875d-4dda-825e-40afe485c079", "2XL": "9c5ff8f4-8469-49e4-9d73-a6d52b8aa0b6", "3XL": "959e2b33-7a58-432f-9fab-2416fc56afbf" }
+      White: { S: "49284a54-4fcb-4ef5-9e97-e479dfa9e1cf", M: "c3898cd5-9da8-4167-b064-29c67c1e9ace", L: "a91c0c28-8ae5-4273-a25b-48d2666c1b90", XL: "1380290b-e7e2-4985-b93c-44e71bda1013", "2XL": "d525e0ec-5c67-49a9-b8c9-ca2384961a68", "3XL": "11c0b6e1-eb89-492d-8d7e-6ee96d970d6a" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -165,14 +149,14 @@ const PRODUCTS = [
     id: "par_blow_b",
     pair: "par_blow_a",
     name: "I'm Money",
-    price: 23.99,
-    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    price: 25.00,
+    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
     emoji: "👕",
     image: "images/fw/blow_b-0.webp",
     images: ["images/fw/blow_b-0.webp", "images/fw/blow_b-1.webp"],
     description: "The other half of the pair. Stand next to the mate wearing shirt A.",
     variants: {
-      White: { S: "0896da74-8cae-4167-a6a5-f0ecdbfa2607", M: "514eef95-04bc-4bd5-8dff-8f59e19a260c", L: "0df1b214-1b92-4f29-bbe0-f62d5c8569be", XL: "273c3e4a-6090-4a50-a0e6-242447eeac50", "2XL": "d23da50f-16b4-4bee-b5c1-5893cd952bf6", "3XL": "5a594dd6-adac-4097-8592-2a56f0ff645c" }
+      White: { S: "aac51944-1674-461f-a91a-e136744792dc", M: "39d8062e-bbd4-46c4-8685-ecf142905df2", L: "58089d26-a85c-400e-af23-526c47a1bb75", XL: "f156b917-e398-4856-9669-36805c9bd1ca", "2XL": "ec091885-fc94-4cb3-bce5-5ace7bc1a28c", "3XL": "3fa509c2-2fe1-47b9-a331-4e4c39eb3077" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -182,14 +166,14 @@ const PRODUCTS = [
     name: "I Screw Around",
     pairName: "I screw around",
     pairBlurb: "One of you says it. The other one is wearing the answer.",
-    price: 23.99,
-    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
     emoji: "👕",
     image: "images/fw/screw_a-0.webp",
     images: ["images/fw/screw_a-0.webp", "images/fw/screw_a-1.webp"],
     description: "Not a serious person. One half of a matching pair with shirt B.",
     variants: {
-      White: { S: "796effd7-f0da-405c-bd97-20ad4112777c", M: "1b44c721-52bd-4d57-be03-525fb92cc397", L: "ff74243b-9116-4f55-a150-a213ab4e7aeb", XL: "e625a4df-3d79-4d92-bf21-ccef9f6f456d", "2XL": "26f14f2d-b902-4049-bb65-19e0020a5096", "3XL": "29c6a2f3-4a28-42b5-82cd-1bb97342ef70" }
+      White: { S: "793e4998-f29a-477b-956c-142c86adb198", M: "34a4e7c4-cce2-4e03-8d99-7c4bee7cecd9", L: "d7aee289-6195-4dac-9e02-e136bcec3fca", XL: "6f5a5540-e98d-4998-8f3e-2aef596a3814", "2XL": "bb8461e9-5f2e-487e-aa92-32e467673f2d", "3XL": "f2761fe8-194b-42b4-bc93-1a3002a43e12" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -197,14 +181,14 @@ const PRODUCTS = [
     id: "par_screw_b",
     pair: "par_screw_a",
     name: "I'm Around",
-    price: 23.99,
-    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
+    price: 25.00,
+    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
     emoji: "👕",
     image: "images/fw/screw_b-0.webp",
     images: ["images/fw/screw_b-0.webp", "images/fw/screw_b-1.webp"],
     description: "The other half of the pair. Stand next to the mate wearing shirt A.",
     variants: {
-      White: { S: "dae70224-625c-4a38-8583-68211d800e1b", M: "70acd3b8-b590-46cf-820f-453877a2ae3e", L: "eddc95ae-5eeb-43a4-be8e-248b0d49ff2b", XL: "b50b4b6e-66a6-4b9e-937d-55081077e179", "2XL": "8cc19533-3ccb-4bfe-9fba-6d74697b899f", "3XL": "e8f77da2-3b2a-4708-94d8-04805a201435" }
+      White: { S: "a9139873-9ff7-4dbc-bfa9-679bf8310208", M: "20aa2b17-822e-453a-b060-99a4e51f9785", L: "b4e0e11a-7630-4270-9f7e-17690fa0bcc1", XL: "47486083-6310-4dba-910d-9ad6cfde5adb", "2XL": "fe1bd932-4dca-4dc6-99af-d395dbe8309e", "3XL": "426276c9-1cab-4239-83bd-0302e9f0d57c" }
     },
     defaultColor: "White", availableColors: ["White"]
   },

@@ -35,7 +35,9 @@ jobs:
         run: |
           git config user.name "voxclunibus-bot"
           git config user.email "bot@voxclunibus.com"
-          git add scripts/fourthwall-state.json scripts/fourthwall-log.json 2>/dev/null || true
+          for f in scripts/fourthwall-state.json scripts/fourthwall-log.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then
             echo "Nothing new to save."
           else

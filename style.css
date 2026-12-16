@@ -103,6 +103,12 @@ nav a:hover { border-bottom-color: var(--accent); }
 .product-price { font-size: 16px; color: var(--black); white-space: nowrap; }
 .product-emoji-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 72px; }
 
+/* collection pages and current page in the menu */
+.collection { padding-top: 48px; min-height: 60vh; }
+.collection h1 { font-size: clamp(56px, 9vw, 120px); letter-spacing: -0.035em; }
+.section-more { max-width: 1400px; margin: 36px auto 0; }
+nav a[aria-current] { border-bottom-color: var(--black); }
+
 /* HOW IT WORKS: a real sequence, so it is numbered */
 .how-section { padding: 72px 32px; background: var(--black); color: var(--white); }
 .how-inner { max-width: 1400px; margin: 0 auto; }

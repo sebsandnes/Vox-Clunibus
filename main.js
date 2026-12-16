@@ -37,7 +37,7 @@ function renderFeature() {
       <div class="duo-cta">
         <div class="duo-price"><strong>${money(a.pairPrice || a.price + b.price)}</strong>for both, free shipping</div>
         <a class="btn-red" href="product.html?id=${a.id}#pair">Get the pair</a>
-        <a class="feature-alt" href="#shop">or pick single shirts, ${money(a.price)} each</a>
+        <a class="feature-alt" href="pairs.html">See all pairs</a>
       </div>
     </div>`;
   el.hidden = false;
@@ -45,10 +45,13 @@ function renderFeature() {
 
 // Every pair after the first gets a wide card with both shirts in it.
 function renderPairs() {
-  const rest = PAIRS.slice(1);
+  const grid = document.getElementById('pairsGrid');
+  if (!grid) return;
+  // pairs.html lists every pair; the front page skips the one in the hero.
+  const rest = grid.dataset.all ? PAIRS : PAIRS.slice(1);
   const sec = document.getElementById('pairs');
-  if (!sec || !rest.length) return;
-  document.getElementById('pairsGrid').innerHTML = rest.map(([a, b]) => `
+  if (!rest.length) return;
+  grid.innerHTML = rest.map(([a, b]) => `
     <a class="product-card is-pair" href="product.html?id=${a.id}#pair">
       <div class="product-img">
         <span class="product-tag">Pair</span>
@@ -60,16 +63,18 @@ function renderPairs() {
         <div class="product-price">${money(a.pairPrice || a.price + b.price)} for both</div>
       </div>
     </a>`).join('');
-  sec.hidden = false;
+  if (sec) sec.hidden = false;
 }
 
 function renderProducts() {
   const grid = document.getElementById('productsGrid');
   if (!grid) return;
-  grid.innerHTML = SHOWN.map((p, i) => `
+  // Shirts that belong to a pair are sold from the pair pages.
+  let list = SHOWN.filter(p => !p.pair);
+  if (grid.dataset.limit) list = list.slice(0, Number(grid.dataset.limit));
+  grid.innerHTML = list.map((p, i) => `
     <a class="product-card" href="product.html?id=${p.id}">
       <div class="product-img">
-        ${p.pair ? '<span class="product-tag">Half of a pair</span>' : ''}
         <img src="${thumb(p.image)}" alt="${p.name}" width="640" height="640" loading="lazy">
       </div>
       <div class="product-info">
@@ -87,3 +92,8 @@ updateBadge();
 // Close the mobile menu when a link in it is tapped.
 document.querySelectorAll('#siteNav a').forEach(a =>
   a.addEventListener('click', () => document.body.classList.remove('nav-open')));
+
+// Mark the page you are on in the menu.
+document.querySelectorAll('#siteNav a').forEach(a => {
+  if (a.getAttribute('href') === location.pathname.split('/').pop()) a.setAttribute('aria-current', 'page');
+});

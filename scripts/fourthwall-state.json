@@ -335,10 +335,7 @@
       6
     ]
   },
-  "_retired": [
-    "10a8b000-bff8-4e12-88a5-57e90c7f5941",
-    "75029972-78aa-4075-986f-854403682bd7"
-  ],
+  "_retired": [],
   "bedok_a": {
     "design": "designs/bedok_a.png",
     "productId": "1db208ac-d06a-4781-8941-2ea08e6c9de3",

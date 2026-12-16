@@ -42,7 +42,6 @@ const PRODUCTS = [
   {
     id: "par_summer_a",
     pair: "par_summer_b",
-    hidden: true,
     name: "I Wish Summer Lasted Longer",
     pairName: "I wish summer lasted longer",
     pairBlurb: "One of you says it. The other one is wearing the answer.",
@@ -64,7 +63,6 @@ const PRODUCTS = [
   {
     id: "par_summer_b",
     pair: "par_summer_a",
-    hidden: true,
     name: "I'm Summer",
     price: 27.99,
     emoji: "☀️",

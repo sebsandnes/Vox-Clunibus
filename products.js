@@ -1,3 +1,4 @@
+// Variant ids are Fourthwall variant ids. They are sent to the Fourthwall checkout.
 const PRODUCTS = [
   {
     id: "par_taco_a",
@@ -5,8 +6,8 @@ const PRODUCTS = [
     name: "Jeg elsker taco (A)",
     pairName: "Jeg elsker taco",
     pairBlurb: "Norwegian for I love tacos.",
-    price: 27.99,
-    pairPrice: 54.99,
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
     emoji: "🌮",
     image: "images/mockups/par_taco_a-00-main.jpg",
     images: [
@@ -15,9 +16,8 @@ const PRODUCTS = [
       "images/mockups/par_taco_a-02-back.jpg"
     ],
     description: "Norwegian for 'I love tacos'. One half of a matching pair. Works alone, works a lot better next to shirt B.",
-    printful: { blank: 12, color: "White", design: "designs/taco_a.png" },
     variants: {
-      White: { S: "par_taco_a_S", M: "par_taco_a_M", L: "par_taco_a_L", XL: "par_taco_a_XL", "2XL": "par_taco_a_2XL", "3XL": "par_taco_a_3XL" }
+      White: { S: "8d6ecfae-9bed-45b9-99a1-897b5efdd84f", M: "d0b749b8-6bdf-457e-9f85-1aaacc33d0f0", L: "0a0aa93f-161e-42ba-b676-b47098836c24", XL: "f9b048b6-a430-437d-88a0-2edc499a43f2", "2XL": "dcaa03df-130a-4ad5-96fe-777c23eaae38", "3XL": "03983070-294f-4cd6-8f88-d56ddc0c7fb5" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -25,7 +25,8 @@ const PRODUCTS = [
     id: "par_taco_b",
     pair: "par_taco_a",
     name: "Jeg elsker taco (B)",
-    price: 27.99,
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
     emoji: "🌮",
     image: "images/mockups/par_taco_b-00-main.jpg",
     images: [
@@ -34,9 +35,8 @@ const PRODUCTS = [
       "images/mockups/par_taco_b-02-back.jpg"
     ],
     description: "Two tacos. That is the whole shirt. The other half of the pair with shirt A.",
-    printful: { blank: 12, color: "White", design: "designs/taco_b_v2.png" },
     variants: {
-      White: { S: "par_taco_b_S", M: "par_taco_b_M", L: "par_taco_b_L", XL: "par_taco_b_XL", "2XL": "par_taco_b_2XL", "3XL": "par_taco_b_3XL" }
+      White: { S: "2bc5efeb-8a8e-4444-a11c-c5e79373f004", M: "686a0d56-dbe3-45c7-8374-cfdcca84cfa9", L: "3921e34d-417c-4728-be83-4f3458a62549", XL: "96de1ef7-ac00-4504-91d6-2195759fc2c0", "2XL": "074ae306-5e4a-4cb9-a8b6-e5775a25b0eb", "3XL": "c1480eb4-69d4-41fd-a66c-61673e2dbeec" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -46,8 +46,8 @@ const PRODUCTS = [
     name: "I Wish Summer Lasted Longer",
     pairName: "I wish summer lasted longer",
     pairBlurb: "One of you says it. The other one is wearing the answer.",
-    price: 27.99,
-    pairPrice: 54.99,
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
     emoji: "☀️",
     image: "images/mockups/par_summer_a-00-main.jpg",
     images: [
@@ -56,9 +56,8 @@ const PRODUCTS = [
       "images/mockups/par_summer_a-02-back.jpg"
     ],
     description: "A perfectly innocent wish. One half of a matching pair, and it only gets funny next to shirt B.",
-    printful: { blank: 12, color: "White", design: "designs/summer_a.png" },
     variants: {
-      White: { S: "par_summer_a_S", M: "par_summer_a_M", L: "par_summer_a_L", XL: "par_summer_a_XL", "2XL": "par_summer_a_2XL", "3XL": "par_summer_a_3XL" }
+      White: { S: "0a4fdc65-9a6f-4e92-b64b-59abfc48b6e6", M: "e5a7efbb-d141-4dce-9ea3-a676e78db873", L: "cfc6bdeb-fffc-4ee0-b99b-3a4c33a802a6", XL: "c8483bd0-016f-46d5-ad5d-671d5a1e3da7", "2XL": "180a5da9-442e-4d5b-843f-b33fcb16f54d", "3XL": "09af22a8-5c28-464c-aa27-e368f6cca910" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -66,7 +65,8 @@ const PRODUCTS = [
     id: "par_summer_b",
     pair: "par_summer_a",
     name: "I'm Summer",
-    price: 27.99,
+    price: 23.99,
+    priceBySize: { "2XL": 25.99, "3XL": 27.99 },
     emoji: "☀️",
     image: "images/mockups/par_summer_b-00-main.jpg",
     images: [
@@ -75,14 +75,14 @@ const PRODUCTS = [
       "images/mockups/par_summer_b-02-back.jpg"
     ],
     description: "The other half of the pair. Stand next to the person wearing shirt A.",
-    printful: { blank: 12, color: "White", design: "designs/summer_b.png" },
     variants: {
-      White: { S: "par_summer_b_S", M: "par_summer_b_M", L: "par_summer_b_L", XL: "par_summer_b_XL", "2XL": "par_summer_b_2XL", "3XL": "par_summer_b_3XL" }
+      White: { S: "893d8453-6b56-478b-b030-d13557400985", M: "724f2044-02e8-4ced-9a66-478f1a9bd253", L: "164dd071-497d-40f0-9dc3-a83e507bf9c5", XL: "568b2c27-9da1-44a7-8b31-bba24fccdbff", "2XL": "a2ca16d5-68b4-4535-b20a-e9ec59628bb7", "3XL": "9a4c238c-535f-4864-9eff-6f497b07b06d" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
   {
     id: "prod_001",
+    hidden: true,
     name: "It's Not a Chair, It's a Throne",
     price: 27.99,
     emoji: "🪑",
@@ -104,6 +104,7 @@ const PRODUCTS = [
   },
   {
     id: "prod_002",
+    hidden: true,
     name: "Born to Rot, Forced to Work",
     price: 27.99,
     emoji: "💀",
@@ -125,6 +126,7 @@ const PRODUCTS = [
   },
   {
     id: "prod_004",
+    hidden: true,
     name: "I Support LGBTQ",
     price: 27.99,
     emoji: "🌈",
@@ -146,6 +148,7 @@ const PRODUCTS = [
   },
   {
     id: "prod_005",
+    hidden: true,
     name: "I Support ADHD",
     price: 27.99,
     emoji: "🧠",
@@ -167,6 +170,7 @@ const PRODUCTS = [
   },
   {
     id: "prod_007",
+    hidden: true,
     name: "Always on Some Bullshit",
     price: 27.99,
     emoji: "💩",
@@ -188,6 +192,7 @@ const PRODUCTS = [
   },
   {
     id: "prod_006",
+    hidden: true,
     name: "AI Took My Job",
     price: 27.99,
     emoji: "🤖",

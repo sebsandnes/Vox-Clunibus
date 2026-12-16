@@ -1,0 +1,47 @@
+// Tells the shop which country the visitor is in and what Fourthwall's
+// exchange rate is, so the site can show the price the customer will pay.
+// Vercel adds the visitor's country to every request.
+// The storefront token is kept as the Vercel setting FW_STOREFRONT_TOKEN.
+const TOKEN = process.env.FW_STOREFRONT_TOKEN || '';
+const PROBE = 'jeg-elsker-taco-b'; // any product; only used to read the rate
+
+// vat: only set for countries where the checkout has been checked by hand.
+// shippingUsd: shipping for one shirt, read from Fourthwall on 16 Dec 2026.
+const COUNTRIES = {
+  NO: { currency: 'NOK', vat: 0.25, shippingUsd: 10.39 },
+  SE: { currency: 'SEK' }, DK: { currency: 'DKK' }, GB: { currency: 'GBP' },
+  CA: { currency: 'CAD' }, AU: { currency: 'AUD' }, NZ: { currency: 'NZD' },
+  FI: { currency: 'EUR' }, DE: { currency: 'EUR' }, FR: { currency: 'EUR' },
+  US: { currency: 'USD' },
+};
+
+async function unitPrice(currency) {
+  if (!TOKEN) throw new Error('FW_STOREFRONT_TOKEN is not set');
+  const r = await fetch(`https://storefront-api.fourthwall.com/v1/products/${PROBE}?storefront_token=${TOKEN}&currency=${currency}`);
+  if (!r.ok) throw new Error('storefront ' + r.status);
+  const j = await r.json();
+  const v = j.variants && j.variants[0] && j.variants[0].unitPrice;
+  if (!v || v.currency !== currency || !(v.value > 0)) throw new Error('no price in ' + currency);
+  return v.value;
+}
+
+module.exports = async function handler(req, res) {
+  const asked = String((req.query && req.query.country) || '').toUpperCase();
+  const seen = String(req.headers['x-vercel-ip-country'] || '').toUpperCase();
+  const country = COUNTRIES[asked] ? asked : (COUNTRIES[seen] ? seen : 'US');
+  const c = COUNTRIES[country];
+  let out = { country, currency: 'USD', rate: 1, vat: null, shippingUsd: null };
+  try {
+    if (c.currency !== 'USD') {
+      const [usd, local] = await Promise.all([unitPrice('USD'), unitPrice(c.currency)]);
+      out = { country, currency: c.currency, rate: local / usd, vat: c.vat ?? null, shippingUsd: c.shippingUsd ?? null };
+    } else {
+      out.country = country;
+    }
+  } catch (e) {
+    // Fall back to plain dollars. The checkout is always the final word.
+  }
+  res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
+  res.setHeader('Vary', 'x-vercel-ip-country');
+  res.status(200).json(out);
+};

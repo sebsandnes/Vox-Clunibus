@@ -8,7 +8,7 @@
   <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261216j" />
+  <link rel="stylesheet" href="style.css?v=20261216l" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -307,7 +307,7 @@
         <span id="cartTotal">$0.00</span>
       </div>
       <button class="btn-checkout" onclick="startCheckout()">Checkout →</button>
-      <p class="cart-secure">🔒 Secure checkout via Stripe</p>
+      <p class="cart-secure">Checkout and payment are handled by Fourthwall</p>
       <p class="cart-secure">You have 14 days to change your mind. <a href="returns.html" style="text-decoration:underline">Returns</a>, <a href="withdrawal-form.html" style="text-decoration:underline">withdrawal form</a> and <a href="terms.html" style="text-decoration:underline">terms</a>.</p>
     </div>
   </aside>
@@ -318,15 +318,16 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="cart.js?v=20261216j"></script>
-  <script src="products.js?v=20261216j"></script>
+  <script src="pricing.js?v=20261216l"></script>
+  <script src="cart.js?v=20261216l"></script>
+  <script src="products.js?v=20261216l"></script>
   <script>
     let activeImg = 0;
 
     function getProductFromUrl() {
       const params = new URLSearchParams(window.location.search);
       const id = params.get('id');
-      return PRODUCTS.find(p => p.id === id && !p.hidden) || PRODUCTS[0];
+      return PRODUCTS.find(p => p.id === id && !p.hidden) || PRODUCTS.find(p => !p.hidden);
     }
 
     function switchImage(index) {
@@ -361,7 +362,7 @@
         ? `<span class="price-sale">$${p.price.toFixed(2)}</span>
            <span class="price-original">$${p.originalPrice.toFixed(2)}</span>
            <span class="price-badge">SALE</span>`
-        : `<span style="font-size:22px;font-weight:700;">$${p.price.toFixed(2)}</span>`;
+        : `<span style="font-size:22px;font-weight:700;">${fmt(p.price)}</span> <small class="tax-note">${taxNote()}</small>`;
 
       const sizes = Object.keys(p.variants[p.defaultColor]);
       const soldOut = p.soldOutSizes || [];
@@ -372,15 +373,14 @@
       ).join('');
 
       const partner = p.pair ? PRODUCTS.find(x => x.id === p.pair) : null;
-      const pairOwner = partner && (p.pairPrice ? p : partner);
-      const pairTotal = partner ? (pairOwner.pairPrice || p.price + partner.price) : 0;
+      const pairTotal = partner ? p.price + partner.price : 0;
       const pairHTML = partner ? `
           <div class="pair-box" id="pair">
             <div class="pair-box-head">
               <span class="pair-thumb"><img src="${partner.image}" alt="${partner.name}"></span>
               <div>
                 <strong>Get the pair</strong>
-                <span>Both shirts for $${pairTotal.toFixed(2)} with free shipping. Pick the size for ${partner.name}:</span>
+                <span>Both shirts for ${fmt(pairTotal)} ${taxNote()}, with free shipping. Pick the size for ${partner.name}:</span>
               </div>
             </div>
             <div class="pair-sizes">${Object.keys(partner.variants[partner.defaultColor]).map(s =>
@@ -397,7 +397,7 @@
           <a href="/" class="product-page-back">Back to shop</a>
           <h1>${p.name}</h1>
           <div class="product-page-price">${priceHTML}</div>
-          <p class="price-note">Free shipping when you buy two</p>
+          <p class="price-note">${shippingText(p.price) ? `Shipping ${shippingText(p.price)} for one shirt. Free on two.` : `Free shipping on two shirts`}</p>
           <p class="product-page-desc">${p.description || ''}</p>
 
           <span class="product-page-label">Size</span>
@@ -406,16 +406,16 @@
           <button class="product-page-add" onclick="addToCartFromPage()">Add to bag</button>
           ${pairHTML}
           <ul class="buy-facts">
-            <li><strong>Shipping $5.99</strong>, free when you buy two shirts</li>
-            <li>Delivered in roughly 5–12 business days</li>
+            <li><strong>Free shipping</strong> when you buy two shirts or more</li>
+            <li>Usually delivered within 5–11 days</li>
             <li>14 days to change your mind. <a href="returns.html">Returns</a></li>
-            <li>Secure card payment through Stripe</li>
+            <li>Secure checkout, run by Fourthwall</li>
           </ul>
 
           <div class="product-page-details">
             <h3>Product details</h3>
             <ul>
-              <li>Gildan 64000 SoftStyle, 100% ring-spun cotton</li>
+              <li>Gildan 5000, 100% cotton, 180 g/m²</li>
               <li>Pre-shrunk, true to size</li>
               <li>Direct-to-garment (DTG) print</li>
               <li>Printed on demand, so nothing is wasted</li>
@@ -503,21 +503,23 @@
       const mainBtn = document.querySelector('.product-page-add');
       if (!bar || !mainBtn || !('IntersectionObserver' in window)) return;
       document.getElementById('stickyName').textContent = currentProduct.name;
-      document.getElementById('stickyPrice').textContent = '$' + currentProduct.price.toFixed(2);
+      document.getElementById('stickyPrice').textContent = fmt(currentProduct.price);
       new IntersectionObserver(entries => {
         const e = entries[0];
         bar.classList.toggle('show', !e.isIntersecting);
       }).observe(mainBtn);
     }
 
-    renderProduct();
-    setupSticky();
-    updateBadge();
-    if (location.hash === '#pair') {
-      const box = document.getElementById('pair');
-      if (box) setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
-    }
+    whenPricing(() => {
+      renderProduct();
+      setupSticky();
+      updateBadge();
+      if (location.hash === '#pair') {
+        const box = document.getElementById('pair');
+        if (box) setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+      }
+    });
   </script>
-  <script src="cookie-banner.js?v=20261216j"></script>
+  <script src="cookie-banner.js?v=20261216l"></script>
 </body>
 </html>

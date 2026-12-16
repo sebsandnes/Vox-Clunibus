@@ -1,5 +1,5 @@
-const FREE_SHIPPING_MIN_SHIRTS = 2;
-const SHIPPING_PRICE = 5.99;
+// Checkout, payment, shipping and VAT are handled by Fourthwall.
+const FW_CHECKOUT = 'https://vox-clunibus-shop.fourthwall.com';
 
 let cart = [];
 if (typeof selectedSize === 'undefined') var selectedSize = null;
@@ -37,8 +37,11 @@ function syncCart() {
   cart = cart
     .map(item => {
       const p = PRODUCTS.find(x => x.id === item.id);
-      if (!p) return null;
-      const copy = { ...item, name: p.name, price: p.price, image: p.image };
+      if (!p || p.hidden) return null;
+      const sizes = p.variants[p.defaultColor] || {};
+      if (!sizes[item.size]) return null;
+      const price = (p.priceBySize && p.priceBySize[item.size]) || p.price;
+      const copy = { ...item, name: p.name, price, image: p.image, variantId: sizes[item.size] };
       delete copy.originalPrice;
       return copy;
     })
@@ -58,44 +61,6 @@ function getCartTotal() {
 
 function getCartCount() {
   return cart.reduce((n, i) => n + i.qty, 0);
-}
-
-// Same rule as the server: a shirt with pairPrice and its partner cost
-// pairPrice together, once per full pair in the bag.
-function getPairDiscount() {
-  if (typeof PRODUCTS === 'undefined') return 0;
-  const count = id => cart.filter(i => i.id === id).reduce((n, i) => n + i.qty, 0);
-  let cents = 0;
-  PRODUCTS.forEach(a => {
-    if (!a.pairPrice || !a.pair) return;
-    const b = PRODUCTS.find(p => p.id === a.pair);
-    if (!b) return;
-    const off = Math.round((a.price + b.price - a.pairPrice) * 100);
-    if (off > 0) cents += off * Math.min(count(a.id), count(b.id));
-  });
-  return cents / 100;
-}
-
-function renderShippingProgress() {
-  const total = getCartCount();
-  const remaining = FREE_SHIPPING_MIN_SHIRTS - total;
-  const pct = Math.min((total / FREE_SHIPPING_MIN_SHIRTS) * 100, 100);
-
-  if (total === 0) return '';
-
-  if (remaining <= 0) {
-    return `
-      <div class="shipping-progress">
-        <p class="shipping-progress-msg">You get <strong>free shipping</strong></p>
-        <div class="shipping-progress-bar"><div class="shipping-progress-fill" style="width:100%"></div></div>
-      </div>`;
-  }
-
-  return `
-    <div class="shipping-progress">
-      <p class="shipping-progress-msg">Add one more shirt and shipping is <strong>free</strong></p>
-      <div class="shipping-progress-bar"><div class="shipping-progress-fill" style="width:${pct}%"></div></div>
-    </div>`;
 }
 
 function renderCart() {
@@ -119,29 +84,29 @@ function renderCart() {
         <div class="cart-item-name">${item.name}</div>
         <div class="cart-item-size">Size: ${item.size} · Qty: ${item.qty}</div>
         <div class="cart-item-price">
-          ${item.originalPrice
-            ? `<span class="price-sale">$${(item.price * item.qty).toFixed(2)}</span> <span class="price-original">$${(item.originalPrice * item.qty).toFixed(2)}</span>`
-            : `$${(item.price * item.qty).toFixed(2)}`
-          }
+          ${fmt(item.price * item.qty)}
         </div>
       </div>
       <button class="cart-item-remove" onclick="removeFromCart(${i})" aria-label="Remove ${item.name}">×</button>
     </div>
   `).join('');
 
-  container.innerHTML = itemsHTML + renderShippingProgress();
+  container.innerHTML = itemsHTML;
 
-  // Show the full cost before checkout: shirts, shipping and the sum.
+  // Shirts are shown the way the customer pays them. Shipping is free from
+  // the promotion limit; below it the amount is shown when it is known.
   const subtotal = getCartTotal();
-  const pairOff = getPairDiscount();
-  const shipping = getCartCount() >= FREE_SHIPPING_MIN_SHIRTS ? 0 : SHIPPING_PRICE;
+  const ship = shippingText(subtotal);
+  const free = ship === 'Free';
   if (linesEl) {
     linesEl.innerHTML = `
-      <div><span>Shirts</span><span>$${subtotal.toFixed(2)}</span></div>
-      ${pairOff ? `<div><span>Pair price</span><span>−$${pairOff.toFixed(2)}</span></div>` : ''}
-      <div><span>Shipping</span><span>${shipping === 0 ? 'Free' : '$' + shipping.toFixed(2)}</span></div>`;
+      <div><span>Shirts${taxIncluded() ? ', incl. VAT' : ''}</span><span>${fmt(subtotal)}</span></div>
+      <div><span>Shipping</span><span>${ship || 'Shown at checkout'}</span></div>
+      ${free ? '' : '<div><span></span><span>Add a second shirt and shipping is free</span></div>'}
+      ${taxIncluded() ? '' : '<div><span>Tax</span><span>Added at checkout</span></div>'}`;
   }
-  totalEl.textContent = '$' + (subtotal - pairOff + shipping).toFixed(2);
+  const shipUsd = free ? 0 : (PRICING.shippingUsd || 0);
+  totalEl.textContent = (free || PRICING.shippingUsd != null ? '' : 'from ') + fmt(subtotal + shipUsd);
 }
 
 function openCart() {
@@ -162,26 +127,13 @@ function showToast(msg) {
   setTimeout(() => toast.classList.remove('show'), 2500);
 }
 
-async function startCheckout() {
+// Sends the bag to the Fourthwall checkout as a plain link:
+// /cart/checkout?products=<variant id>:<quantity>,...
+function startCheckout() {
   syncCart();
   if (cart.length === 0) { showToast('Your bag is empty.'); return; }
-  const btn = document.querySelector('.btn-checkout');
-  btn.textContent = '...';
-  btn.disabled = true;
-  try {
-    const res = await fetch('/api/checkout', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ cartItems: cart }),
-    });
-    const data = await res.json();
-    if (data.url) { window.location.href = data.url; }
-    else { throw new Error(data.error); }
-  } catch(err) {
-    showToast('Checkout failed. Please try again.');
-    btn.textContent = 'Checkout →';
-    btn.disabled = false;
-  }
+  const products = cart.map(i => `${i.variantId}:${i.qty}`).join(',');
+  window.location.href = `${FW_CHECKOUT}/cart/checkout?products=${products}`;
 }
 
 loadCart();

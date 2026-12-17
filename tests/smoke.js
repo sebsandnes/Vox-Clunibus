@@ -72,6 +72,11 @@ function checkData() {
 
 async function run() {
   const shown = checkData();
+  for (const name of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !['product.html', '404.html'].includes(f))) {
+    const html = fs.readFileSync(path.join(ROOT, name), 'utf8');
+    if (!/<meta name="description" content="[^"]{40,}"/.test(html)) fail(name, 'no description for search engines');
+    if (!/<link rel="canonical" href="https:\/\/www\.voxclunibus\.com\//.test(html)) fail(name, 'no address for search engines');
+  }
   // On GitHub the Chrome that is already installed is used, which saves several minutes.
   const browser = await chromium.launch(process.env.SMOKE_CHANNEL ? { channel: process.env.SMOKE_CHANNEL } : {});
   for (const [code, visitor] of Object.entries(VISITORS)) {
@@ -223,6 +228,39 @@ async function run() {
       if (!/taco/i.test(bag) || /onerror|<img/.test(bag)) fail(`${code} tampered storage`, `the bag shows "${bag.replace(/\s+/g, ' ').slice(0, 80)}"`);
       for (const e of eerr) fail(`${code} tampered storage`, e);
       await evil.close();
+    }
+
+
+    // Product page: the legal pages and the country can be reached from it,
+    // and search engines get one address, a description and the pair price.
+    {
+      await page.goto(`${base}product.html?id=${b.id}`, { waitUntil: 'load' });
+      await page.waitForTimeout(900);
+      const footLinks = await page.locator('footer a').evaluateAll(els => els.map(e => e.getAttribute('href')));
+      for (const need of ['privacy.html', 'terms.html', 'returns.html', 'contact.html']) if (!footLinks.includes(need)) fail(`${code} product page`, `no link to ${need} at the bottom`);
+      if (await page.locator('footer .country-select').count() !== 1) fail(`${code} product page`, 'no country picker');
+      const canon = await page.locator('link[rel="canonical"]').getAttribute('href').catch(() => '');
+      if (canon !== 'https://www.voxclunibus.com/product.html?id=' + a.id) fail(`${code} product page`, `address for search engines is "${canon}"`);
+      const desc = await page.locator('meta[name="description"]').getAttribute('content').catch(() => '');
+      if (!desc || desc.length < 40) fail(`${code} product page`, 'no description for search engines');
+      const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+      if (ld.offers.price !== (a.price + b.price).toFixed(2)) fail(`${code} product page`, `search engines are told the price is ${ld.offers.price}, the page says ${(a.price + b.price).toFixed(2)}`);
+      const guide = page.locator('.size-guide h3');
+      await guide.focus(); await page.keyboard.press('Enter');
+      if (await guide.getAttribute('aria-expanded') !== 'true') fail(`${code} product page`, 'the size guide does not open from the keyboard');
+    }
+    // The price lookup fails at the server: the answer in plain dollars is not
+    // kept, so the next page asks again.
+    if (code === 'NO') {
+      const down = await browser.newContext({ viewport: { width: 390, height: 800 } });
+      const dp = await down.newPage();
+      await dp.route('**/api/prices**', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ country: 'NO', currency: 'USD', rate: 1, vat: null, shippingUsd: null, error: 'storefront 500' }) }));
+      await dp.goto(base + 'index.html', { waitUntil: 'load' });
+      await dp.waitForTimeout(2500);
+      const kept = await dp.evaluate(() => localStorage.getItem('vox_pricing'));
+      if (kept) fail('NO failed lookup', 'the fallback in dollars was saved in the browser');
+      if (!/\$/.test(await dp.locator('.duo-price').innerText().catch(() => ''))) fail('NO failed lookup', 'the page shows no price when the lookup fails');
+      await down.close();
     }
 
     for (const e of errors) fail(`${code} errors`, e);

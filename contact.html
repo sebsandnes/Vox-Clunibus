@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Voxclunibus by email. We usually answer within one to two business days." />
+  <link rel="canonical" href="https://www.voxclunibus.com/contact.html" />
   <title>Contact — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261217p" />
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20261218a" />
   <style>
     .contact-page {
       max-width: 720px;
@@ -24,40 +27,31 @@
       margin-bottom: 56px;
       line-height: 1.6;
     }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
+    .contact-main {
+      border: 2px solid var(--black);
+      padding: 28px;
       margin-bottom: 56px;
     }
-    .contact-card {
-      border: 1px solid var(--border);
-      padding: 28px;
-    }
-    .contact-card .icon {
-      font-size: 24px;
-      margin-bottom: 12px;
-    }
-    .contact-card h3 {
+    .contact-mail {
+      display: inline-block;
       font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 600;
-      
-      
-      margin-bottom: 8px;
+      font-size: clamp(20px, 5.6vw, 30px);
+      font-weight: 700;
+      color: var(--black);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      overflow-wrap: anywhere;
+      margin-bottom: 14px;
     }
-    .contact-card p {
+    .contact-main p, .contact-main li {
       font-size: 16px;
       color: var(--gray);
       line-height: 1.6;
-      margin-bottom: 12px;
     }
-    .contact-card a {
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--black);
-      text-decoration: underline;
-    }
+    .contact-main ul { list-style: none; margin-top: 16px; }
+    .contact-main li { margin-bottom: 8px; }
+    .contact-main li strong { color: var(--black); font-weight: 600; }
+    .contact-main li a { color: var(--black); text-decoration: underline; }
     .contact-divider {
       border: none;
       border-top: 1px solid var(--border);
@@ -85,7 +79,6 @@
     }
     @media (max-width: 768px) {
       .contact-page { padding: 100px 20px 60px; }
-      .contact-grid { grid-template-columns: 1fr; }
     }
   </style>
   <!-- Visitor counting without cookies (Vercel Web Analytics). -->
@@ -110,33 +103,16 @@
   <div data-vl="en">
   <div class="contact-page">
     <h1>Get in touch</h1>
-    <p class="subtitle">We're a small operation — real people, real responses. We typically reply within 1–2 business days.</p>
+    <p class="subtitle">We are a small shop, and a real person answers. We usually reply within 1–2 business days.</p>
 
-    <div class="contact-grid">
-      <div class="contact-card">
-        <div class="icon">📦</div>
-        <h3>Orders & shipping</h3>
-        <p>Questions about your order, tracking, or delivery times? We've got you.</p>
-        <a href="mailto:support@voxclunibus.com">support@voxclunibus.com</a>
-      </div>
-      <div class="contact-card">
-        <div class="icon">↩️</div>
-        <h3>Returns & refunds</h3>
-        <p>Wrong size, damaged item, or just changed your mind? We'll sort it out.</p>
-        <a href="returns.html">View returns policy →</a>
-      </div>
-      <div class="contact-card">
-        <div class="icon">🖨️</div>
-        <h3>Print quality</h3>
-        <p>Not happy with how your shirt turned out? Send us a photo and we'll make it right.</p>
-        <a href="mailto:support@voxclunibus.com">support@voxclunibus.com</a>
-      </div>
-      <div class="contact-card">
-        <div class="icon">💬</div>
-        <h3>Everything else</h3>
-        <p>Wholesale, collabs, complaints, compliments, or just want to say hi.</p>
-        <a href="mailto:support@voxclunibus.com">support@voxclunibus.com</a>
-      </div>
+    <div class="contact-main">
+      <a class="contact-mail" href="mailto:support@voxclunibus.com">support@voxclunibus.com</a>
+      <p>One address for everything: your order, a return, a print you are not happy with, or anything else.</p>
+      <ul>
+        <li><strong>About an order:</strong> include the order number from your confirmation email.</li>
+        <li><strong>Something wrong with a shirt:</strong> attach a photo, and we will sort it out.</li>
+        <li><strong>Changed your mind:</strong> see <a href="returns.html">returns</a> or use the <a href="withdrawal-form.html">withdrawal form</a>.</li>
+      </ul>
     </div>
 
     <hr class="contact-divider">
@@ -145,7 +121,7 @@
       <h2>Quick answers</h2>
       <div class="contact-faq-item">
         <h4>How long until I get a response?</h4>
-        <p>Usually within 1–2 business days. We don't have a support team — it's just us — so we appreciate your patience.</p>
+        <p>Usually within 1–2 business days. There is no support department, it is just us, so thank you for your patience.</p>
       </div>
       <div class="contact-faq-item">
         <h4>Where is my order?</h4>
@@ -157,7 +133,7 @@
       </div>
       <div class="contact-faq-item">
         <h4>Something else?</h4>
-        <p>Check out the <a href="faq.html" style="color:var(--black);text-decoration:underline;">full FAQ</a> — it covers sizing, returns, print quality, and more.</p>
+        <p>Check out the <a href="faq.html" style="color:var(--black);text-decoration:underline;">full FAQ</a>. It covers sizing, returns, print quality and more.</p>
       </div>
     </div>
   </div>
@@ -167,31 +143,14 @@
     <h1>Ta kontakt</h1>
     <p class="subtitle">Vi er en liten butikk, med ekte mennesker som svarer. Vi svarer vanligvis innen 1–2 virkedager.</p>
 
-    <div class="contact-grid">
-      <div class="contact-card">
-        <div class="icon">📦</div>
-        <h3>Bestilling og frakt</h3>
-        <p>Spørsmål om bestillingen, sporing eller leveringstid? Vi hjelper deg.</p>
-        <a href="mailto:support@voxclunibus.com">support@voxclunibus.com</a>
-      </div>
-      <div class="contact-card">
-        <div class="icon">↩️</div>
-        <h3>Retur og refusjon</h3>
-        <p>Feil størrelse, skadet vare, eller har du bare ombestemt deg? Vi ordner det.</p>
-        <a href="returns.html">Se returvilkårene →</a>
-      </div>
-      <div class="contact-card">
-        <div class="icon">🖨️</div>
-        <h3>Trykkvalitet</h3>
-        <p>Ikke fornøyd med hvordan skjorten ble? Send oss et bilde, så retter vi det opp.</p>
-        <a href="mailto:support@voxclunibus.com">support@voxclunibus.com</a>
-      </div>
-      <div class="contact-card">
-        <div class="icon">💬</div>
-        <h3>Alt annet</h3>
-        <p>Større bestillinger, samarbeid, klager, ros, eller bare et hei.</p>
-        <a href="mailto:support@voxclunibus.com">support@voxclunibus.com</a>
-      </div>
+    <div class="contact-main">
+      <a class="contact-mail" href="mailto:support@voxclunibus.com">support@voxclunibus.com</a>
+      <p>Én adresse for alt: bestillingen din, en retur, et trykk du ikke er fornøyd med, eller noe helt annet.</p>
+      <ul>
+        <li><strong>Gjelder det en bestilling:</strong> ta med ordrenummeret fra bekreftelsen du fikk på e-post.</li>
+        <li><strong>Er noe galt med en skjorte:</strong> legg ved et bilde, så retter vi det opp.</li>
+        <li><strong>Har du ombestemt deg:</strong> se <a href="returns.html">retur</a> eller bruk <a href="withdrawal-form.html">angreskjemaet</a>.</li>
+      </ul>
     </div>
 
     <hr class="contact-divider">
@@ -224,7 +183,7 @@
       <p><a href="privacy.html" style="text-decoration:underline">Privacy</a> · <a href="terms.html" style="text-decoration:underline">Terms</a> · <a href="returns.html" style="text-decoration:underline">Returns</a></p>
     </div>
   </footer>
-  <script src="pricing.js?v=20261217p"></script>
-  <script src="i18n.js?v=20261217p"></script>
+  <script src="pricing.js?v=20261218a"></script>
+  <script src="i18n.js?v=20261218a"></script>
 </body>
 </html>

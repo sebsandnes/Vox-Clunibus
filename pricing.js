@@ -54,8 +54,12 @@ const pricingReady = new Promise(resolve => {
   const timer = setTimeout(() => { drawn = true; resolve(); }, PRICING.at ? 0 : 1200);
   fetch('/api/prices' + (chosen ? '?country=' + chosen : ''))
     .then(r => r.ok ? r.json() : null)
-    .then(p => {
-      p = cleanPricing(p);
+    .then(raw => {
+      const p = cleanPricing(raw);
+      // A failed lookup at the server answers in plain dollars. That answer is
+      // used for this page only when nothing better is saved, and never kept,
+      // so the next page asks again instead of showing dollars for half an hour.
+      if (p && raw.error) { if (!PRICING.at) PRICING = { ...p, at: 0 }; return; }
       if (p) {
         const changed = p.currency !== PRICING.currency || p.country !== PRICING.country;
         const hadOld = !!PRICING.at;
@@ -81,7 +85,8 @@ function setCountry(code) {
 // A small country picker in the yellow strip, so a wrong guess can be fixed.
 whenPricing(() => {
   const strip = document.querySelector('.promo-strip');
-  if (!strip || strip.querySelector('select')) return;
+  const foot = document.querySelector('.footer-bottom');
+  if ((!strip && !foot) || document.querySelector('.country-select')) return;
   const names = { NO: 'Norway', SE: 'Sweden', DK: 'Denmark', FI: 'Finland', DE: 'Germany', FR: 'France', GB: 'United Kingdom', US: 'United States', CA: 'Canada', AU: 'Australia', NZ: 'New Zealand' };
   const sel = document.createElement('select');
   sel.className = 'country-select';
@@ -90,8 +95,8 @@ whenPricing(() => {
   sel.addEventListener('change', () => setCountry(sel.value));
   // On a phone the picker sits at the bottom of the page, so the yellow strip
   // stays one line and the shirts come sooner.
-  const foot = document.querySelector('.footer-bottom');
-  if (foot && window.matchMedia('(max-width: 768px)').matches) {
+  // A page without the strip (the product page) has it at the bottom on every screen.
+  if (foot && (!strip || window.matchMedia('(max-width: 768px)').matches)) {
     const wrap = document.createElement('p');
     wrap.className = 'country-foot';
     wrap.appendChild(sel);

@@ -6,7 +6,7 @@
   banner.id = 'cookie-banner';
   banner.innerHTML = `
     <div class="cookie-content">
-      <p><span class="cookie-long">We only store what the shop needs to work: your bag. The checkout is run by Fourthwall, which sets its own cookies there. No tracking or advertising cookies.</span><span class="cookie-short">We only store your bag. No tracking.</span> <a href="privacy.html">Learn more</a></p>
+      <p><span class="cookie-long">We only store what the shop needs to work: your bag, the country you have chosen and the prices for it. The checkout is run by Fourthwall, which sets its own cookies there. No tracking and no advertising.</span><span class="cookie-short">We store your bag and your country in your browser. No tracking.</span> <a href="privacy.html">Learn more</a></p>
       <button onclick="acceptCookies()">Got it</button>
     </div>
   `;

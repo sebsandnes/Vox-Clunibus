@@ -8,7 +8,8 @@
   <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=20261217p" />
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20261218a" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -149,6 +150,8 @@
     .gallery-main img, .gallery-thumb img, .pair-box-head img { mix-blend-mode: multiply; }
     .gallery-thumb, .pair-box-head .pair-thumb { background: var(--tile); }
     .sticky-buy { display: none; }
+    .product-foot { position: relative; background: var(--white); }
+    @media (max-width: 768px) { .product-foot { padding-bottom: 76px; } }
     @media (max-width: 768px) {
       .sticky-buy { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background: var(--white); border-top: 1px solid var(--border); padding: 10px 16px; gap: 12px; align-items: center; transform: translateY(110%); transition: transform 0.25s; }
       .sticky-buy.show { transform: translateY(0); }
@@ -370,16 +373,23 @@
     </div>
   </aside>
 
-  <div class="toast" id="toast"></div>
+  <footer class="product-foot">
+    <div class="footer-bottom">
+      <p>© 2026 Voxclunibus. All rights reserved.</p>
+      <p><a href="privacy.html" style="text-decoration:underline">Privacy</a> · <a href="terms.html" style="text-decoration:underline">Terms</a> · <a href="returns.html" style="text-decoration:underline">Returns</a> · <a href="contact.html" style="text-decoration:underline">Contact</a></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="sticky-buy" id="stickyBuy">
     <div><strong id="stickyName"></strong><span id="stickyPrice"></span></div>
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20261217p"></script>
-  <script src="i18n.js?v=20261217p"></script>
-  <script src="cart.js?v=20261217p"></script>
-  <script src="products.js?v=20261217p"></script>
+  <script src="pricing.js?v=20261218a"></script>
+  <script src="i18n.js?v=20261218a"></script>
+  <script src="cart.js?v=20261218a"></script>
+  <script src="products.js?v=20261218a"></script>
   <script>
     let activeImg = 0;
 
@@ -437,14 +447,23 @@
       // Product facts for search engines (name, picture, price).
       const ld = document.createElement('script');
       ld.type = 'application/ld+json';
+      const pageUrl = 'https://www.voxclunibus.com/product.html?id=' + p.id;
+      const pageText = mate
+        ? `${p.pairName}: two matching t-shirts, one joke. ${p.pairBlurb || ''}`.trim()
+        : `${p.name}. ${p.description || ''}`.trim();
       ld.textContent = JSON.stringify({
-        '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description,
+        '@context': 'https://schema.org', '@type': 'Product',
+        name: mate ? p.pairName + ' (matching pair of t-shirts)' : p.name, description: pageText,
         image: 'https://www.voxclunibus.com/images/share/' + p.id.replace(/^par_/, '') + '.jpg',
         brand: { '@type': 'Brand', name: 'Voxclunibus' },
-        offers: { '@type': 'Offer', price: p.price.toFixed(2), priceCurrency: 'USD',
-          availability: 'https://schema.org/InStock', url: 'https://www.voxclunibus.com/product.html?id=' + p.id }
+        offers: { '@type': 'Offer', price: (p.price + (mate ? mate.price : 0)).toFixed(2), priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock', url: pageUrl }
       });
       document.head.appendChild(ld);
+      // One address per product for search engines, and a description of its own.
+      const headTag = (sel, make) => document.head.querySelector(sel) || document.head.appendChild(make());
+      headTag('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' })).href = pageUrl;
+      headTag('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' })).content = pageText.slice(0, 160);
 
       // Support both single image and array of images
       let images = p.images ? p.images : (p.image ? [p.image] : []);
@@ -460,7 +479,7 @@
 
       const mainImgs = images.map((src, i) =>
         `<img src="${src}" alt="${p.name}"${i ? ' loading="lazy"' : ''}>`
-      ).join('') || `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:120px;">${p.emoji}</div>`;
+      ).join('');
 
       const thumbsHTML = images.length > 1
         ? images.map((src, i) =>
@@ -470,17 +489,13 @@
           ).join('')
         : '';
 
-      const priceHTML = p.originalPrice
-        ? `<span class="price-sale">$${p.price.toFixed(2)}</span>
-           <span class="price-original">$${p.originalPrice.toFixed(2)}</span>
-           <span class="price-badge">SALE</span>`
-        : `<span style="font-size:22px;font-weight:700;">${fmt(p.price)}</span> <small class="tax-note">${taxNote()}</small>`;
+      const priceHTML = `<span style="font-size:22px;font-weight:700;">${fmt(p.price)}</span> <small class="tax-note">${taxNote()}</small>`;
 
       const sizes = Object.keys(p.variants[p.defaultColor]);
       const soldOut = p.soldOutSizes || [];
       const sizeButtons = sizes.map(s =>
         `<button class="size-btn${soldOut.includes(s) ? ' sold-out' : ''}"
-          onclick="${soldOut.includes(s) ? '' : `selectSize('${s}', this)`}"
+          onclick="${soldOut.includes(s) ? '' : `selectSize('${s}', this)`}" aria-pressed="false"
           ${soldOut.includes(s) ? 'disabled' : ''}>${s}</button>`
       ).join('');
 
@@ -494,15 +509,15 @@
             <button class="pick-img" onclick="switchImage(1)" aria-label="${p.name}"><img src="${p.image}" alt=""></button>
             <div>
               <span class="product-page-label">${tr('Size, shirt 1')} <button class="guide-link" onclick="showSizeGuide()">${tr('Size guide')}</button></span>
-              <div class="product-page-sizes">${sizeButtons}</div>
+              <div class="product-page-sizes" role="group" aria-label="${partner ? tr('Size, shirt 1') : tr('Size')}">${sizeButtons}</div>
             </div>
           </div>
           <div class="pick" id="pair">
             <button class="pick-img" onclick="switchImage(2)" aria-label="${partner.name}"><img src="${partner.image}" alt=""></button>
             <div>
               <span class="product-page-label">${tr('Size, shirt 2')}</span>
-              <div class="pair-sizes">${Object.keys(partner.variants[partner.defaultColor]).map(s =>
-                `<button class="size-btn" onclick="selectPairSize('${s}', this)">${s}</button>`).join('')}</div>
+              <div class="pair-sizes" role="group" aria-label="${tr('Size, shirt 2')}">${Object.keys(partner.variants[partner.defaultColor]).map(s =>
+                `<button class="size-btn" aria-pressed="false" onclick="selectPairSize('${s}', this)">${s}</button>`).join('')}</div>
             </div>
           </div>
           <div class="pair-box is-plain">
@@ -515,7 +530,7 @@
           </p>` : '';
       const singleBuy = partner ? '' : `
           <span class="product-page-label">${tr('Size')} <button class="guide-link" onclick="showSizeGuide()">${tr('Size guide')}</button></span>
-          <div class="product-page-sizes">${sizeButtons}</div>
+          <div class="product-page-sizes" role="group" aria-label="${partner ? tr('Size, shirt 1') : tr('Size')}">${sizeButtons}</div>
           <button class="product-page-add" onclick="addToCartFromPage()">${tr('Add to bag')} · ${fmt(p.price)}</button>`;
       const head = partner ? `
           <h1>${p.pairName}</h1>
@@ -563,7 +578,7 @@
           </div>
 
           <div class="size-guide">
-            <h3 onclick="toggleSizeGuide(this)">${tr('Size guide')}</h3>
+            <h3 onclick="toggleSizeGuide(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSizeGuide(this)}" tabindex="0" role="button" aria-expanded="false">${tr('Size guide')}</h3>
             <div class="size-guide-table">
               <table>
                 <tr><th>${tr('Size')}</th><th>${tr('Chest (cm)')}</th><th>${tr('Length (cm)')}</th></tr>
@@ -671,8 +686,9 @@
     }
 
     function toggleSizeGuide(el) {
-      el.classList.toggle('open');
+      const open = el.classList.toggle('open');
       el.nextElementSibling.classList.toggle('open');
+      el.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
 
     // Mobile: keep a buy button in reach once the main one has scrolled away.
@@ -713,6 +729,6 @@
       updateBadge();
     });
   </script>
-  <script src="cookie-banner.js?v=20261217p"></script>
+  <script src="cookie-banner.js?v=20261218a"></script>
 </body>
 </html>

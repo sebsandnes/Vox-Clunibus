@@ -4,9 +4,24 @@
 // the final word, so every other country is told that tax is added there.
 const FREE_SHIPPING_FROM_USD = 45; // the automatic promotion set up in Fourthwall
 let PRICING = { country: 'US', currency: 'USD', rate: 1, vat: null, shippingUsd: null };
+const COUNTRY_CODES = ['NO', 'SE', 'DK', 'FI', 'DE', 'FR', 'GB', 'US', 'CA', 'AU', 'NZ'];
+// Price settings come from the browser's storage or from the server. Either
+// way they are checked field by field before they are used, because the
+// currency ends up as text on the page.
+function cleanPricing(p) {
+  if (!p || typeof p !== 'object') return null;
+  if (!COUNTRY_CODES.includes(p.country) || !/^[A-Z]{3}$/.test(String(p.currency))) return null;
+  const rate = Number(p.rate);
+  const vat = p.vat == null ? null : Number(p.vat);
+  const ship = p.shippingUsd == null ? null : Number(p.shippingUsd);
+  if (!(rate > 0 && rate < 100000)) return null;
+  if (vat != null && !(vat >= 0 && vat < 1)) return null;
+  if (ship != null && !(ship >= 0 && ship < 500)) return null;
+  return { country: p.country, currency: p.currency, rate, vat, shippingUsd: ship, at: Number(p.at) || 0 };
+}
 try {
-  const saved = JSON.parse(localStorage.getItem('vox_pricing') || 'null');
-  if (saved && saved.rate > 0 && Date.now() - saved.at < 6 * 3600 * 1000) PRICING = saved;
+  const saved = cleanPricing(JSON.parse(localStorage.getItem('vox_pricing') || 'null'));
+  if (saved && Date.now() - saved.at < 6 * 3600 * 1000) PRICING = saved;
 } catch (e) {}
 
 function fmt(usd) {
@@ -33,14 +48,15 @@ function shippingText(subtotalUsd) {
 const pricingReady = new Promise(resolve => {
   const fresh = PRICING.at && Date.now() - PRICING.at < 30 * 60 * 1000;
   if (fresh) return resolve();
-  const chosen = (() => { try { return localStorage.getItem('vox_country') || ''; } catch (e) { return ''; } })();
+  const chosen = (() => { try { const c = localStorage.getItem('vox_country') || ''; return COUNTRY_CODES.includes(c) ? c : ''; } catch (e) { return ''; } })();
   // drawn becomes true if the page had to be drawn before the answer came.
   let drawn = false;
   const timer = setTimeout(() => { drawn = true; resolve(); }, PRICING.at ? 0 : 1200);
   fetch('/api/prices' + (chosen ? '?country=' + chosen : ''))
     .then(r => r.ok ? r.json() : null)
     .then(p => {
-      if (p && p.rate > 0) {
+      p = cleanPricing(p);
+      if (p) {
         const changed = p.currency !== PRICING.currency || p.country !== PRICING.country;
         const hadOld = !!PRICING.at;
         PRICING = { ...p, at: Date.now() };
@@ -57,6 +73,7 @@ const pricingReady = new Promise(resolve => {
 function whenPricing(fn) { pricingReady.then(fn); }
 
 function setCountry(code) {
+  if (!COUNTRY_CODES.includes(code)) return;
   try { localStorage.setItem('vox_country', code); localStorage.removeItem('vox_pricing'); } catch (e) {}
   location.reload();
 }

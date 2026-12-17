@@ -59,7 +59,8 @@ module.exports = async (req, res) => {
       `<body><p><a href="${esc(v.url)}">${esc(v.title)}</a></p></body></html>`;
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=3600');
+  // Never kept in a shared cache: the same address gives ordinary visitors the plain page.
+  res.setHeader('Cache-Control', 'no-store');
   res.status(200).send(html);
 };
 module.exports.preview = preview;

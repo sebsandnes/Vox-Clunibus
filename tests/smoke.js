@@ -24,8 +24,20 @@ const NORWEGIAN = /\b(frakt|handlekurv|kassen|angrerett|størrelse|skjorter)\b/i
 const problems = [];
 const fail = (where, what) => { problems.push(`${where}: ${what}`); console.log('FAIL', where, what); };
 
+// The same security headers as the real site (vercel.json), so a rule that
+// would break the shop is found here and not by a customer. The line that
+// forces https is left out, because this test runs without it.
+const HEADERS = (() => {
+  const first = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).routes.find(r => r.headers && r.continue);
+  const h = { ...(first ? first.headers : {}) };
+  if (h['Content-Security-Policy']) h['Content-Security-Policy'] = h['Content-Security-Policy'].replace(/;?\s*upgrade-insecure-requests/, '');
+  delete h['Strict-Transport-Security'];
+  return h;
+})();
+
 function serve(visitor) {
   return http.createServer((req, res) => {
+    for (const k in HEADERS) res.setHeader(k, HEADERS[k]);
     const url = req.url.split('?')[0];
     // The visitor counter only exists on Vercel; here it is an empty file.
     if (url.startsWith('/_vercel/')) { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end(''); }
@@ -72,6 +84,8 @@ async function run() {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
+    // Anything the security rules stop shows up in the browser's log.
+    page.on('console', m => { if (/Content Security Policy|Refused to/i.test(m.text())) errors.push('blocked by the security rules: ' + m.text().slice(0, 160)); });
     page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base)) errors.push(`${r.status()} ${r.url().replace(base, '')}`); });
 
     for (const name of PAGES) {
@@ -183,6 +197,34 @@ async function run() {
       if (!/Bedøk/.test(late) || !/kr/.test(late)) fail('NO slow lookup', 'the page stayed in English and dollars after the answer came');
       await slow.close();
     }
+    // Someone has tampered with what the browser saved: text meant to run as
+    // code in the bag and in the price settings. Nothing of it may run, and
+    // the shop must still work.
+    {
+      const bad = '<img src=x onerror="window.__ran=1">';
+      const evil = await browser.newContext({ viewport: { width: 390, height: 800 } });
+      await evil.addInitScript(b => {
+        try {
+          localStorage.setItem('cookies_accepted', '1');
+          localStorage.setItem('vox_cart', JSON.stringify([{ id: 'par_taco_a', size: 'M', qty: b, name: b, image: '"><svg onload="window.__ran=1">' }, { id: b, size: 'M', qty: 1, name: b }]));
+          localStorage.setItem('vox_pricing', JSON.stringify({ country: 'NO', currency: b, rate: 10, vat: 0.25, shippingUsd: 1, at: Date.now() }));
+          localStorage.setItem('vox_country', 'NO&x=' + b);
+        } catch (e) {}
+      }, bad);
+      const ep = await evil.newPage();
+      const eerr = [];
+      ep.on('pageerror', e => eerr.push(String(e)));
+      await ep.goto(base + 'index.html', { waitUntil: 'load' });
+      await ep.waitForTimeout(2500);
+      await ep.locator('.cart-btn').click();
+      await ep.waitForTimeout(500);
+      if (await ep.evaluate(() => window.__ran)) fail(`${code} tampered storage`, 'text from the saved bag or price settings ran as code');
+      const bag = await ep.locator('#cartItems').innerText();
+      if (!/taco/i.test(bag) || /onerror|<img/.test(bag)) fail(`${code} tampered storage`, `the bag shows "${bag.replace(/\s+/g, ' ').slice(0, 80)}"`);
+      for (const e of eerr) fail(`${code} tampered storage`, e);
+      await evil.close();
+    }
+
     for (const e of errors) fail(`${code} errors`, e);
     await page.context().close();
     server.close();

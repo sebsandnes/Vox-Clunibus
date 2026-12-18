@@ -126,6 +126,17 @@ async function run() {
     await page.waitForTimeout(2500);
     const fromVideo = await page.locator('.duo-half img').first().getAttribute('src').catch(() => '');
     if (!/tap_a/.test(fromVideo || '')) fail(`${code} video link`, `front page opened with "${fromVideo}"`);
+    // The Bedøk shirts open the front page only for a link that asks for them (?p=bedok).
+    if (code === 'NO') {
+      await page.goto(base + 'index.html', { waitUntil: 'load' });
+      await page.waitForTimeout(2500);
+      const plain = await page.locator('#feature').innerText().catch(() => '');
+      if (/Bedøk/.test(plain)) fail('NO front page', 'opens with the Bedøk shirts although the link did not ask for them');
+      await page.goto(base + 'ig?p=bedok', { waitUntil: 'load' });
+      await page.waitForTimeout(2500);
+      const askedFor = await page.locator('#feature').innerText().catch(() => '');
+      if (!/Bedøk/.test(askedFor)) fail('NO front page', 'a link with ?p=bedok does not open with the Bedøk shirts');
+    }
     // Every shirt has a picture for link previews.
     for (const p of shown) if (!fs.existsSync(path.join(ROOT, 'images/share', p.id.replace(/^par_/, '') + '.jpg'))) fail(p.id, 'no picture for link previews');
 
@@ -159,6 +170,25 @@ async function run() {
     // Delivery dates are shown, and the other pairs are listed under the product.
     if (await page.locator('.steps li').count() !== 3) fail(`${code} pair page`, 'delivery dates are missing');
     if (await page.locator('#morePairs a').count() < 2) fail(`${code} pair page`, 'the other pairs are not listed');
+    // Bag: the lines add up to the total, also at a rate where six lines rounded
+    // one by one would give a krone too much (seen on the live site 18 Dec 2026).
+    const sums = await page.evaluate(() => {
+      const before = [JSON.stringify(cart), JSON.stringify(PRICING)];
+      Object.assign(PRICING, { currency: 'NOK', rate: 10.207, vat: 0.25, shippingUsd: 10.39 });
+      cart = PRODUCTS.filter(p => !p.hidden && p.pair && p.variants[p.defaultColor].M).slice(0, 6).map(p => ({ id: p.id, size: 'M', qty: 1 }));
+      renderCart();
+      const num = s => Number(s.replace(/[^0-9]/g, ''));
+      const out = { lines: [...document.querySelectorAll('.cart-item-price')].map(e => num(e.textContent)), total: num(document.getElementById('cartTotal').textContent) };
+      cart = JSON.parse(before[0]); Object.assign(PRICING, JSON.parse(before[1])); saveCart(); renderCart(); updateBadge();
+      return out;
+    });
+    const added = sums.lines.reduce((s, n) => s + n, 0);
+    if (sums.lines.length !== 6 || added !== sums.total) fail(`${code} bag`, `${sums.lines.length} lines add up to ${added} but the total says ${sums.total}`);
+    // The pair page says what the second shirt adds, where shipping for one shirt is known.
+    if (code === 'NO') {
+      const second = await page.locator('.second-cost').first().innerText().catch(() => '');
+      if (!/kr/.test(second)) fail('NO pair page', 'does not say what the second shirt costs');
+    }
     // The arrows move between the pictures.
     await page.locator('.gal-next').click();
     await page.waitForTimeout(700);

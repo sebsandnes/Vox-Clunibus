@@ -10,10 +10,10 @@ const SHOWN = PRODUCTS.filter(p => !p.hidden);
 // A pair is listed once, through the shirt that carries pairName.
 let PAIRS = SHOWN.filter(p => p.pair && p.pairName)
   .map(a => [a, SHOWN.find(p => p.id === a.pair)]).filter(x => x[1]);
-// A pair written in Norwegian opens the page for Norwegian visitors only.
+// Pairs written in Norwegian are shown to Norwegian visitors only.
 const pairKey = a => a.id.replace(/^par_/, '').replace(/_a$/, '');
 function orderPairs() {
-  if (PRICING.country !== 'NO') PAIRS = PAIRS.filter(x => x[0].lang !== 'nb').concat(PAIRS.filter(x => x[0].lang === 'nb'));
+  if (PRICING.country !== 'NO') PAIRS = PAIRS.filter(x => x[0].lang !== 'nb');
   // A link like voxclunibus.com/?p=tap opens with that pair, so the link in a
   // video's bio can show the same shirts as the video.
   const asked = new URLSearchParams(location.search).get('p');

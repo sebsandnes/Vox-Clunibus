@@ -4,7 +4,6 @@
 Bruk (fra roten av repoet):
   python3 scripts/skjorter.py design     lager designs/<key>.png for hver skjorte som har "text" og mangler fil
   python3 scripts/skjorter.py bilder     lager butikkbildene for hver skjorte som har bilder i images/fw-raw
-  python3 scripts/skjorter.py produkt K  skriver ut oppforingen til products.js for skjorte K (eller paret K_a/K_b)
   python3 scripts/skjorter.py vis        lager /tmp/skjorter-vis.png, alle nye trykk vist paa en skjorte
 
 En skjorte i fourthwall.json kan ha:
@@ -89,8 +88,12 @@ def make_images(key, mate=None, single=False):
     out = Image.new('RGB', (1000, 1000), WHITE); out.paste(scaled(raw, 0.5844), (51, -111)); out.save(f'{ROOT}/images/fw/{key}-0.webp', quality=86)
     for n, m in ((4, 'm1'), (6, 'm2')):
         src = f'{ROOT}/images/fw-raw/{key}-{n}.webp'
-        if os.path.exists(src): Image.open(src).convert('RGB').resize((900, 1200), Image.LANCZOS).save(f'{ROOT}/images/fw/{key}-{m}.webp', quality=82)
-    name = ('enkel_' + key) if single else key
+        if not os.path.exists(src): continue
+        ph = Image.open(src)
+        # Fourthwall blander bilder av modell med utklipte skjorter uten bakgrunn. Bare modellbildene brukes.
+        if ph.mode == 'RGBA' and (np.array(ph)[:, :, 3] < 250).mean() > 0.05: continue
+        ph.convert('RGB').resize((900, 1200), Image.LANCZOS).save(f'{ROOT}/images/fw/{key}-{m}.webp', quality=82)
+    name = key
     raw.crop((311, 343, 1232, 1264)).save(f'{ROOT}/images/crop/{name}.webp', quality=86)
     share = Image.new('RGB', (1200, 630), WHITE)
     if mate:
@@ -105,23 +108,6 @@ def make_images(key, mate=None, single=False):
     else:
         share.paste(scaled(raw, 0.3613), (323, -65))
     share.save(f'{ROOT}/images/share/{name}.jpg', quality=88)
-
-def product_entry(p, st, mate_key=None, extra=''):
-    v = st['variants']; sizes = ', '.join(f'{json.dumps(s) if s[0].isdigit() else s}: "{v[s]}"' for s in ['S', 'M', 'L', 'XL', '2XL', '3XL'] if s in v)
-    key = p['key']; imgs = [f'images/fw/{key}-0.webp'] + [f'images/fw/{key}-{m}.webp' for m in ('m1', 'm2') if os.path.exists(f'{ROOT}/images/fw/{key}-{m}.webp')]
-    price = p['price']
-    return f'''  {{
-    id: "{('par_' + key) if mate_key else ('enkel_' + key)}",{f"""
-    pair: "par_{mate_key}",""" if mate_key else ''}{extra}
-    price: {price:.2f},
-    priceBySize: {{ "2XL": {price + 2:.2f}, "3XL": {price + 4:.2f} }},
-    image: "{imgs[0]}",
-    images: {json.dumps(imgs)},
-    variants: {{
-      White: {{ {sizes} }}
-    }},
-    defaultColor: "White", availableColors: ["White"]
-  }},'''
 
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''

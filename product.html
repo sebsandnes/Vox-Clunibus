@@ -9,7 +9,7 @@
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261218a" />
+  <link rel="stylesheet" href="style.css?v=20261218b" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -150,6 +150,7 @@
     .gallery-main img, .gallery-thumb img, .pair-box-head img { mix-blend-mode: multiply; }
     .gallery-thumb, .pair-box-head .pair-thumb { background: var(--tile); }
     .sticky-buy { display: none; }
+    .more-all { text-align: center; margin-top: 28px; }
     .product-foot { position: relative; background: var(--white); }
     @media (max-width: 768px) { .product-foot { padding-bottom: 76px; } }
     @media (max-width: 768px) {
@@ -386,10 +387,10 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20261218a"></script>
-  <script src="i18n.js?v=20261218a"></script>
-  <script src="cart.js?v=20261218a"></script>
-  <script src="products.js?v=20261218a"></script>
+  <script src="pricing.js?v=20261218b"></script>
+  <script src="i18n.js?v=20261218b"></script>
+  <script src="cart.js?v=20261218b"></script>
+  <script src="products.js?v=20261218b"></script>
   <script>
     let activeImg = 0;
 
@@ -676,12 +677,16 @@
       const firsts = PRODUCTS.filter(x => !x.hidden && x.pair && x.pairName && x.id !== currentProduct.id &&
         (isNorwegian() || x.lang !== 'nb'));
       if (!firsts.length) return;
-      box.innerHTML = `<h2>${tr(currentProduct.pair ? 'More pairs' : 'Matching pairs')}</h2><div class="more-grid">` + firsts.map(a => {
+      // Four of the others, starting after the pair on the page, so every pair gets shown somewhere.
+      const at = PRODUCTS.filter(x => x.pair && x.pairName).findIndex(x => x.id === currentProduct.id);
+      const turn = Math.max(0, at) % firsts.length;
+      const some = firsts.slice(turn).concat(firsts.slice(0, turn)).slice(0, 4);
+      box.innerHTML = `<h2>${tr(currentProduct.pair ? 'More pairs' : 'Matching pairs')}</h2><div class="more-grid">` + some.map(a => {
         const b = PRODUCTS.find(x => x.id === a.pair);
         return `<a href="product.html?id=${a.id}">
           <span class="more-img"><img src="images/pair/${a.id.replace(/^par_/, '').replace(/_a$/, '')}.webp" alt="" loading="lazy" width="1000" height="1000"></span>
           <strong>${a.pairName}</strong><span>${fmt(a.price + b.price)} ${tr('for both shirts')}</span></a>`;
-      }).join('') + '</div>';
+      }).join('') + '</div>' + (firsts.length > some.length ? `<p class="more-all"><a class="btn" href="pairs.html">${tr('See all pairs')}</a></p>` : '');
       box.hidden = false;
     }
 
@@ -729,6 +734,6 @@
       updateBadge();
     });
   </script>
-  <script src="cookie-banner.js?v=20261218a"></script>
+  <script src="cookie-banner.js?v=20261218b"></script>
 </body>
 </html>

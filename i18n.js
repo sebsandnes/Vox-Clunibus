@@ -4,6 +4,7 @@
 // t('English text') gives the Norwegian text when there is one.
 const NB = {
   // menu, strip, footer
+  'See all pairs': 'Se alle par',
   'Pairs': 'Par', 'Singles': 'Enkeltskjorter', 'FAQ': 'Spørsmål', 'Contact': 'Kontakt',
   'Buy any two shirts': 'Kjøp to skjorter', 'and shipping is free': 'og frakten er gratis',
   'Shop': 'Butikk', 'Size guide': 'Størrelsesguide', 'Help': 'Hjelp', 'Returns': 'Retur',
@@ -61,6 +62,15 @@ const NB = {
   'Pay with Visa, Mastercard, Apple Pay or Google Pay.': 'Betal med Visa, Mastercard, Apple Pay eller Google Pay.',
   "Norwegian for 'I love tacos'. A shirt about dinner. We can't see what else it would be.": "En skjorte om fredagsmiddag. Vi skjønner ikke hva annet det skulle være.",
   "One of you misses the warm months. The other one happens to be called Summer.": "Den ene savner varmere måneder. Den andre heter tilfeldigvis Summer.",
+  "One of you is busy at the office. The other one happens to be called Work.": "Den ene har det travelt på jobb. Den andre heter tilfeldigvis Work.",
+  "One of you has a lot on at the moment. The other one happens to be called Pressure.": "Den ene har mye å gjøre om dagen. Den andre heter tilfeldigvis Pressure.",
+  "One of you did a great job. The other one happens to be It.": "Den ene gjorde en strålende jobb. Den andre er tilfeldigvis It.",
+  "One of you never travels light. The other one happens to be called Baggage.": "Den ene reiser aldri lett. Den andre heter tilfeldigvis Baggage.",
+  "One of you is good with people. The other one happens to be called the Charm.": "Den ene er flink med folk. Den andre heter tilfeldigvis the Charm.",
+  "One of you is very busy. The other one is the reason.": "Den ene har mer enn nok å gjøre. Den andre er grunnen.",
+  "A shirt for the one who is always ready on time. And one for the one who is not.": "En skjorte til den som alltid er klar i tide. Og én til den som ikke er det.",
+  "A calm and reasonable shirt. The small print says otherwise.": "En rolig og fornuftig skjorte. Den lille skriften sier noe annet.",
+  "For everyone who is a little taller online.": "Til alle som er litt høyere på nett.",
   "A shirt for people who appreciate good plumbing. And one for the tap.": "En skjorte for folk som setter pris på godt rørleggerarbeid. Og én til kranen.",
   "One of you loves restaurants. The other one is Out. Dinner sorted.": "Den ene elsker restaurantbesøk. Den andre er tilfeldigvis Out. Middagen er avklart.",
   "A shirt about bad spending habits, and one for Money. Your accountant will understand.": "En skjorte om dårlige pengevaner, og én til Money. Regnskapsføreren din forstår.",

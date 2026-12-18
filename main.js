@@ -28,7 +28,9 @@ function showPairFirst(key) {
 // A link that asks for a pair (?p=) wins over them.
 function featuredSingles() {
   if (typeof FEATURED === 'undefined' || !FEATURED) return null;
-  if (new URLSearchParams(location.search).get('p')) return null;
+  // With "ask" set they only open the page for a link that asks for them (?p=bedok).
+  const asked = new URLSearchParams(location.search).get('p');
+  if (FEATURED.ask ? asked !== FEATURED.ask : asked) return null;
   if (FEATURED.country && PRICING.country !== FEATURED.country) return null;
   if (FEATURED.until && new Date() > new Date(FEATURED.until + 'T23:59:59')) return null;
   const shirts = FEATURED.ids.map(id => SHOWN.find(p => p.id === id));

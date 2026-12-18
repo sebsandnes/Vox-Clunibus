@@ -549,6 +549,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = PRODUCTS
 // Two single shirts that open the front page for a while, in place of a pair.
 // Only for visitors in the given country, and only until the given date.
 const FEATURED = {
+  ask: "bedok",   // shown first only for links with ?p=bedok. Remove this line to show them to every Norwegian visitor.
   ids: ["par_bedok_a", "par_bedok_b"],
   country: "NO",
   until: "2027-01-15",

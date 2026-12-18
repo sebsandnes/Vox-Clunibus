@@ -92,6 +92,7 @@ function renderCart() {
     return;
   }
 
+  const lines = lineAmounts();
   const itemsHTML = cart.map((item, i) => `
     <div class="cart-item">
       <div class="cart-item-img"><img src="${esc(item.image)}" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
@@ -99,7 +100,7 @@ function renderCart() {
         <div class="cart-item-name">${esc(item.name)}</div>
         <div class="cart-item-size">${tr('Size')}: ${esc(item.size)} · ${tr('Qty')}: ${Number(item.qty)}</div>
         <div class="cart-item-price">
-          ${fmt(item.price * item.qty)}
+          ${fmtLocal(lines[i])}
         </div>
       </div>
       <button class="cart-item-remove" onclick="removeFromCart(${i})" aria-label="${tr('Remove')} ${esc(item.name)}">×</button>
@@ -121,7 +122,21 @@ function renderCart() {
       ${taxIncluded() ? '' : `<div><span>${tr('Tax')}</span><span>${tr('Added at checkout')}</span></div>`}`;
   }
   const shipUsd = free ? 0 : (PRICING.shippingUsd || 0);
-  totalEl.textContent = (free || PRICING.shippingUsd != null ? '' : tr('from') + ' ') + fmt(subtotal + shipUsd);
+  // The total is the sum of the two amounts shown above it.
+  totalEl.textContent = (free || PRICING.shippingUsd != null ? '' : tr('from') + ' ') + fmtLocal(shown(subtotal) + (shipUsd ? shown(shipUsd) : 0));
+}
+
+// What each line in the bag shows. Rounded one by one, three or more lines can add up
+// to a krone more or less than the total. Here the total is rounded once, and the lines
+// that are furthest from a whole amount give way, so the lines always add up to it.
+function lineAmounts() {
+  const step = wholeUnits() ? 1 : 0.01;
+  const exact = cart.map(i => i.price * i.qty * PRICING.rate * (1 + (PRICING.vat || 0)) / step);
+  const units = exact.map(a => Math.floor(a + 1e-6));
+  let left = Math.round(shown(getCartTotal()) / step) - units.reduce((s, n) => s + n, 0);
+  const byRemainder = exact.map((a, i) => [a - units[i], i]).sort((x, y) => y[0] - x[0]);
+  for (const [, i] of byRemainder) { if (left <= 0) break; units[i]++; left--; }
+  return units.map(n => n * step);
 }
 
 // When the bag holds one half of a pair, point to the other half.

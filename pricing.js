@@ -24,14 +24,23 @@ try {
   if (saved && Date.now() - saved.at < 6 * 3600 * 1000) PRICING = saved;
 } catch (e) {}
 
-function fmt(usd) {
+// Kroner are shown without decimals, everything else with two.
+const wholeUnits = () => ['NOK', 'SEK', 'DKK'].includes(PRICING.currency);
+// The amount the page shows for a dollar price, as a number in the visitor's
+// currency. Sums on the page are made from these, so they add up for the reader.
+function shown(usd) {
+  const amount = usd * PRICING.rate * (1 + (PRICING.vat || 0));
+  return wholeUnits() ? Math.round(amount) : Math.round(amount * 100) / 100;
+}
+// Writes an amount that is already in the visitor's currency.
+function fmtLocal(amount) {
   const p = PRICING;
-  const amount = usd * p.rate * (1 + (p.vat || 0));
   if (p.currency === 'USD') return '$' + amount.toFixed(2);
-  if (['NOK', 'SEK', 'DKK'].includes(p.currency)) return Math.round(amount) + ' kr';
+  if (wholeUnits()) return Math.round(amount) + ' kr';
   try { return new Intl.NumberFormat('en', { style: 'currency', currency: p.currency }).format(amount); }
   catch (e) { return amount.toFixed(2) + ' ' + p.currency; }
 }
+function fmt(usd) { return fmtLocal(shown(usd)); }
 const taxIncluded = () => PRICING.vat != null;
 // Short text to put next to a price.
 const tr = (text, vars) => (typeof t === 'function' ? t(text, vars) : text);

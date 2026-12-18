@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-18T00:47:25.998Z",
+  "ranAt": "2026-12-18T00:59:24.541Z",
   "steps": [
     {
       "step": "templates",
-      "total": 692,
+      "total": 587,
       "matches": [
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
@@ -23,24 +23,14 @@
           "base": 9.5
         },
         {
-          "id": "pro_e4677535402b4eeb81",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
-          "base": 9.5
-        },
-        {
-          "id": "pro_92081b33cf7042aebd",
-          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | EMBROIDERY",
-          "base": 12.48
-        },
-        {
           "id": "pro_O7Dd4-6JTUuq48NSUd3TMg",
           "label": "Gildan Unisex Softstyle T-Shirt | Gildan | DTG",
           "base": 9.5
         },
         {
-          "id": "pro_5786d059adeb42899b",
-          "label": "Gildan Lightweight Fashion Short Sleeve T-Shirt | Gildan | DTG",
-          "base": 14.95
+          "id": "pro_e4677535402b4eeb81",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
+          "base": 9.5
         },
         {
           "id": "pro_Evll-pjOShWJUUk8AW5cVw",
@@ -243,6 +233,138 @@
       "step": "skip",
       "key": "sixfoot",
       "reason": "already created"
+    },
+    {
+      "step": "photos",
+      "key": "work_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "work_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "pressure_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "pressure_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "nailed_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "nailed_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "baggage_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "baggage_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "charm_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "charm_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "handful_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "handful_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "close_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "close_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "stari_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "stari_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "snart_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "snart_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "scoret_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "scoret_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "jealous",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "sixfoot",
+      "ok": true,
+      "available": 14
     }
   ]
 }

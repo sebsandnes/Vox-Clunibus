@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "voxclunibus-bot"
           git config user.email "bot@voxclunibus.com"
-          for f in scripts/fourthwall-state.json scripts/fourthwall-log.json; do
+          for f in scripts/fourthwall-state.json scripts/fourthwall-log.json scripts/fourthwall-templates.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if [ -d images/fw-raw ]; then git add images/fw-raw; fi

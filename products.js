@@ -253,7 +253,7 @@ const PRODUCTS = [
     image: "images/fw/nailed_a-0.webp",
     images: ["images/fw/nailed_a-0.webp", "images/fw/nailed_a-m1.webp", "images/fw/nailed_a-m2.webp"],
     variants: {
-      White: { S: "f6a600d1-4a3f-40c1-9eeb-ce36454ce444", M: "8c8db9f8-0d6a-4722-9345-28bf937d6f50", L: "4dc73838-8b87-4824-a1b9-ecfef78aa10e", XL: "b91b8b9f-915f-4ba1-b339-1d57eb06c57a", "2XL": "ad14e5d2-ad7e-47f6-b4c1-ae94b068a0f1", "3XL": "2c77c12e-1f50-4fdf-acae-65dc2082914a" }
+      White: { S: "197f832e-706d-4dfa-b395-d69f70e0fc2f", M: "daa6edc2-b3f1-4928-8dbe-d090a0dc12c9", L: "91d07a1a-5a84-4122-bd79-7c39232ead45", XL: "540a3387-0c9e-49fd-ade9-82adb798e729", "2XL": "720eacd4-fe95-4165-9d7f-b056ae45b079", "3XL": "65c9302f-f537-4dde-8058-8f067d52911e" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -267,7 +267,7 @@ const PRODUCTS = [
     image: "images/fw/nailed_b-0.webp",
     images: ["images/fw/nailed_b-0.webp", "images/fw/nailed_b-m1.webp", "images/fw/nailed_b-m2.webp"],
     variants: {
-      White: { S: "5adf495e-a227-4b6a-a1a2-2bdb2a3f3725", M: "dd563bbb-8fb9-49d9-98d3-2eaa35d3b0ce", L: "0d612ba4-7dab-438b-b4e6-ec2b6e6d4de5", XL: "6a66742d-27ab-462a-890e-77abd1d4b1f0", "2XL": "9745fcc5-3beb-4371-b715-44796967df65", "3XL": "6962915f-55c3-415b-8666-35ac20f9c399" }
+      White: { S: "c58bb0ff-f314-45c4-90d9-26d8953b3d83", M: "1a54d894-00ce-4221-8713-6d88f1e3bc2f", L: "7ba2e0f9-0044-4b65-a6d6-f150a59fec29", XL: "04aa9fda-f9a6-4cba-aa1a-196dd0b8be43", "2XL": "5c64859e-0e43-4e46-8c0f-6cd99647d6b5", "3XL": "219e6018-eaf4-4ae8-9190-e963acc3d7e5" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -524,7 +524,7 @@ const PRODUCTS = [
     image: "images/fw/jealous-0.webp",
     images: ["images/fw/jealous-0.webp", "images/fw/jealous-m1.webp", "images/fw/jealous-m2.webp"],
     variants: {
-      White: { S: "8bbed5a5-b7a6-4a7b-af37-4e844c3ec3b7", M: "43bdbf3b-2797-4ee8-b3e7-18e86335a347", L: "1b00456a-d805-4f09-a016-1f9063359804", XL: "ce028d66-d5c8-4ceb-8af0-7727bd45f98c", "2XL": "1e3f8c1d-59cf-4461-bb71-63c1f6dddbd5", "3XL": "faae91ba-4846-408f-871c-1380f4d3526c" }
+      White: { S: "ec3f12b7-d848-4a78-b222-0dd97c4711f5", M: "96ccc033-cc44-452b-a1e1-4bd17774eeae", L: "c73d1696-58e9-414a-a483-050da190a875", XL: "b1b6a043-d094-4a09-aba8-d841a7095517", "2XL": "cf2be9b6-50da-44eb-9648-62e416ca834c", "3XL": "f9202396-5e7d-42dd-9785-07c9c9d32058" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -537,7 +537,7 @@ const PRODUCTS = [
     image: "images/fw/sixfoot-0.webp",
     images: ["images/fw/sixfoot-0.webp", "images/fw/sixfoot-m1.webp", "images/fw/sixfoot-m2.webp"],
     variants: {
-      White: { S: "a9088253-3914-47b4-98da-36fae4efa8bd", M: "86530dfb-0331-4a4e-8330-4f6d2a4bb0dd", L: "ec5fa29c-1c84-4582-bf99-b187bc335d55", XL: "0021cd8d-cc11-4b47-adc4-1d1064050203", "2XL": "2447204d-3c10-43b3-b7ce-cd9e9d3a60fa", "3XL": "7f5aef39-1f5e-4217-ae41-8f44f13a6ac5" }
+      White: { S: "01fb64cc-2fbd-4a49-9c5f-54bf17022479", M: "f1d41396-4b1b-4b2a-aac7-26bbdc125e3d", L: "6e110d81-d085-4e34-afca-8062f09044b4", XL: "5a3c5b10-2da1-4517-b081-bd431b1b9ed5", "2XL": "e58ac369-71b6-47b7-8c71-a405c95ab1ba", "3XL": "21286417-6ddc-45f2-801e-469df59af5b3" }
     },
     defaultColor: "White", availableColors: ["White"]
   }

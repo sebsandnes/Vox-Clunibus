@@ -9,7 +9,7 @@
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261218d" />
+  <link rel="stylesheet" href="style.css?v=20261218e" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -364,10 +364,10 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20261218d"></script>
-  <script src="i18n.js?v=20261218d"></script>
-  <script src="cart.js?v=20261218d"></script>
-  <script src="products.js?v=20261218d"></script>
+  <script src="pricing.js?v=20261218e"></script>
+  <script src="i18n.js?v=20261218e"></script>
+  <script src="cart.js?v=20261218e"></script>
+  <script src="products.js?v=20261218e"></script>
   <script>
     let activeImg = 0;
 
@@ -490,7 +490,7 @@
               <div class="product-page-sizes" role="group" aria-label="${partner ? tr('Size, shirt 1') : tr('Size')}">${sizeButtons}</div>
             </div>
           </div>
-          <div class="pick" id="pair">
+          <div class="pick" id="pick2">
             <button class="pick-img" onclick="switchImage(2)" aria-label="${partner.name}"><img src="${partner.image}" alt=""></button>
             <div>
               <span class="product-page-label">${tr('Size, shirt 2')}</span>
@@ -682,7 +682,7 @@
         return;
       }
       if (partner && !selectedPairSize) {
-        document.getElementById('pair').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('pick2').scrollIntoView({ behavior: 'smooth', block: 'center' });
         showToast(tr('Pick a size for the second shirt too!'));
         return;
       }
@@ -697,10 +697,29 @@
       document.getElementById('stickyName').textContent = partner ? currentProduct.pairName : currentProduct.name;
       document.getElementById('stickyPrice').textContent = fmt(currentProduct.price + (partner ? partner.price : 0));
       bar.querySelector('button').textContent = partner ? tr('Add the pair to bag') : tr('Add to bag');
+      // The bar is shown until most of the main button is on screen, so a sliver of it
+      // at the bottom edge of a small phone does not leave the visitor without a button.
       new IntersectionObserver(entries => {
         const e = entries[0];
-        bar.classList.toggle('show', !e.isIntersecting);
-      }).observe(mainBtn);
+        bar.classList.toggle('show', e.intersectionRatio < 0.6);
+      }, { threshold: [0, 0.6] }).observe(mainBtn);
+    }
+
+    // Arriving from "Get the pair" (#pair). On a phone the page opens at the name and price,
+    // with both size pickers and the buy button on screen. On a wide screen it opens at the top,
+    // where all of that is already in view. The browser's own jump landed in the middle of the
+    // second size picker, or nowhere when the prices arrived late. No element is called "pair"
+    // any more, so the browser leaves the page where this function puts it.
+    function openAtBuyBox() {
+      if (location.hash !== '#pair') return;
+      let top = 0;
+      if (matchMedia('(max-width: 768px)').matches) {
+        const h = document.querySelector('.product-page-info h1');
+        if (!h) return;
+        const head = document.getElementById('header');
+        top = Math.max(0, h.getBoundingClientRect().top + window.scrollY - (head ? head.getBoundingClientRect().height : 60) - 14);
+      }
+      window.scrollTo({ top, behavior: 'instant' });
     }
 
     whenPricing(() => {
@@ -709,8 +728,9 @@
       watchSwipes();
       setupSticky();
       updateBadge();
+      openAtBuyBox();
     });
   </script>
-  <script src="cookie-banner.js?v=20261218d"></script>
+  <script src="cookie-banner.js?v=20261218e"></script>
 </body>
 </html>

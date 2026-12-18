@@ -146,6 +146,14 @@ async function run() {
     await page.waitForTimeout(900);
     const order = await page.locator('.pick-img img').evaluateAll(els => els.map(e => e.getAttribute('src')));
     if (order[0] !== a.image || order[1] !== b.image) fail(`${code} pair page from second shirt`, `shirts shown as ${order.join(', ')}`);
+    // "Get the pair" on the front page opens the pair page at the name, with the sizes and the buy button on screen.
+    await page.goto(`${base}product.html?id=${a.id}#pair`, { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    const landing = await page.evaluate(() => {
+      const r = s => document.querySelector(s).getBoundingClientRect();
+      return { head: r('#header').bottom, name: r('.product-page-info h1').top, buy: r('.pair-box .product-page-add').bottom, screen: window.innerHeight };
+    });
+    if (landing.name < landing.head - 1 || landing.name > landing.head + 60 || landing.buy > landing.screen) fail(`${code} pair page from the front page`, `opens with the name at ${Math.round(landing.name)} px and the buy button ending at ${Math.round(landing.buy)} px on a ${landing.screen} px screen`);
     await page.goto(`${base}product.html?id=${a.id}`, { waitUntil: 'load' });
     await page.waitForTimeout(900);
     // Delivery dates are shown, and the other pairs are listed under the product.

@@ -58,6 +58,7 @@ const NB = {
   'Shipping {x} for one shirt.': 'Frakt {x} for én skjorte.', 'So the second shirt costs you about {x}.': 'Da koster skjorte nummer to deg rundt {x}.', 'for both shirts': 'for begge skjortene', 'Free shipping on the pair': 'Gratis frakt på paret',
   'Each shirt is innocent on its own. The joke lands when the two stand side by side.': 'Hver skjorte er uskyldig alene. Vitsen kommer når de to står ved siden av hverandre.',
   'Pick a size for shirt 1 first!': 'Velg størrelse på skjorte 1 først!', 'Pick a size for shirt 2 first!': 'Velg størrelse på skjorte 2 først!',
+  'Will it not arrive in time? Print a gift note': 'Rekker den ikke frem til dagen? Skriv ut et gavebevis',
   'Delivery': 'Levering', 'Order today': 'Bestill i dag', 'Printed by': 'Trykket innen', 'Usually with you by': 'Vanligvis hos deg innen', 'More pairs': 'Flere par', 'Matching pairs': 'Parskjorter',
   'Pay with Visa, Mastercard, Apple Pay or Google Pay.': 'Betal med Visa, Mastercard, Apple Pay eller Google Pay.',
   "Norwegian for 'I love tacos'. A shirt about dinner. We can't see what else it would be.": "En skjorte om fredagsmiddag. Vi skjønner ikke hva annet det skulle være.",

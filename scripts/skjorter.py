@@ -60,9 +60,7 @@ def draw_lines(d, lines, cap, top, pitch):
 def make_design(p):
     lines = [l.strip().upper() for l in p['text'].split('|')]
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    # lite merkenavn over teksten
-    bf = brand_font(150); bw = d.textlength('voxclunibus', font=bf)
-    d.text(((W - bw) / 2, TOP - 290), 'voxclunibus', font=bf, fill=RED)
+    # Ikke noe merkenavn paa brystet. Sebastian 18. desember 2026: det skal ikke ta fokus fra teksten.
     # en linje faar krympe til den passer, men ikke under 270 i bokstavhoyde: da deles den i to
     one = len(lines) == 1 and d.textlength(lines[0], font=font_for_cap(270)) <= MAXW
     if one: bottom = draw_lines(d, lines, CAP1, TOP - 4, 0)

@@ -9,15 +9,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_oEH9q7C-T2uYRwekI8XCSg",
-  "name": "AS Colour Unisex Premium Relaxed Hoodie",
-  "brand": "AS Colour",
-  "category": "Apparel/Hoodies",
-  "method": "DTG",
-  "base": 38.46,
-  "currency": "USD"
- },
- {
   "id": "pro_2-YGyY4UT8G5_I6-9hsELw",
   "name": "Otto Foam Trucker Hat",
   "brand": "Otto Cap",
@@ -42,15 +33,6 @@
   "category": "Apparel/Hoodies",
   "method": "EMBROIDERY",
   "base": 33.49,
-  "currency": "USD"
- },
- {
-  "id": "pro_HFDBXZyxRou7uyx6B-wWAA",
-  "name": "AS Colour Unisex Premium Relaxed Hoodie",
-  "brand": "AS Colour",
-  "category": "Apparel/Hoodies",
-  "method": "EMBROIDERY",
-  "base": 41.24,
   "currency": "USD"
  },
  {
@@ -1224,6 +1206,15 @@
   "currency": "USD"
  },
  {
+  "id": "pro_472jqtviRyOt1g_GSgZyeg",
+  "name": "Stanley/Stella Unisex Essential Eco Hoodie",
+  "brand": "Stanley/Stella",
+  "category": "Apparel/Hoodies",
+  "method": "EMBROIDERY",
+  "base": 44.5,
+  "currency": "USD"
+ },
+ {
   "id": "pro_1s7gYHiTStKJWTlEZlOW9A",
   "name": "Cotton Heritage Men's Box Tee",
   "brand": "Cotton Heritage",
@@ -1242,12 +1233,30 @@
   "currency": "USD"
  },
  {
+  "id": "pro_2CK8ZHbUR66AWy-GWkDugg",
+  "name": "Comfort Colors Youth Garment-Dyed Heavyweight T-Shirt",
+  "brand": "Comfort Colors",
+  "category": "Apparel/Kids Clothing",
+  "method": "EMBROIDERY",
+  "base": 16.5,
+  "currency": "USD"
+ },
+ {
   "id": "pro_cq-C_0zhR3y5UEY6vAynQQ",
   "name": "All-Over Print Premium Basketball Jersey",
   "brand": "Sublicolor",
   "category": "Apparel/Activewear",
   "method": "ALL_OVER_PRINT",
   "base": 30.59,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_955a8fc6bc9b4b068f",
+  "name": "Gildan Classic Hoodie",
+  "brand": "Gildan",
+  "category": "Apparel/Hoodies",
+  "method": "EMBROIDERY",
+  "base": 23.43,
   "currency": "USD"
  },
  {
@@ -1359,6 +1368,15 @@
   "currency": "USD"
  },
  {
+  "id": "pro_gUu4CvXsRm-BxogjB89KzA",
+  "name": "Gildan Classic Hoodie",
+  "brand": "Gildan",
+  "category": "Apparel/Hoodies",
+  "method": "DTG",
+  "base": 22.2,
+  "currency": "USD"
+ },
+ {
   "id": "pro_f7422bc5acc14a318c",
   "name": "Cotton Heritage Youth Pullover Fleece",
   "brand": "Cotton Heritage",
@@ -1458,12 +1476,12 @@
   "currency": "USD"
  },
  {
-  "id": "pro_gUu4CvXsRm-BxogjB89KzA",
-  "name": "Gildan Classic Hoodie",
+  "id": "pro_bb51620c46724d1598",
+  "name": "Gildan Classic Crewneck Sweatshirt",
   "brand": "Gildan",
-  "category": "Apparel/Hoodies",
-  "method": "DTG",
-  "base": 22.2,
+  "category": "Apparel/Sweatshirts",
+  "method": "EMBROIDERY",
+  "base": 20.39,
   "currency": "USD"
  },
  {
@@ -1500,6 +1518,15 @@
   "category": "Apparel/Sweatshirts",
   "method": "DTFX",
   "base": 38.95,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_14kNy0EJQkqopY-Z9Pm41A",
+  "name": "Gildan Classic Crewneck Sweatshirt",
+  "brand": "Gildan",
+  "category": "Apparel/Sweatshirts",
+  "method": "DTG",
+  "base": 18.79,
   "currency": "USD"
  },
  {
@@ -1557,6 +1584,15 @@
   "currency": "USD"
  },
  {
+  "id": "pro_oEH9q7C-T2uYRwekI8XCSg",
+  "name": "AS Colour Unisex Premium Relaxed Hoodie",
+  "brand": "AS Colour",
+  "category": "Apparel/Hoodies",
+  "method": "DTG",
+  "base": 38.46,
+  "currency": "USD"
+ },
+ {
   "id": "pro_SJmfUn0YSOOwCATTBEoQKw",
   "name": "Hardcover Bound Notebook | JournalBook®",
   "brand": "Spoke",
@@ -1584,12 +1620,30 @@
   "currency": "USD"
  },
  {
+  "id": "pro_HFDBXZyxRou7uyx6B-wWAA",
+  "name": "AS Colour Unisex Premium Relaxed Hoodie",
+  "brand": "AS Colour",
+  "category": "Apparel/Hoodies",
+  "method": "EMBROIDERY",
+  "base": 41.24,
+  "currency": "USD"
+ },
+ {
   "id": "pro_mMtT1jHuQ5SX37VNiAhzBg",
   "name": "Comfort Colors Unisex Garment-Dyed Sweatshirt",
   "brand": "Comfort Colors",
   "category": "Apparel/Sweatshirts",
   "method": "EMBROIDERY",
   "base": 32.99,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_aFuN8XE0Q4WKIhqY1-KbxA",
+  "name": "AS Colour Unisex Premium Relaxed Hoodie",
+  "brand": "AS Colour",
+  "category": "Apparel/Hoodies",
+  "method": "DTFX",
+  "base": 38.46,
   "currency": "USD"
  },
  {
@@ -2346,15 +2400,6 @@
   "category": "Apparel/Tank Tops",
   "method": "ALL_OVER_PRINT",
   "base": 20.35,
-  "currency": "USD"
- },
- {
-  "id": "pro_2CK8ZHbUR66AWy-GWkDugg",
-  "name": "Comfort Colors Youth Garment-Dyed Heavyweight T-Shirt",
-  "brand": "Comfort Colors",
-  "category": "Apparel/Kids Clothing",
-  "method": "EMBROIDERY",
-  "base": 16.5,
   "currency": "USD"
  },
  {
@@ -3339,15 +3384,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_955a8fc6bc9b4b068f",
-  "name": "Gildan Classic Hoodie",
-  "brand": "Gildan",
-  "category": "Apparel/Hoodies",
-  "method": "EMBROIDERY",
-  "base": 23.43,
-  "currency": "USD"
- },
- {
   "id": "pro_v-B_3zIkT7iZMUc_OW0A9g",
   "name": "Stanley/Stella Women's Organic Hoodie",
   "brand": "Stanley/Stella",
@@ -3462,15 +3498,6 @@
   "category": "Apparel/T-Shirts",
   "method": "DTG",
   "base": 22.41,
-  "currency": "USD"
- },
- {
-  "id": "pro_472jqtviRyOt1g_GSgZyeg",
-  "name": "Stanley/Stella Unisex Essential Eco Hoodie",
-  "brand": "Stanley/Stella",
-  "category": "Apparel/Hoodies",
-  "method": "EMBROIDERY",
-  "base": 44.5,
   "currency": "USD"
  },
  {
@@ -3897,15 +3924,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_aFuN8XE0Q4WKIhqY1-KbxA",
-  "name": "AS Colour Unisex Premium Relaxed Hoodie",
-  "brand": "AS Colour",
-  "category": "Apparel/Hoodies",
-  "method": "DTFX",
-  "base": 38.46,
-  "currency": "USD"
- },
- {
   "id": "pro_EYvD6dHZRNO4QdKC9cRf0Q",
   "name": "Lane Seven Premium Crewneck Sweatshirt",
   "brand": "Lane Seven",
@@ -4137,24 +4155,6 @@
   "category": "Apparel/Kids Clothing",
   "method": "EMBROIDERY",
   "base": 13.29,
-  "currency": "USD"
- },
- {
-  "id": "pro_bb51620c46724d1598",
-  "name": "Gildan Classic Crewneck Sweatshirt",
-  "brand": "Gildan",
-  "category": "Apparel/Sweatshirts",
-  "method": "EMBROIDERY",
-  "base": 20.39,
-  "currency": "USD"
- },
- {
-  "id": "pro_14kNy0EJQkqopY-Z9Pm41A",
-  "name": "Gildan Classic Crewneck Sweatshirt",
-  "brand": "Gildan",
-  "category": "Apparel/Sweatshirts",
-  "method": "DTG",
-  "base": 18.79,
   "currency": "USD"
  },
  {

@@ -339,7 +339,7 @@
   "bedok_a": {
     "design": "designs/bedok_a.png",
     "productId": "1db208ac-d06a-4781-8941-2ea08e6c9de3",
-    "name": "Jeg strøk i Bedøk",
+    "name": "Jeg str\u00f8k i Bed\u00f8k",
     "price": 24.99,
     "placement": "FULL_REGION",
     "preview": [
@@ -367,7 +367,7 @@
   "bedok_b": {
     "design": "designs/bedok_b.png",
     "productId": "93b2227e-501b-40b1-b610-f8476c7f348d",
-    "name": "Jeg fikk A i Bedøk",
+    "name": "Jeg fikk A i Bed\u00f8k",
     "price": 24.99,
     "placement": "FULL_REGION",
     "preview": [
@@ -416,14 +416,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "work_b": {
@@ -450,14 +444,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "pressure_a": {
@@ -484,14 +472,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "pressure_b": {
@@ -518,14 +500,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "nailed_a": {
@@ -552,14 +528,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "nailed_b": {
@@ -586,14 +556,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "baggage_a": {
@@ -620,14 +584,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "baggage_b": {
@@ -654,14 +612,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "charm_a": {
@@ -688,14 +640,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "charm_b": {
@@ -722,14 +668,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "handful_a": {
@@ -756,14 +696,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "handful_b": {
@@ -790,14 +724,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "close_a": {
@@ -824,14 +752,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "close_b": {
@@ -858,20 +780,14 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "stari_a": {
     "design": "designs/stari_a.png",
     "productId": "bb08fce5-7c47-4424-9bab-56c5e50c6cf9",
-    "name": "Jeg står i det (A)",
+    "name": "Jeg st\u00e5r i det (A)",
     "price": 24.99,
     "placement": "FULL_REGION",
     "preview": [
@@ -892,14 +808,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "stari_b": {
@@ -926,14 +836,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "snart_a": {
@@ -960,20 +864,14 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "snart_b": {
     "design": "designs/snart_b.png",
     "productId": "44da7f97-2df6-4fdb-a7cf-76ff3e9cb7ff",
-    "name": "Jeg er ikke i nærheten (B)",
+    "name": "Jeg er ikke i n\u00e6rheten (B)",
     "price": 25,
     "placement": "FULL_REGION",
     "preview": [
@@ -994,14 +892,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "scoret_a": {
@@ -1028,20 +920,14 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "scoret_b": {
     "design": "designs/scoret_b.png",
     "productId": "b7375505-54d0-453c-ac41-2b215ffd149e",
-    "name": "Jeg er Målet (B)",
+    "name": "Jeg er M\u00e5let (B)",
     "price": 25,
     "placement": "FULL_REGION",
     "preview": [
@@ -1062,14 +948,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "jealous": {
@@ -1096,14 +976,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   },
   "sixfoot": {
@@ -1130,14 +1004,8 @@
     "photos": [
       0,
       1,
-      2,
       3,
-      4,
-      5,
-      7,
-      8,
-      9,
-      10
+      4
     ]
   }
 }

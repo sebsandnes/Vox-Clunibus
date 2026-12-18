@@ -4,6 +4,7 @@
 Bruk (fra roten av repoet):
   python3 scripts/skjorter.py design     lager designs/<key>.png for hver skjorte som har "text" og mangler fil
   python3 scripts/skjorter.py bilder     lager butikkbildene for hver skjorte som har bilder i images/fw-raw
+  python3 scripts/skjorter.py modell     lager modellbildene paa nytt for skjortene som har "text"
   python3 scripts/skjorter.py vis        lager /tmp/skjorter-vis.png, alle nye trykk vist paa en skjorte
 
 En skjorte i fourthwall.json kan ha:
@@ -82,17 +83,23 @@ def on_white(path):
 def scaled(raw, s):
     return raw.resize((round(raw.width * s), round(raw.height * s)), Image.LANCZOS)
 
+def model_photos(key):
+    """Modellbildene: de to forste av plass 3, 4 og 6 som er ekte bilder. Fourthwall blander dem med utklipte skjorter uten bakgrunn."""
+    names = iter(('m1', 'm2'))
+    for n in (3, 4, 6):
+        src = f'{ROOT}/images/fw-raw/{key}-{n}.webp'
+        if not os.path.exists(src): continue
+        ph = Image.open(src)
+        if ph.mode == 'RGBA' and (np.array(ph)[:, :, 3] < 250).mean() > 0.05: continue
+        m = next(names, None)
+        if not m: break
+        ph.convert('RGB').resize((900, 1200), Image.LANCZOS).save(f'{ROOT}/images/fw/{key}-{m}.webp', quality=82)
+
 def make_images(key, mate=None, single=False):
     """Butikkbilder fra Fourthwalls bilder (images/fw-raw/<key>-0/4/6.webp). Maalene er de samme som for de forste skjortene."""
     raw = on_white(f'{ROOT}/images/fw-raw/{key}-0.webp')
     out = Image.new('RGB', (1000, 1000), WHITE); out.paste(scaled(raw, 0.5844), (51, -111)); out.save(f'{ROOT}/images/fw/{key}-0.webp', quality=86)
-    for n, m in ((4, 'm1'), (6, 'm2')):
-        src = f'{ROOT}/images/fw-raw/{key}-{n}.webp'
-        if not os.path.exists(src): continue
-        ph = Image.open(src)
-        # Fourthwall blander bilder av modell med utklipte skjorter uten bakgrunn. Bare modellbildene brukes.
-        if ph.mode == 'RGBA' and (np.array(ph)[:, :, 3] < 250).mean() > 0.05: continue
-        ph.convert('RGB').resize((900, 1200), Image.LANCZOS).save(f'{ROOT}/images/fw/{key}-{m}.webp', quality=82)
+    model_photos(key)
     name = key
     raw.crop((311, 343, 1232, 1264)).save(f'{ROOT}/images/crop/{name}.webp', quality=86)
     share = Image.new('RGB', (1200, 630), WHITE)
@@ -123,6 +130,9 @@ def main():
             mate = (k[:-1] + ('b' if k.endswith('a') else 'a')) if k[-2:] in ('_a', '_b') and (k[:-1] + ('b' if k.endswith('a') else 'a')) in keys else None
             if mate and not os.path.exists(f'{ROOT}/images/fw-raw/{mate}-0.webp'): print('venter paa', mate); continue
             make_images(k, mate, single=not mate); print('bilder', k)
+    elif cmd == 'modell':   # lag modellbildene paa nytt for skjortene som har "text"
+        for p in prods:
+            if p.get('text') and os.path.exists(f"{ROOT}/images/fw-raw/{p['key']}-0.webp"): model_photos(p['key']); print('modell', p['key'])
     elif cmd == 'vis':
         blank = Image.open(f'{ROOT}/images/fw-raw/bedok_a-1.webp').convert('RGBA')   # ryggen: en skjorte uten trykk
         new = [p for p in prods if p.get('text')]

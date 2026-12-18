@@ -16,7 +16,7 @@ const VISITORS = {
   NO: { country: 'NO', currency: 'NOK', rate: 10, vat: 0.25, shippingUsd: 10.39 },
   US: { country: 'US', currency: 'USD', rate: 1, vat: null, shippingUsd: null },
 };
-const PAGES = ['index.html', 'pairs.html', 'faq.html', 'returns.html', 'contact.html', 'terms.html', 'privacy.html', 'withdrawal-form.html', 'about.html'];
+const PAGES = ['index.html', 'pairs.html', 'faq.html', 'returns.html', 'contact.html', 'terms.html', 'privacy.html', 'withdrawal-form.html', 'about.html', 'gift.html'];
 // Words that only belong in one of the two languages.
 const ENGLISH = /\b(shipping|checkout|your bag|add to bag|returns|the pair|free on two)\b/i;
 const NORWEGIAN = /\b(frakt|handlekurv|kassen|angrerett|størrelse|skjorter)\b/i;
@@ -184,6 +184,17 @@ async function run() {
     });
     const added = sums.lines.reduce((s, n) => s + n, 0);
     if (sums.lines.length !== 6 || added !== sums.total) fail(`${code} bag`, `${sums.lines.length} lines add up to ${added} but the total says ${sums.total}`);
+    // The pair page links to a gift note for the pair, and the note names both shirts.
+    const giftHref = await page.locator('.gift-link a').first().getAttribute('href').catch(() => null);
+    if (giftHref !== `gift.html?id=${a.id}`) fail(`${code} pair page`, `the gift note link is ${giftHref}`);
+    else {
+      const gift = await context.newPage();
+      await gift.goto(base + giftHref, { waitUntil: 'load' });
+      await gift.waitForTimeout(900);
+      const note = await gift.evaluate(() => ({ what: document.getElementById('giftWhat').textContent, img: document.getElementById('giftImg').naturalWidth, wide: document.documentElement.scrollWidth - innerWidth, date: document.getElementById('giftDate').value }));
+      if (!note.what.includes(a.pairName) || !note.img || note.wide > 0 || !note.date) fail(`${code} gift note`, JSON.stringify(note));
+      await gift.close();
+    }
     // The pair page says what the second shirt adds, where shipping for one shirt is known.
     if (code === 'NO') {
       const second = await page.locator('.second-cost').first().innerText().catch(() => '');

@@ -9,7 +9,7 @@
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261218h" />
+  <link rel="stylesheet" href="style.css?v=20261218i" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -272,6 +272,8 @@
     .pick .product-page-label { display: block; margin-bottom: 8px; }
     .pair-box.is-plain { border: 0; padding: 0; margin-top: 26px; background: none; }
     .one-only { font-size: 14px; color: #444; margin: 0 0 8px; line-height: 2; }
+    .gift-link { font-size: 14px; margin: 10px 0 0; }
+    .gift-link a { text-decoration: underline; }
     .one-only button { background: none; border: 0; padding: 0; margin-right: 12px; font: inherit; color: var(--black); text-decoration: underline; cursor: pointer; white-space: nowrap; }
     .one-only span { display: block; color: var(--gray); line-height: 1.5; }
     /* Delivery as three dated steps. */
@@ -364,10 +366,10 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20261218h"></script>
-  <script src="i18n.js?v=20261218h"></script>
-  <script src="cart.js?v=20261218h"></script>
-  <script src="products.js?v=20261218h"></script>
+  <script src="pricing.js?v=20261218i"></script>
+  <script src="i18n.js?v=20261218i"></script>
+  <script src="cart.js?v=20261218i"></script>
+  <script src="products.js?v=20261218i"></script>
   <script>
     let activeImg = 0;
 
@@ -540,6 +542,7 @@
           ${pairBuy}
           ${singleBuy}
           ${deliverySteps()}
+          <p class="gift-link"><a href="gift.html?id=${p.id}">${tr('Will it not arrive in time? Print a gift note')}</a></p>
           <ul class="buy-facts">
             ${partner ? `<li>${tr('A good gift for a couple or two mates')}</li>` : ''}
             <li><strong>${tr('Free shipping')}</strong> ${tr('when you buy two shirts or more')}</li>
@@ -736,6 +739,6 @@
       openAtBuyBox();
     });
   </script>
-  <script src="cookie-banner.js?v=20261218h"></script>
+  <script src="cookie-banner.js?v=20261218i"></script>
 </body>
 </html>

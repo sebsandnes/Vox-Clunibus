@@ -87,28 +87,32 @@ async function main() {
   for (const p of config.products) {
     const placement = p.placement || config.placement || 'AUTO';
     const old = state[p.key];
-    if (old && old.design === p.design && old.price === p.price && old.name === p.name && (old.placement || 'AUTO') === placement) {
+    // "region": where on the shirt the print goes, "front" unless the shirt says otherwise.
+    // "trial": a test product. If Fourthwall refuses it, the run notes why and carries on.
+    const region = p.region || 'front';
+    const giveUp = () => { if (!p.trial) failed = true; };
+    if (old && old.design === p.design && old.price === p.price && old.name === p.name && (old.placement || 'AUTO') === placement && (old.region || 'front') === region) {
       note('skip', { key: p.key, reason: 'already created' }); continue;
     }
     const file = fs.readFileSync(path.join(ROOT, p.design));
     const { width, height } = pngSize(file);
 
     const up = await api('POST', '/media/upload-url', { fileName: path.basename(p.design), contentType: 'image/png', size: file.length });
-    if (!up.ok) { note('upload-url', { key: p.key, status: up.status, body: up.text }); failed = true; continue; }
+    if (!up.ok) { note('upload-url', { key: p.key, status: up.status, body: up.text }); giveUp(); continue; }
 
     const put = await fetch(up.json.uploadUrl, { method: 'PUT', body: file,
       headers: { 'Content-Type': 'image/png', 'x-goog-content-length-range': `0,${file.length}` } });
-    if (!put.ok) { note('upload', { key: p.key, status: put.status, body: (await put.text()).slice(0, 600) }); failed = true; continue; }
+    if (!put.ok) { note('upload', { key: p.key, status: put.status, body: (await put.text()).slice(0, 600) }); giveUp(); continue; }
 
     const img = await api('POST', '/media/images', { fileUrl: up.json.fileUrl, width, height });
-    if (!img.ok) { note('register-image', { key: p.key, status: img.status, body: img.text }); failed = true; continue; }
+    if (!img.ok) { note('register-image', { key: p.key, status: img.status, body: img.text }); giveUp(); continue; }
 
     const body = {
       type: 'design',
       productTemplateId: template.id,
       name: p.name,
       description: p.description || '',
-      regions: [{ region: 'front', imageId: img.json.id, placementStrategy: placement }],
+      regions: [{ region, imageId: img.json.id, placementStrategy: placement }],
       colors: config.colors,
       sizes: config.sizes,
       profitMargin: Math.round((p.price - config.baseCost) * 100) / 100,
@@ -123,10 +127,10 @@ async function main() {
       await new Promise(r => setTimeout(r, 15000));
       made = await api('POST', '/products', body);
     }
-    if (!made.ok) { note('create', { key: p.key, status: made.status, body: made.text }); failed = true; continue; }
+    if (!made.ok) { note('create', { key: p.key, status: made.status, body: made.text }); giveUp(); continue; }
     if (old && !oldArchived) state._retired.push(old.productId);
 
-    state[p.key] = { design: p.design, productId: made.json.productId, name: p.name, price: p.price, placement,
+    state[p.key] = { design: p.design, productId: made.json.productId, name: p.name, price: p.price, placement, region,
       preview: (made.json.images || []).slice(0, 2).map(i => i.url), variants: {} };
     // Keep a copy of the product photos in the shop's own image folder.
     const dir = path.join(ROOT, 'images', 'fw-raw');
@@ -150,11 +154,17 @@ async function main() {
     const got = await api('GET', '/products/' + state[key].productId);
     if (!got.ok) { note('variants', { key, status: got.status, body: got.text.slice(0, 300) }); failed = true; continue; }
     const variants = {};
+    const prices = {};
     for (const v of got.json.variants || []) {
       const a = v.attributes || {};
       const size = a.size && (a.size.name || a.size);
       if (typeof size === 'string' && v.id) variants[size] = v.id;
+      // What Fourthwall actually charges for this size. The shop's own price must match it.
+      const charged = v.unitPrice && (typeof v.unitPrice.value === 'number' ? v.unitPrice.value : Number(v.unitPrice.value));
+      if (typeof size === 'string' && charged > 0) prices[size] = charged;
     }
+    if (Object.keys(prices).length) state[key].prices = prices;
+    else note('prices', { key, sample: JSON.stringify((got.json.variants || [])[0] || {}).slice(0, 500) });
     if (!Object.keys(variants).length) note('variants', { key, sample: JSON.stringify((got.json.variants || [])[0] || got.json).slice(0, 380) });
     state[key].variants = variants;
     state[key].slug = got.json.slug;

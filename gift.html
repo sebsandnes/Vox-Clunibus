@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="A gift note to print when the shirts will not arrive in time for the day." />
+  <link rel="canonical" href="https://www.voxclunibus.com/gift.html" />
+  <title>Gift note — Voxclunibus</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20261218i" />
+  <style>
+    /* A note the giver prints when the shirts are still on their way.
+       Nothing typed here is saved or sent anywhere. */
+    .gift-page { max-width: 560px; margin: 0 auto; padding: calc(var(--header-h) + 36px) 20px 64px; }
+    .gift-intro { color: var(--gray); font-size: 15px; line-height: 1.5; margin-bottom: 20px; }
+    .gift-card { border: 2px solid var(--black); background: var(--white); box-shadow: 6px 6px 0 var(--black); }
+    .gift-strip { background: var(--yellow); border-bottom: 2px solid var(--black); padding: 10px 20px;
+      font-family: var(--font-display); font-weight: 800; font-size: 15px; display: flex; justify-content: space-between; gap: 12px; }
+    .gift-body { padding: 24px 20px 22px; }
+    .gift-card h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 8vw, 42px); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 6px; }
+    .gift-what { font-size: 17px; font-weight: 600; margin: 0 0 16px; }
+    .gift-picture { background: var(--tile); border: 2px solid var(--black); aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 18px; }
+    .gift-picture img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .gift-names { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .gift-names label, .gift-date label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .gift-names input, .gift-date input { width: 100%; font: inherit; font-size: 18px; font-weight: 600; color: var(--black);
+      border: 0; border-bottom: 2px solid var(--black); border-radius: 0; background: transparent; padding: 4px 0 6px; }
+    .gift-names input::placeholder, .gift-date input::placeholder { color: #6b6b73; font-weight: 400; }
+    .gift-names input:focus-visible, .gift-date input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .gift-when { font-size: 15px; line-height: 1.5; margin: 0 0 14px; }
+    .gift-date { max-width: 220px; margin-bottom: 18px; }
+    .gift-site { font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.01em; border-top: 2px solid var(--black); padding-top: 12px; margin: 0; }
+    .gift-actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .gift-actions .btn { cursor: pointer; }
+    .gift-hint { color: var(--gray); font-size: 14px; line-height: 1.45; margin: 12px 0 0; }
+    .gift-back { display: inline-block; margin-top: 18px; text-decoration: underline; }
+    @media (max-width: 420px) { .gift-names { grid-template-columns: 1fr; } }
+    @media print {
+      header, footer, .gift-intro, .gift-actions, .gift-hint, .gift-back, #cookieBanner, .cookie-banner { display: none !important; }
+      body { background: #fff; }
+      .gift-page { padding: 0; max-width: 130mm; margin: 12mm auto 0; }
+      .gift-card { box-shadow: none; break-inside: avoid; }
+      .gift-strip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .gift-names input::placeholder, .gift-date input::placeholder { color: transparent; }
+      .gift-names input, .gift-date input { outline: none !important; }
+    }
+  </style>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header id="header">
+    <a href="/" class="logo">voxclunibus</a>
+    <nav id="siteNav">
+      <a href="pairs.html">Pairs</a>
+      <a href="singles.html">Singles</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-right">  <button class="menu-btn" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))" aria-expanded="false" aria-label="Menu" aria-controls="siteNav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="gift-page">
+    <p class="gift-intro" data-nb="Rekker ikke skjortene frem til dagen? Skriv inn navnene, skriv ut lappen og gi den bort i mellomtiden.">Will the shirts not arrive in time for the day? Fill in the names, print the note and hand it over in the meantime.</p>
+
+    <section class="gift-card" aria-label="Gift note" data-nb-label="Gavebevis">
+      <div class="gift-strip"><span data-nb="Gavebevis">Gift note</span><span>voxclunibus</span></div>
+      <div class="gift-body">
+        <h1 id="giftTitle">You have been given a pair of shirts</h1>
+        <p class="gift-what" id="giftWhat"></p>
+        <div class="gift-picture"><img id="giftImg" alt="" width="1000" height="1000" /></div>
+        <div class="gift-names">
+          <div><label for="giftTo" data-nb="Til">To</label><input id="giftTo" type="text" autocomplete="off" placeholder="Name" data-nb-placeholder="Navn" /></div>
+          <div><label for="giftFrom" data-nb="Fra">From</label><input id="giftFrom" type="text" autocomplete="off" placeholder="Name" data-nb-placeholder="Navn" /></div>
+        </div>
+        <p class="gift-when" data-nb="Skjortene er bestilt og trykkes på bestilling. De kommer vanligvis innen to uker etter at de ble bestilt.">The shirts are ordered and printed to order. They usually arrive within two weeks of the order.</p>
+        <div class="gift-date"><label for="giftDate" data-nb="Bestilt">Ordered</label><input id="giftDate" type="text" autocomplete="off" /></div>
+        <p class="gift-site">voxclunibus.com</p>
+      </div>
+    </section>
+
+    <div class="gift-actions">
+      <button class="btn btn-red" type="button" onclick="window.print()" data-nb="Skriv ut gavebeviset">Print the gift note</button>
+    </div>
+    <p class="gift-hint" data-nb="Navnene lagres ikke og sendes ingen steder. De finnes bare på denne siden til du lukker den.">The names are not saved and not sent anywhere. They only exist on this page until you close it.</p>
+    <a class="gift-back" id="giftBack" href="/" data-nb="Tilbake til skjorten">Back to the shirt</a>
+  </main>
+
+  <footer>
+    <div class="footer-bottom">
+      <p>© 2026 Voxclunibus. All rights reserved.</p>
+      <p><a href="privacy.html" style="text-decoration:underline">Privacy</a> · <a href="terms.html" style="text-decoration:underline">Terms</a> · <a href="returns.html" style="text-decoration:underline">Returns</a></p>
+    </div>
+  </footer>
+  <script src="products.js?v=20261218i"></script>
+  <script src="pricing.js?v=20261218i"></script>
+  <script src="i18n.js?v=20261218i"></script>
+  <script>
+    whenPricing(() => {
+      const nb = PRICING.country === 'NO';
+      const shown = PRODUCTS.filter(x => !x.hidden && (nb || x.lang !== 'nb'));
+      let p = shown.find(x => x.id === new URLSearchParams(location.search).get('id')) || shown[0];
+      // A pair is always shown from its first shirt, whichever half the link names.
+      const mate = p.pair && shown.find(x => x.id === p.pair);
+      if (mate && !p.pairName) p = mate;
+      const pair = !!(p.pair && p.pairName);
+      const key = p.id.replace(/^par_/, '').replace(/_[ab]$/, '');
+      document.getElementById('giftTitle').textContent = pair
+        ? (nb ? 'Du har fått et par skjorter' : 'You have been given a pair of shirts')
+        : (nb ? 'Du har fått en skjorte' : 'You have been given a shirt');
+      const other = pair && shown.find(x => x.id === p.pair);
+      document.getElementById('giftWhat').textContent = pair && other ? p.pairName + ' / ' + other.name : p.name;
+      const img = document.getElementById('giftImg');
+      img.src = pair ? 'images/pair/' + key + '.webp' : p.image;
+      img.alt = pair && other ? p.pairName + ' / ' + other.name : p.name;
+      const card = document.querySelector('.gift-card');
+      if (nb && card.dataset.nbLabel) card.setAttribute('aria-label', card.dataset.nbLabel);
+      document.getElementById('giftDate').value = new Date().toLocaleDateString(nb ? 'nb-NO' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('giftBack').href = 'product.html?id=' + p.id;
+      document.title = (nb ? 'Gavebevis' : 'Gift note') + ' — Voxclunibus';
+    });
+  </script>
+</body>
+</html>

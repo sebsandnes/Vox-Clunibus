@@ -421,6 +421,198 @@
         3,
         4
       ]
+    },
+    {
+      "key": "better_a",
+      "name": "I've Had Better (A)",
+      "design": "designs/better_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I'VE HAD|BETTER",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "better_b",
+      "name": "I'm Better (B)",
+      "design": "designs/better_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M BETTER",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "goals_a",
+      "name": "I Smash Goals (A)",
+      "design": "designs/goals_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I SMASH|GOALS",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "goals_b",
+      "name": "I'm Goals (B)",
+      "design": "designs/goals_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M GOALS",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "bubbles_a",
+      "name": "I Blow Bubbles (A)",
+      "design": "designs/bubbles_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I BLOW|BUBBLES",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "bubbles_b",
+      "name": "I'm Bubbles (B)",
+      "design": "designs/bubbles_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M BUBBLES",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "shotgun_a",
+      "name": "I Ride Shotgun (A)",
+      "design": "designs/shotgun_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I RIDE|SHOTGUN",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "shotgun_b",
+      "name": "I'm Shotgun (B)",
+      "design": "designs/shotgun_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M SHOTGUN",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "sol_a",
+      "name": "Jeg slikker sol (A)",
+      "design": "designs/sol_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "JEG SLIKKER|SOL",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "sol_b",
+      "name": "Jeg er Sol (B)",
+      "design": "designs/sol_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "JEG ER SOL",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "tap_a_back",
+      "name": "I'd Tap That (A, back)",
+      "design": "designs/tap_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B. Printed on the back.",
+      "region": "back",
+      "trial": true,
+      "photos": [
+        0,
+        1
+      ]
+    },
+    {
+      "key": "tap_b_back",
+      "name": "I'm That (B, back)",
+      "design": "designs/tap_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A. Printed on the back.",
+      "region": "back",
+      "trial": true,
+      "photos": [
+        0,
+        1
+      ]
+    },
+    {
+      "key": "eat_a_back",
+      "name": "I Love Eating Out (A, back)",
+      "design": "designs/eat_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B. Printed on the back.",
+      "region": "back",
+      "trial": true,
+      "photos": [
+        0,
+        1
+      ]
+    },
+    {
+      "key": "eat_b_back",
+      "name": "I'm Out (B, back)",
+      "design": "designs/eat_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A. Printed on the back.",
+      "region": "back",
+      "trial": true,
+      "photos": [
+        0,
+        1
+      ]
     }
   ],
   "placement": "FULL_REGION",

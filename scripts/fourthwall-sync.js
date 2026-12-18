@@ -162,10 +162,13 @@ async function main() {
   }
   // Fetch the chosen photos for every shirt (fourthwall.json "photos": positions in
   // Fourthwall's own list, e.g. 0 front, 1 back, 4 and 6 on a model).
-  const wanted = config.photos || [];
+  // A shirt can ask for its own positions ("photos" on the shirt): Fourthwall's list
+  // is not in the same order for every product.
+  const own = Object.fromEntries(config.products.filter(p => p.photos).map(p => [p.key, p.photos]));
   const rawDir = path.join(ROOT, 'images', 'fw-raw');
   fs.mkdirSync(rawDir, { recursive: true });
   for (const key of Object.keys(state)) {
+    const wanted = own[key] || config.photos || [];
     if (key.startsWith('_') || !wanted.length) continue;
     if ((state[key].photos || []).join() === wanted.join()) continue;
     const got = await api('GET', '/products/' + state[key].productId);

@@ -171,7 +171,7 @@
     {
       "key": "nailed_a",
       "name": "I Nailed It (A)",
-      "design": "designs/nailed_a.png",
+      "design": "designs/nailed_a_2.png",
       "price": 24.99,
       "description": "One half of a matching pair with shirt B.",
       "text": "I NAILED IT",
@@ -185,7 +185,7 @@
     {
       "key": "nailed_b",
       "name": "I'm It (B)",
-      "design": "designs/nailed_b.png",
+      "design": "designs/nailed_b_2.png",
       "price": 25.0,
       "description": "The other half of the pair with shirt A.",
       "text": "I'M IT",
@@ -395,7 +395,7 @@
     {
       "key": "jealous",
       "name": "I'm Not Jealous",
-      "design": "designs/jealous.png",
+      "design": "designs/jealous_2.png",
       "price": 24.99,
       "description": "A calm and reasonable shirt.",
       "text": "I'M NOT JEALOUS",
@@ -410,7 +410,7 @@
     {
       "key": "sixfoot",
       "name": "I'm 6'0 on the Apps",
-      "design": "designs/sixfoot.png",
+      "design": "designs/sixfoot_2.png",
       "price": 24.99,
       "description": "Honest about one thing.",
       "text": "I'M 6'0",

@@ -182,7 +182,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_work_a",
+    id: "par_work_a", hidden: true,
     pair: "par_work_b",
     name: "I'm Hard at Work",
     pairName: "I'm hard at work",
@@ -198,7 +198,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_work_b",
+    id: "par_work_b", hidden: true,
     pair: "par_work_a",
     name: "I'm Work",
     description: "The other half of the pair. Stand next to the person wearing shirt A.",
@@ -212,7 +212,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_pressure_a",
+    id: "par_pressure_a", hidden: true,
     pair: "par_pressure_b",
     name: "I'm Under Pressure",
     pairName: "I'm under pressure",
@@ -228,7 +228,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_pressure_b",
+    id: "par_pressure_b", hidden: true,
     pair: "par_pressure_a",
     name: "I'm Pressure",
     description: "The other half of the pair. Stand next to the person wearing shirt A.",
@@ -272,7 +272,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_baggage_a",
+    id: "par_baggage_a", hidden: true,
     pair: "par_baggage_b",
     name: "I Come With Baggage",
     pairName: "I come with baggage",
@@ -288,7 +288,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_baggage_b",
+    id: "par_baggage_b", hidden: true,
     pair: "par_baggage_a",
     name: "I'm Baggage",
     description: "The other half of the pair. Stand next to the person wearing shirt A.",
@@ -302,7 +302,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_charm_a",
+    id: "par_charm_a", hidden: true,
     pair: "par_charm_b",
     name: "I Turn On the Charm",
     pairName: "I turn on the charm",
@@ -318,7 +318,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_charm_b",
+    id: "par_charm_b", hidden: true,
     pair: "par_charm_a",
     name: "I'm the Charm",
     description: "The other half of the pair. Stand next to the person wearing shirt A.",
@@ -332,7 +332,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_handful_a",
+    id: "par_handful_a", hidden: true,
     pair: "par_handful_b",
     name: "I Have My Hands Full",
     pairName: "I have my hands full",
@@ -348,7 +348,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_handful_b",
+    id: "par_handful_b", hidden: true,
     pair: "par_handful_a",
     name: "I'm a Handful",
     description: "The other half of the pair. Stand next to the person wearing shirt A.",
@@ -362,7 +362,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_close_a",
+    id: "par_close_a", hidden: true,
     pair: "par_close_b",
     name: "I'm Almost There",
     pairName: "I'm almost there",
@@ -378,7 +378,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_close_b",
+    id: "par_close_b", hidden: true,
     pair: "par_close_a",
     name: "I'm Not Even Close",
     description: "The other half of the pair. Stand next to the person wearing shirt A.",
@@ -392,7 +392,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_stari_a",
+    id: "par_stari_a", hidden: true,
     pair: "par_stari_b",
     name: "Jeg står i det",
     pairName: "Jeg står i det",
@@ -409,7 +409,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_stari_b",
+    id: "par_stari_b", hidden: true,
     pair: "par_stari_a",
     name: "Jeg er Det",
     lang: "nb",
@@ -424,7 +424,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_snart_a",
+    id: "par_snart_a", hidden: true,
     pair: "par_snart_b",
     name: "Jeg kommer snart",
     pairName: "Jeg kommer snart",
@@ -441,7 +441,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_snart_b",
+    id: "par_snart_b", hidden: true,
     pair: "par_snart_a",
     name: "Jeg er ikke i nærheten",
     lang: "nb",
@@ -456,7 +456,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_scoret_a",
+    id: "par_scoret_a", hidden: true,
     pair: "par_scoret_b",
     name: "Jeg scoret",
     pairName: "Jeg scoret",
@@ -473,7 +473,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_scoret_b",
+    id: "par_scoret_b", hidden: true,
     pair: "par_scoret_a",
     name: "Jeg er Målet",
     lang: "nb",

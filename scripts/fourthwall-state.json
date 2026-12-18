@@ -391,5 +391,621 @@
       4,
       6
     ]
+  },
+  "work_a": {
+    "design": "designs/work_a.png",
+    "productId": "18170b73-854a-44eb-b8ac-fc049bd3b985",
+    "name": "I'm Hard at Work (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/25027d94-1fab-4271-8195-bd06f3ae8097.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/ce794d03-728f-454c-ba3d-b9881e78c366.webp"
+    ],
+    "variants": {
+      "S": "48f958e7-b813-4aa5-9c8e-e080535eb7ec",
+      "M": "34c7d81a-8363-4cbe-9781-acc35fa93661",
+      "L": "596884a6-48a8-4118-b288-9b2430510572",
+      "XL": "6d943763-b7d3-4e12-81b2-700f2517d22b",
+      "2XL": "90cce5ec-93c3-4080-a046-afadd4107079",
+      "3XL": "842b3809-ed57-41d3-bb91-ae3857c5cb65",
+      "4XL": "e795b4ae-3139-450d-975e-701f35d46d84",
+      "5XL": "c3f3ec9f-5a21-47dd-872f-6da825f0f913"
+    },
+    "slug": "im-hard-at-work-a",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "work_b": {
+    "design": "designs/work_b.png",
+    "productId": "1dad2b18-e2eb-4e43-8df4-93953d8a40e5",
+    "name": "I'm Work (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/8de69faf-8735-4f5c-aaff-17cfe2548d41.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/ddd110ea-bbd3-4cd4-a985-ccb3b3f29951.webp"
+    ],
+    "variants": {
+      "S": "65b672a6-7ae2-4845-9025-ef4c901573ad",
+      "M": "c0f99a86-91c4-4bb7-9f1d-411a746a7c54",
+      "L": "429edf18-202a-4d9c-a5a2-25b183b2d94f",
+      "XL": "818fa3f8-3fb5-44ab-ad72-e0ce02e9b9f3",
+      "2XL": "d4d9f31e-93f9-4633-957e-e2ae6f0a1168",
+      "3XL": "feb62443-4fd5-4a0e-9b42-d15112c38620",
+      "4XL": "72df968d-5a70-4c4e-9d88-bb0457bce2df",
+      "5XL": "4f3c215e-322e-4b27-b10a-05487a36622e"
+    },
+    "slug": "im-work-b",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "pressure_a": {
+    "design": "designs/pressure_a.png",
+    "productId": "4c042df2-89d1-4224-8963-e255b4882139",
+    "name": "I'm Under Pressure (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/86a1fa78-b697-4c55-9a69-61a6ca9e376a.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f96daa08-f8b4-48d6-8b00-6b544d666898.webp"
+    ],
+    "variants": {
+      "S": "4ca894e7-25f0-4f79-85ea-8726a004ae2b",
+      "M": "1fe2f073-40a3-4966-95cf-aa25261db281",
+      "L": "f51504e6-d6cd-4322-89a7-21a46bce6ce0",
+      "XL": "9a9e36c7-c33b-4846-b83a-ff38d6d91c01",
+      "2XL": "7d9ff6e1-4d8c-47fc-9420-5a8c05a854f0",
+      "3XL": "4c483bb7-959e-4103-b730-596fe10d5adf",
+      "4XL": "b12b0bcd-6ae9-4185-a5b1-f47d6d49bb0c",
+      "5XL": "c1f39b9c-5896-4ce2-80c3-d52687a37930"
+    },
+    "slug": "im-under-pressure-a",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "pressure_b": {
+    "design": "designs/pressure_b.png",
+    "productId": "79d77e11-66af-4993-81a8-f6b183bf59a7",
+    "name": "I'm Pressure (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/5ed993f1-0687-4212-8812-e966f309fcd8.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/135687c3-6d12-4488-ba68-7103afc385fa.webp"
+    ],
+    "variants": {
+      "S": "78e44511-38b4-4050-933e-edbcab60b7e7",
+      "M": "24cdd97a-2e6e-48f3-a95d-0f78e4a563d7",
+      "L": "97a6c40b-e65e-48bd-a6bf-85b3b0ccdcb0",
+      "XL": "fc6b9681-3445-4b54-bd54-faf61b09519a",
+      "2XL": "97c35be1-a7be-432a-b831-f9772b918b14",
+      "3XL": "66a4d94d-e8b4-42c3-b1d1-c8fdc19bc212",
+      "4XL": "19d9eaa5-6d17-4081-900e-526107f6b2c4",
+      "5XL": "d754324c-b55f-4b77-900f-0bea1a069978"
+    },
+    "slug": "im-pressure-b",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "nailed_a": {
+    "design": "designs/nailed_a.png",
+    "productId": "6810eacf-2454-4ff6-836c-4eae8a115689",
+    "name": "I Nailed It (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/70540578-98ec-4e00-80aa-e72cf102260c.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/dc7d0686-229c-4389-801e-8fed5fb5fc48.webp"
+    ],
+    "variants": {
+      "S": "f6a600d1-4a3f-40c1-9eeb-ce36454ce444",
+      "M": "8c8db9f8-0d6a-4722-9345-28bf937d6f50",
+      "L": "4dc73838-8b87-4824-a1b9-ecfef78aa10e",
+      "XL": "b91b8b9f-915f-4ba1-b339-1d57eb06c57a",
+      "2XL": "ad14e5d2-ad7e-47f6-b4c1-ae94b068a0f1",
+      "3XL": "2c77c12e-1f50-4fdf-acae-65dc2082914a",
+      "4XL": "80c22cd3-6efd-44a3-92d0-0be4919f86ab",
+      "5XL": "d9fe9861-21b4-42e7-ad91-e7a99b2ccd05"
+    },
+    "slug": "i-nailed-it-a",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "nailed_b": {
+    "design": "designs/nailed_b.png",
+    "productId": "7238933e-aec8-4136-8ac5-a255ae98f039",
+    "name": "I'm It (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/808a39d1-ce8c-40af-a8f9-ad9e6e541747.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/7539bf35-8c89-409d-9cc3-209d67b5f741.webp"
+    ],
+    "variants": {
+      "S": "5adf495e-a227-4b6a-a1a2-2bdb2a3f3725",
+      "M": "dd563bbb-8fb9-49d9-98d3-2eaa35d3b0ce",
+      "L": "0d612ba4-7dab-438b-b4e6-ec2b6e6d4de5",
+      "XL": "6a66742d-27ab-462a-890e-77abd1d4b1f0",
+      "2XL": "9745fcc5-3beb-4371-b715-44796967df65",
+      "3XL": "6962915f-55c3-415b-8666-35ac20f9c399",
+      "4XL": "daefe337-cd80-44d8-a381-ade62cb69efc",
+      "5XL": "520ebbb5-a1f8-4fae-9096-19181fb446d0"
+    },
+    "slug": "im-it-b",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "baggage_a": {
+    "design": "designs/baggage_a.png",
+    "productId": "ec218a30-8eaa-4544-b1c5-c32655685c70",
+    "name": "I Come With Baggage (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/2b523998-eed4-48f9-ae0e-a96542f884be.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/2e34a55a-1953-4cd9-9681-d490e995903a.webp"
+    ],
+    "variants": {
+      "S": "6104eb4b-950e-414a-9d5e-e252621e8b3a",
+      "M": "b903dc4a-6405-40ad-8a81-77c6de8e4918",
+      "L": "194b1750-70dc-4f3b-9667-0cc3cbea9aa2",
+      "XL": "1c428fef-3325-4e59-aadf-3b7f1e68f0b6",
+      "2XL": "065a7072-02cc-4aae-9203-4f053ceb9b1c",
+      "3XL": "f35077ee-6a11-4d59-89dc-3e2ddd2ce699",
+      "4XL": "e24a9952-95d6-4c75-9968-a5fcbaff7097",
+      "5XL": "6695569c-4152-4cf6-97fb-6aca1b8bbe63"
+    },
+    "slug": "i-come-with-baggage-a",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "baggage_b": {
+    "design": "designs/baggage_b.png",
+    "productId": "64324a43-17a0-4fee-9d7d-e1a43cfc67bd",
+    "name": "I'm Baggage (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/1850e343-5391-4fa7-8642-b4acd0ebcb31.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/7a22121a-1f15-4a87-bf14-3ed7169c1eb2.webp"
+    ],
+    "variants": {
+      "S": "d579786f-3f84-4dd2-91fd-97d594398219",
+      "M": "6411f7cb-88fd-49f6-838a-ffd5718b8283",
+      "L": "0d365878-07ff-4d6c-9908-92aa03993531",
+      "XL": "554649d8-e917-4bb9-b238-939f4645caae",
+      "2XL": "63a1af7d-28de-40df-9887-a148b3f6e014",
+      "3XL": "a75333df-52a7-4dcb-bfd7-034b9cb7826f",
+      "4XL": "63f09be0-03f5-4778-b849-2f4414feb649",
+      "5XL": "0501aa42-1c00-427b-9d19-8428193db20f"
+    },
+    "slug": "im-baggage-b",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "charm_a": {
+    "design": "designs/charm_a.png",
+    "productId": "6f9e8d40-282a-4bf9-80c3-159277b28604",
+    "name": "I Turn On the Charm (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/73fe966a-b70c-4e4c-9abd-6adbe5d2474c.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/bb3d6e00-548d-4d92-b939-ed2da1f86918.webp"
+    ],
+    "variants": {
+      "S": "5aafbd2a-60a5-47f8-9fa3-d3ff5ecde15f",
+      "M": "3dbecf26-7dff-4194-aec0-7963bf8471f8",
+      "L": "08df9c6f-42e5-4ea1-9dce-99fa5db3678a",
+      "XL": "15e5241d-2534-4cd6-8393-bca07d1462fc",
+      "2XL": "725a5f14-ec86-4e42-b324-e15d90408093",
+      "3XL": "33b426c7-1dd6-4584-a752-11c219ab1fa3",
+      "4XL": "0fed3b28-e12a-4c5c-9599-d57fc4756f5f",
+      "5XL": "542fb0e7-bc08-498d-87a5-3f22c2e9bea2"
+    },
+    "slug": "i-turn-on-the-charm-a",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "charm_b": {
+    "design": "designs/charm_b.png",
+    "productId": "25437f2c-edfe-4952-b7b1-b938b39fb59b",
+    "name": "I'm the Charm (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/57d5a7f3-bc72-468c-8714-8a72c0c4f1eb.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/3cbf9764-cb5e-44b7-85bb-ade6f878cf05.webp"
+    ],
+    "variants": {
+      "S": "14169555-c56c-41f2-85b5-3365d9694079",
+      "M": "945b547f-cd88-4273-8dd5-20823370a4bc",
+      "L": "6bb59b8c-e576-4788-abe3-001f62dcbf9b",
+      "XL": "942051ff-4889-4842-9a5b-3578a8efbe5f",
+      "2XL": "6eab641c-f2f5-4f1f-8352-3966ddb79a3b",
+      "3XL": "ea727a56-34b7-4d00-ae7a-fd1d6e1ea304",
+      "4XL": "54a819c8-72b2-41bd-89d3-728983498082",
+      "5XL": "5e3207bb-3d5f-47f8-b810-2af836c5c0d2"
+    },
+    "slug": "im-the-charm-b",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "handful_a": {
+    "design": "designs/handful_a.png",
+    "productId": "cfae8f77-17ac-4dc5-b062-f7d62927620a",
+    "name": "I Have My Hands Full (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/59f96e93-b093-43ff-b357-c778678a1e1e.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/c45d10bc-bac1-486d-99b9-c421743871cc.webp"
+    ],
+    "variants": {
+      "S": "b805a555-2e81-48fb-a032-e07170a039fb",
+      "M": "4c7a36b8-8f13-49ba-895a-c5bb61ef5a44",
+      "L": "40cafef6-37fc-4315-a399-bf57d2c59e2f",
+      "XL": "ef32e2be-7ade-4212-b609-7471f1eb3423",
+      "2XL": "438b1179-db75-448a-a043-ea5e01a4b186",
+      "3XL": "f34f243f-64d3-4ccf-af35-e1677827917b",
+      "4XL": "001bbbcb-f93a-484e-93ce-f95c83053d5c",
+      "5XL": "acc0af1f-3476-43ef-a8fe-d1026402130b"
+    },
+    "slug": "i-have-my-hands-full-a",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "handful_b": {
+    "design": "designs/handful_b.png",
+    "productId": "0096b2d7-a6dc-481f-b3ae-f8c16dd6df21",
+    "name": "I'm a Handful (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/02388e01-fec1-4884-9ba4-b97880de6b87.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/3c70f9e4-071b-4745-b7ea-fdc769663718.webp"
+    ],
+    "variants": {
+      "S": "21060eba-ae6f-43bb-a9b3-1dbd5bc65a8c",
+      "M": "73fe93e8-e018-476f-b145-ca030dc7c87a",
+      "L": "5942ee0a-54f1-4c89-9392-07e3fbbd2e92",
+      "XL": "54285ad9-171b-4271-8bd7-884569710ca3",
+      "2XL": "8993a896-da76-4dbe-bcc3-b4842afb87a9",
+      "3XL": "c503dbfb-cb42-4cf5-8acd-a9d618dda2be",
+      "4XL": "f9b83250-40f1-4a1a-968d-ef7dd0262c51",
+      "5XL": "29b0dee5-1d21-4f71-a1ba-281acb84ff82"
+    },
+    "slug": "im-a-handful-b",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "close_a": {
+    "design": "designs/close_a.png",
+    "productId": "7a61ea9f-384c-4657-976f-b3925f78a01f",
+    "name": "I'm Almost There (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/1815938d-eca7-4ce6-a322-d9786a3b8132.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/b7e58b71-9262-43ac-b243-0671fe8a2bf4.webp"
+    ],
+    "variants": {
+      "S": "3a7a5c1f-7c58-45f0-8ec7-a1ef22f063cd",
+      "M": "6eaca2e2-cd91-4e1a-871d-8bc5c5347bdb",
+      "L": "3cfa18d1-da41-46a5-93ed-d1c041802d63",
+      "XL": "b61ac38a-75ca-4b90-976d-701539f01673",
+      "2XL": "f9d44a9f-6b95-40d5-8da3-4e953618de27",
+      "3XL": "91c61e35-56b6-4c7a-a002-cf6f8aa77d0b",
+      "4XL": "2b3ffca5-ae08-4c14-848b-09e6dc6a9291",
+      "5XL": "4088c25a-f065-428d-a64b-1a8df1d5f23a"
+    },
+    "slug": "im-almost-there-a",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "close_b": {
+    "design": "designs/close_b.png",
+    "productId": "cd488115-3bf0-4dc3-a413-d396257eb546",
+    "name": "I'm Not Even Close (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/140c6e2c-df1a-49b4-afe9-95ddcce70d24.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/9f1df5ea-c47b-419f-ab03-7bd57960d406.webp"
+    ],
+    "variants": {
+      "S": "623ec7dc-03c0-42ef-bf9c-aa7fca570bff",
+      "M": "94d9a3d9-6a34-4489-b11d-af4a5a3f9f6c",
+      "L": "3615289c-48b2-4573-8689-d19ac0bc4a45",
+      "XL": "91d48283-1820-4baa-8519-a06fa7055bd1",
+      "2XL": "1f394a41-3208-4154-b240-11e7cca08208",
+      "3XL": "4beeebc2-9122-4db3-bb1c-6b40bf35f085",
+      "4XL": "3f78972f-6a08-497c-b223-f0bf766d9131",
+      "5XL": "f545842f-ce1c-46f4-8560-6a478a45c8a5"
+    },
+    "slug": "im-not-even-close-b",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "stari_a": {
+    "design": "designs/stari_a.png",
+    "productId": "bb08fce5-7c47-4424-9bab-56c5e50c6cf9",
+    "name": "Jeg står i det (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/c8301979-9e8c-41c8-ae64-c88115f851c3.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/090acbb6-a3f2-4db3-88f5-ac010b344b36.webp"
+    ],
+    "variants": {
+      "S": "c721d193-c816-4e32-b06c-3362a7f3bc02",
+      "M": "38f88cf2-777d-4fd7-b648-af94d0d0cdcb",
+      "L": "a644fa93-6c7d-4d12-bd28-6407628c151d",
+      "XL": "39ff636d-6b6a-4fe3-95c7-1af93c2b354e",
+      "2XL": "66101638-3eef-4162-8a1c-11039db52411",
+      "3XL": "b03a2fdc-2809-41d8-8ce0-19c950b20f51",
+      "4XL": "060f90e3-4da5-4f41-a53b-cd7ab7d454fb",
+      "5XL": "6493edd4-00e8-480f-a87c-fb3ce1f39cd6"
+    },
+    "slug": "jeg-staar-i-det-a",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "stari_b": {
+    "design": "designs/stari_b.png",
+    "productId": "0eefb4b0-29b0-4003-a553-147c84fcf216",
+    "name": "Jeg er Det (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/990ce675-8d51-469b-ae27-e2c8b7f89f45.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/64e6992d-23af-46df-8aaf-4c7c54ca4f10.webp"
+    ],
+    "variants": {
+      "S": "fec75f76-68e0-42b2-8db2-e681fbeaddec",
+      "M": "b5217075-8c15-41ec-bc91-3db0138f4d7d",
+      "L": "5889dd3c-fadf-4f73-913c-91dc065017d7",
+      "XL": "6c9ed9c5-65d9-4e90-a1db-c06d47616691",
+      "2XL": "b3aa4b97-6466-4203-a158-8d21a185670c",
+      "3XL": "1633b82c-854d-4718-9f1d-39b7eaf5971d",
+      "4XL": "56a770d3-553a-44a8-a93e-d501a68e95b0",
+      "5XL": "dfe1c2a6-0580-484f-95d5-e4837f3e1e8f"
+    },
+    "slug": "jeg-er-det-b",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "snart_a": {
+    "design": "designs/snart_a.png",
+    "productId": "87164111-df67-47c7-a25f-5c0a2cf88be4",
+    "name": "Jeg kommer snart (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/9472706c-9969-45b7-9899-df64dddd036d.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/e58390d4-a7e5-4910-9c27-20961b823fd0.webp"
+    ],
+    "variants": {
+      "S": "2b3db423-69ea-488a-beca-3d2f86634df5",
+      "M": "0062f91f-daf1-4c3e-8d81-a1012f13d268",
+      "L": "231bc581-e833-4133-a120-31112d05406a",
+      "XL": "7d367340-94d0-449b-b36b-0ccbb5a55767",
+      "2XL": "bd29ed14-260f-422f-8b2a-f769c8eba86b",
+      "3XL": "588e1b96-3aa7-4b14-8ae7-19aa79347818",
+      "4XL": "6be41af4-8c7a-4ad7-9b3f-141a88a21b91",
+      "5XL": "f4cfc166-8ba6-4e6d-a322-3cff71ccd932"
+    },
+    "slug": "jeg-kommer-snart-a",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "snart_b": {
+    "design": "designs/snart_b.png",
+    "productId": "44da7f97-2df6-4fdb-a7cf-76ff3e9cb7ff",
+    "name": "Jeg er ikke i nærheten (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/73f2d32e-0c30-4a6a-9632-f212ff15ab57.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/be972f26-1d8f-41d7-b1af-f45f1fa58378.webp"
+    ],
+    "variants": {
+      "S": "9ec69260-3f32-440e-8277-0acc52b69e53",
+      "M": "565c39a7-2b62-4758-b192-052421291660",
+      "L": "cfb9a9b6-196d-4df9-9009-b149517583fd",
+      "XL": "8bc41ad6-8530-40a8-99ba-e0c42ad93ae1",
+      "2XL": "be634536-33dd-43fa-a8a7-362766721a5a",
+      "3XL": "1c9533f4-cc3d-48bb-81ca-d75a1e99b721",
+      "4XL": "2c39fcee-830b-49c0-b1ad-1213bb79d5fd",
+      "5XL": "6bd22333-b314-4e26-9d3f-b5571141ba78"
+    },
+    "slug": "jeg-er-ikke-i-naerheten-b",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "scoret_a": {
+    "design": "designs/scoret_a.png",
+    "productId": "c3562a60-d093-46bc-be9f-8da0b1bbf765",
+    "name": "Jeg scoret (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/132c7dfc-897f-4f9d-ac1c-445f674b0648.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/bebabbdf-efb3-4b1e-bbba-53f256774756.webp"
+    ],
+    "variants": {
+      "S": "d8279b8d-7227-4407-a4aa-ceff89cd3544",
+      "M": "edaed9d9-b42a-45d0-88c7-001ef88dcc2c",
+      "L": "3ac5a0df-640d-47f9-954d-c66bd2d60464",
+      "XL": "954d4c2f-2b57-4ec8-a9f9-000865e9930c",
+      "2XL": "ac134c40-69b9-4cf1-8899-68ed4d11561d",
+      "3XL": "cf62364f-f1f4-46e9-8b7c-e772d4fa3e91",
+      "4XL": "05b18605-2ded-463c-908f-618142f726b7",
+      "5XL": "c7850c57-d9ec-46b8-b17e-a6e02add2b94"
+    },
+    "slug": "jeg-scoret-a",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "scoret_b": {
+    "design": "designs/scoret_b.png",
+    "productId": "b7375505-54d0-453c-ac41-2b215ffd149e",
+    "name": "Jeg er Målet (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f144e205-c8ce-41d4-bba2-e98247778c11.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/27ff42a2-5ea3-461b-b68c-76ebf4ea0324.webp"
+    ],
+    "variants": {
+      "S": "30db6346-0436-4abd-979d-921ac9a99bfb",
+      "M": "6d6d2c17-f5d2-493c-a8df-9a16deb6de8b",
+      "L": "269cc38e-0cde-40dd-bb7b-3ac2196f30da",
+      "XL": "66a0fb2f-2ac3-40fe-99fb-76cdb30e8fb3",
+      "2XL": "a5bdafa4-ab3c-4041-88f9-21ed958a46ff",
+      "3XL": "80f69645-01ef-40c4-8699-179557d67cdb",
+      "4XL": "b13a95ae-4b71-40b2-bf1c-276f2427091e",
+      "5XL": "9c6ba502-adfb-4802-8e3c-38d00a8e2cec"
+    },
+    "slug": "jeg-er-maalet-b",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "jealous": {
+    "design": "designs/jealous.png",
+    "productId": "69627c11-8aef-4b02-be8f-ed14321c720d",
+    "name": "I'm Not Jealous",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/5f52e512-34fc-427d-a7ed-458b248062ff.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/a9abb273-75c8-4b40-aba7-5d19befd9d90.webp"
+    ],
+    "variants": {
+      "S": "8bbed5a5-b7a6-4a7b-af37-4e844c3ec3b7",
+      "M": "43bdbf3b-2797-4ee8-b3e7-18e86335a347",
+      "L": "1b00456a-d805-4f09-a016-1f9063359804",
+      "XL": "ce028d66-d5c8-4ceb-8af0-7727bd45f98c",
+      "2XL": "1e3f8c1d-59cf-4461-bb71-63c1f6dddbd5",
+      "3XL": "faae91ba-4846-408f-871c-1380f4d3526c",
+      "4XL": "1c2f0e1b-983e-4e2e-ac24-50ae7d0c7856",
+      "5XL": "2a4235d1-d629-4303-a98e-18e764775c17"
+    },
+    "slug": "im-not-jealous",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
+  },
+  "sixfoot": {
+    "design": "designs/sixfoot.png",
+    "productId": "849e7055-60f5-4077-8612-2e554e77fd23",
+    "name": "I'm 6'0 on the Apps",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/7780cffa-6195-4aeb-bb2d-78c1f842fc84.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/2ea09275-8f2a-4222-85c8-a6916f4f1844.webp"
+    ],
+    "variants": {
+      "S": "a9088253-3914-47b4-98da-36fae4efa8bd",
+      "M": "86530dfb-0331-4a4e-8330-4f6d2a4bb0dd",
+      "L": "ec5fa29c-1c84-4582-bf99-b187bc335d55",
+      "XL": "0021cd8d-cc11-4b47-adc4-1d1064050203",
+      "2XL": "2447204d-3c10-43b3-b7ce-cd9e9d3a60fa",
+      "3XL": "7f5aef39-1f5e-4217-ae41-8f44f13a6ac5",
+      "4XL": "7170c79f-321b-4e66-8c40-a125d467568c",
+      "5XL": "d2cfec05-239d-4893-b82d-4320a2202f0a"
+    },
+    "slug": "im-60-on-the-apps",
+    "photos": [
+      0,
+      1,
+      4,
+      6
+    ]
   }
 }

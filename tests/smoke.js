@@ -70,6 +70,18 @@ function checkData() {
   return shown;
 }
 
+// Accessibility: every page is checked automatically with axe-core. Only the
+// test uses it; nothing of it is sent to visitors.
+let AXE = '';
+try { AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'); }
+catch (e) { if (process.env.CI) fail('test setup', 'axe-core is not installed'); else console.log('Note: axe-core is not installed here, so the accessibility check is skipped.'); }
+async function a11y(page, where) {
+  if (!AXE) return;
+  await page.evaluate(AXE);
+  const res = await page.evaluate(async () => await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }));
+  for (const v of res.violations) if (['serious', 'critical'].includes(v.impact)) fail(where, `accessibility: ${v.help} (${v.nodes[0].target.join(' ')})`);
+}
+
 async function run() {
   const shown = checkData();
   for (const name of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !['product.html', '404.html'].includes(f))) {
@@ -100,6 +112,7 @@ async function run() {
       const wrong = code === 'NO' ? text.match(ENGLISH) : text.match(NORWEGIAN);
       if (wrong) fail(`${code} ${name}`, `text in the wrong language: "${wrong[0]}"`);
       if (text.trim().length < 200) fail(`${code} ${name}`, 'page is almost empty');
+      await a11y(page, `${code} ${name}`);
     }
 
     // Front page: a pair opens the page, with a price in the visitor's currency.
@@ -245,6 +258,7 @@ async function run() {
       if (!desc || desc.length < 40) fail(`${code} product page`, 'no description for search engines');
       const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
       if (ld.offers.price !== (a.price + b.price).toFixed(2)) fail(`${code} product page`, `search engines are told the price is ${ld.offers.price}, the page says ${(a.price + b.price).toFixed(2)}`);
+      await a11y(page, `${code} product page`);
       const guide = page.locator('.size-guide h3');
       await guide.focus(); await page.keyboard.press('Enter');
       if (await guide.getAttribute('aria-expanded') !== 'true') fail(`${code} product page`, 'the size guide does not open from the keyboard');

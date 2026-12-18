@@ -111,6 +111,184 @@
       "design": "designs/bedok_b.png",
       "price": 24.99,
       "description": "Norwegian for I got an A in business economics (stop whining)."
+    },
+    {
+      "key": "work_a",
+      "name": "I'm Hard at Work (A)",
+      "design": "designs/work_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I'M HARD|AT WORK"
+    },
+    {
+      "key": "work_b",
+      "name": "I'm Work (B)",
+      "design": "designs/work_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M WORK"
+    },
+    {
+      "key": "pressure_a",
+      "name": "I'm Under Pressure (A)",
+      "design": "designs/pressure_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I'M UNDER|PRESSURE"
+    },
+    {
+      "key": "pressure_b",
+      "name": "I'm Pressure (B)",
+      "design": "designs/pressure_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M PRESSURE"
+    },
+    {
+      "key": "nailed_a",
+      "name": "I Nailed It (A)",
+      "design": "designs/nailed_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I NAILED IT"
+    },
+    {
+      "key": "nailed_b",
+      "name": "I'm It (B)",
+      "design": "designs/nailed_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M IT"
+    },
+    {
+      "key": "baggage_a",
+      "name": "I Come With Baggage (A)",
+      "design": "designs/baggage_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I COME WITH|BAGGAGE"
+    },
+    {
+      "key": "baggage_b",
+      "name": "I'm Baggage (B)",
+      "design": "designs/baggage_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M BAGGAGE"
+    },
+    {
+      "key": "charm_a",
+      "name": "I Turn On the Charm (A)",
+      "design": "designs/charm_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I TURN ON|THE CHARM"
+    },
+    {
+      "key": "charm_b",
+      "name": "I'm the Charm (B)",
+      "design": "designs/charm_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M THE CHARM"
+    },
+    {
+      "key": "handful_a",
+      "name": "I Have My Hands Full (A)",
+      "design": "designs/handful_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I HAVE MY|HANDS FULL"
+    },
+    {
+      "key": "handful_b",
+      "name": "I'm a Handful (B)",
+      "design": "designs/handful_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M A HANDFUL"
+    },
+    {
+      "key": "close_a",
+      "name": "I'm Almost There (A)",
+      "design": "designs/close_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I'M ALMOST|THERE"
+    },
+    {
+      "key": "close_b",
+      "name": "I'm Not Even Close (B)",
+      "design": "designs/close_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M NOT|EVEN CLOSE"
+    },
+    {
+      "key": "stari_a",
+      "name": "Jeg står i det (A)",
+      "design": "designs/stari_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "JEG STÅR|I DET"
+    },
+    {
+      "key": "stari_b",
+      "name": "Jeg er Det (B)",
+      "design": "designs/stari_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "JEG ER DET"
+    },
+    {
+      "key": "snart_a",
+      "name": "Jeg kommer snart (A)",
+      "design": "designs/snart_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "JEG KOMMER|SNART"
+    },
+    {
+      "key": "snart_b",
+      "name": "Jeg er ikke i nærheten (B)",
+      "design": "designs/snart_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "JEG ER IKKE|I NÆRHETEN"
+    },
+    {
+      "key": "scoret_a",
+      "name": "Jeg scoret (A)",
+      "design": "designs/scoret_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "JEG SCORET"
+    },
+    {
+      "key": "scoret_b",
+      "name": "Jeg er Målet (B)",
+      "design": "designs/scoret_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "JEG ER MÅLET"
+    },
+    {
+      "key": "jealous",
+      "name": "I'm Not Jealous",
+      "design": "designs/jealous.png",
+      "price": 24.99,
+      "description": "A calm and reasonable shirt.",
+      "text": "I'M NOT JEALOUS",
+      "small": "WHO IS SHE"
+    },
+    {
+      "key": "sixfoot",
+      "name": "I'm 6'0 on the Apps",
+      "design": "designs/sixfoot.png",
+      "price": 24.99,
+      "description": "Honest about one thing.",
+      "text": "I'M 6'0",
+      "small": "ON THE APPS"
     }
   ],
   "placement": "FULL_REGION",

@@ -147,6 +147,36 @@ async function main() {
     await new Promise(r => setTimeout(r, 15000)); // stay well under 5 creations per minute
   }
 
+  // 2b. "retire" in fourthwall.json: shirts to archive at Fourthwall. An archived product can be
+  //     brought back in the Fourthwall dashboard (Products, filter Archived, Unarchive) and does
+  //     not count towards the plan's product limit. What was archived is kept under _archived.
+  state._archived = state._archived || {};
+  for (const key of config.retire || []) {
+    if (!state[key] || !state[key].productId) continue;
+    if (await archive(state[key].productId)) {
+      state._archived[key] = { productId: state[key].productId, name: state[key].name, at: log.ranAt };
+      delete state[key];
+      fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
+    } else failed = true;
+  }
+
+  // 2c. Count what Fourthwall holds, and name the products this file does not know about.
+  //     The free plan stops at 50 products, live and hidden together.
+  try {
+    const known = new Set(Object.keys(state).filter(k => !k.startsWith('_')).map(k => state[k].productId));
+    const all = [];
+    for (let page = 0; page < 10; page++) {
+      const r = await api('GET', `/products?page=${page}&size=50`);
+      if (!r.ok) { note('count', { page, status: r.status, body: r.text.slice(0, 200) }); break; }
+      const items = listOf(r.json);
+      const fresh = items.filter(x => !all.some(y => y.id === x.id));
+      all.push(...fresh);
+      if (!fresh.length || items.length < 50) break;
+    }
+    if (all.length) note('count', { atFourthwall: all.length, knownHere: known.size,
+      unknown: all.filter(x => !known.has(x.id)).map(x => ({ id: x.id, name: x.name, state: x.state && (x.state.type || x.state) })).slice(0, 20) });
+  } catch (e) { note('count', { error: String(e.message || e) }); }
+
   // 3. Fill in size -> variant id for every shirt that lacks it.
   for (const key of Object.keys(state)) {
     if (key.startsWith('_')) continue;

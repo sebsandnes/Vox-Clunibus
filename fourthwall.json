@@ -561,58 +561,6 @@
         3,
         4
       ]
-    },
-    {
-      "key": "tap_a_back",
-      "name": "I'd Tap That (A, back)",
-      "design": "designs/tap_a.png",
-      "price": 24.99,
-      "description": "One half of a matching pair with shirt B. Printed on the back.",
-      "region": "back",
-      "trial": true,
-      "photos": [
-        0,
-        1
-      ]
-    },
-    {
-      "key": "tap_b_back",
-      "name": "I'm That (B, back)",
-      "design": "designs/tap_b.png",
-      "price": 25.0,
-      "description": "The other half of the pair with shirt A. Printed on the back.",
-      "region": "back",
-      "trial": true,
-      "photos": [
-        0,
-        1
-      ]
-    },
-    {
-      "key": "eat_a_back",
-      "name": "I Love Eating Out (A, back)",
-      "design": "designs/eat_a.png",
-      "price": 24.99,
-      "description": "One half of a matching pair with shirt B. Printed on the back.",
-      "region": "back",
-      "trial": true,
-      "photos": [
-        0,
-        1
-      ]
-    },
-    {
-      "key": "eat_b_back",
-      "name": "I'm Out (B, back)",
-      "design": "designs/eat_b.png",
-      "price": 25.0,
-      "description": "The other half of the pair with shirt A. Printed on the back.",
-      "region": "back",
-      "trial": true,
-      "photos": [
-        0,
-        1
-      ]
     }
   ],
   "placement": "FULL_REGION",
@@ -622,5 +570,10 @@
     1,
     4,
     6
+  ],
+  "retire": [
+    "tap_a_back",
+    "tap_b_back",
+    "eat_a_back"
   ]
 }

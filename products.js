@@ -488,6 +488,158 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
+    id: "par_better_a", hidden: true,
+    pair: "par_better_b",
+    name: "I've Had Better",
+    pairName: "I've had better",
+    pairBlurb: "One of you has high standards. The other one happens to be called Better.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
+    image: "images/fw/better_a-0.webp",
+    images: ["images/fw/better_a-0.webp", "images/fw/better_a-m1.webp", "images/fw/better_a-m2.webp"],
+    variants: {
+      White: { S: "5725de80-d358-4bd5-8f7f-8db88304da55", M: "ff1abff7-bb13-4f35-a07f-eb63740737cd", L: "260c69cd-2918-47d2-a9f5-28c574edd9e3", XL: "53d57896-c47c-447e-8e88-400c3e58dc52", "2XL": "21d1857a-5448-4f36-a932-a1a51b62c6e1", "3XL": "38b06552-02c6-4757-8e0a-2c60e043206d" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_better_b", hidden: true,
+    pair: "par_better_a",
+    name: "I'm Better",
+    description: "The other half of the pair. Stand next to the person wearing shirt A.",
+    price: 25.00,
+    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
+    image: "images/fw/better_b-0.webp",
+    images: ["images/fw/better_b-0.webp", "images/fw/better_b-m1.webp", "images/fw/better_b-m2.webp"],
+    variants: {
+      White: { S: "11646fdd-d7ae-4838-ad5b-37cf4ea439c6", M: "70be6e61-531c-4cf3-a59f-0c244311f8db", L: "224cb8fb-e4df-4521-8fe3-e4c700a0010a", XL: "7766ef95-4667-41d0-b7f4-b7f9d897c0d3", "2XL": "dd9bf02e-4ed8-4e7e-ac0a-8ed208c4176d", "3XL": "757ba973-4f99-472b-a7e2-63f6382eb98a" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_goals_a", hidden: true,
+    pair: "par_goals_b",
+    name: "I Smash Goals",
+    pairName: "I smash goals",
+    pairBlurb: "One of you is having a great season. The other one happens to be called Goals.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
+    image: "images/fw/goals_a-0.webp",
+    images: ["images/fw/goals_a-0.webp", "images/fw/goals_a-m1.webp", "images/fw/goals_a-m2.webp"],
+    variants: {
+      White: { S: "e6eba1b6-6aa3-4354-866d-809f9b1b916a", M: "5182a8a1-b208-458e-a708-c170e024b8c1", L: "852ba277-d3f0-4d21-aabe-061576a80f93", XL: "2a4cd656-8d4f-4256-9502-383c53c312b4", "2XL": "f522b334-120a-4c55-b170-d9cfc9ba5495", "3XL": "1549d965-d0e2-4d6c-94c4-a01b8163618d" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_goals_b", hidden: true,
+    pair: "par_goals_a",
+    name: "I'm Goals",
+    description: "The other half of the pair. Stand next to the person wearing shirt A.",
+    price: 25.00,
+    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
+    image: "images/fw/goals_b-0.webp",
+    images: ["images/fw/goals_b-0.webp", "images/fw/goals_b-m1.webp", "images/fw/goals_b-m2.webp"],
+    variants: {
+      White: { S: "0e965517-a231-41b7-b789-90d065f91575", M: "10acc936-721d-43f7-90a3-e43bfdfd56ea", L: "d8da342b-a748-4907-a2d1-0389251219e4", XL: "f73756e7-3ac5-474d-9306-06cac88dbff6", "2XL": "955668a7-d6db-4393-918b-81dd708553a6", "3XL": "6b6181c6-0f62-4bc0-aea7-01b28b4ab9f9" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_bubbles_a", hidden: true,
+    pair: "par_bubbles_b",
+    name: "I Blow Bubbles",
+    pairName: "I blow bubbles",
+    pairBlurb: "One of you has a simple hobby. The other one happens to be called Bubbles.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
+    image: "images/fw/bubbles_a-0.webp",
+    images: ["images/fw/bubbles_a-0.webp", "images/fw/bubbles_a-m1.webp", "images/fw/bubbles_a-m2.webp"],
+    variants: {
+      White: { S: "c80e8868-62a3-409a-b0fb-994221e81bc6", M: "add28ae3-a19b-41b9-a615-aa32c0d9a81b", L: "6793f853-a935-4c5a-b428-4a7cb60f2150", XL: "956573ec-e646-4dce-8da0-b6c9a88ad654", "2XL": "6254af99-3afc-4599-9718-a42c55fbb5e4", "3XL": "fda61ae1-9dba-424d-a1c9-a420345624cb" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_bubbles_b", hidden: true,
+    pair: "par_bubbles_a",
+    name: "I'm Bubbles",
+    description: "The other half of the pair. Stand next to the person wearing shirt A.",
+    price: 25.00,
+    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
+    image: "images/fw/bubbles_b-0.webp",
+    images: ["images/fw/bubbles_b-0.webp", "images/fw/bubbles_b-m1.webp", "images/fw/bubbles_b-m2.webp"],
+    variants: {
+      White: { S: "5c219e59-2e75-440c-9c4b-5a259a099e56", M: "6601f1d1-f757-4b58-b2d1-16f699d76a0e", L: "9d6d3b4f-d2e2-4ec8-98df-3ecf4c7bf8fd", XL: "cbe313fa-f5b4-4a31-925b-f934d34f8796", "2XL": "24e404c0-56d2-48f6-9032-6c994829d79f", "3XL": "cb4fd19e-bb25-48c5-803b-8095f4e2a80c" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_shotgun_a", hidden: true,
+    pair: "par_shotgun_b",
+    name: "I Ride Shotgun",
+    pairName: "I ride shotgun",
+    pairBlurb: "One of you always calls the front seat. The other one happens to be called Shotgun.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
+    image: "images/fw/shotgun_a-0.webp",
+    images: ["images/fw/shotgun_a-0.webp", "images/fw/shotgun_a-m1.webp", "images/fw/shotgun_a-m2.webp"],
+    variants: {
+      White: { S: "77074b80-4742-4bae-b4c5-0a435803b415", M: "ff21f6a4-1230-4ae7-98af-3159bbdc2da3", L: "dc46d553-fe87-4dfc-9d38-5939a20a5981", XL: "7a4ef0e8-7bb2-4f20-81c7-622acc6bad69", "2XL": "1cbe4b57-7bbb-42d5-9ae6-8d91920f9e9d", "3XL": "b806ee54-1e85-40da-acc1-3ac11a1ea5bb" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_shotgun_b", hidden: true,
+    pair: "par_shotgun_a",
+    name: "I'm Shotgun",
+    description: "The other half of the pair. Stand next to the person wearing shirt A.",
+    price: 25.00,
+    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
+    image: "images/fw/shotgun_b-0.webp",
+    images: ["images/fw/shotgun_b-0.webp", "images/fw/shotgun_b-m1.webp", "images/fw/shotgun_b-m2.webp"],
+    variants: {
+      White: { S: "acea204d-6fcd-4358-a510-c991a6b68af2", M: "0ec9c777-e7ae-4321-9b35-4d7001ec8f18", L: "e3bf04b7-92ee-4be1-bd13-2f93730e6502", XL: "b541e0e9-fd76-4989-a8b3-f90ef1e8f89f", "2XL": "e90999db-c9dd-4d58-bdd1-c5ab8ebbedf7", "3XL": "29731073-4b65-4ea4-b8b2-d3a5e8f332af" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_sol_a", hidden: true,
+    pair: "par_sol_b",
+    name: "Jeg slikker sol",
+    pairName: "Jeg slikker sol",
+    lang: "nb",
+    pairBlurb: "Den ene liker seg best i solveggen. Den andre heter tilfeldigvis Sol.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 24.99,
+    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
+    image: "images/fw/sol_a-0.webp",
+    images: ["images/fw/sol_a-0.webp", "images/fw/sol_a-m1.webp", "images/fw/sol_a-m2.webp"],
+    variants: {
+      White: { S: "3bde137f-7e0f-4c35-92b9-fa1c3aaba4dc", M: "2e7fe79a-fb5a-4aab-a62c-3af3e9cba457", L: "3cf18fe1-8b93-4ff4-9d84-b73435ba32e7", XL: "fad18a75-e427-48d8-a153-989a0bc79d86", "2XL": "21d66001-a926-420f-b1ee-d00305498af7", "3XL": "ffd15416-bd99-42d2-b5a8-e8861f9d2f1a" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_sol_b", hidden: true,
+    pair: "par_sol_a",
+    name: "Jeg er Sol",
+    lang: "nb",
+    description: "The other half of the pair. Stand next to the person wearing shirt A.",
+    price: 25.00,
+    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
+    image: "images/fw/sol_b-0.webp",
+    images: ["images/fw/sol_b-0.webp", "images/fw/sol_b-m1.webp", "images/fw/sol_b-m2.webp"],
+    variants: {
+      White: { S: "c621a85e-f0fe-48a8-bf41-86bf2a8bf882", M: "0ddd517d-736d-4f1b-bf63-2f942a8fca36", L: "0c0ad4ef-4f70-4093-905a-5e1174a24388", XL: "c5a98c98-0b10-44a1-8715-d63526c57d53", "2XL": "e851bd41-6509-4168-89ee-6f3f7aa4279a", "3XL": "0a22fe92-82ce-4dbd-a6e0-c653395fc1dd" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
     id: "par_bedok_a",
     lang: "nb",
     name: "Jeg strøk i Bedøk",

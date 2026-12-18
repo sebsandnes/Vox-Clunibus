@@ -4,7 +4,7 @@
 // t('English text') gives the Norwegian text when there is one.
 const NB = {
   // menu, strip, footer
-  'See all pairs': 'Se alle par',
+  'See all pairs': 'Se alle par', 'Open your bag': 'Åpne handlekurven', 'Pictures': 'Bilder',
   'Pairs': 'Par', 'Singles': 'Enkeltskjorter', 'FAQ': 'Spørsmål', 'Contact': 'Kontakt',
   'Buy any two shirts': 'Kjøp to skjorter', 'and shipping is free': 'og frakten er gratis',
   'Shop': 'Butikk', 'Size guide': 'Størrelsesguide', 'Help': 'Hjelp', 'Returns': 'Retur',

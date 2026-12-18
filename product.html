@@ -9,7 +9,7 @@
   <title>Product — Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261218b" />
+  <link rel="stylesheet" href="style.css?v=20261218c" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -94,13 +94,6 @@
       gap: 10px;
       margin-bottom: 24px;
     }
-    .product-page-price .price-sale { font-size: 22px; font-weight: 700; color: #c0392b; }
-    .product-page-price .price-original { font-size: 16px; color: var(--gray); text-decoration: line-through; }
-    .product-page-price .price-badge {
-      background: #c0392b; color: white;
-      font-size: 10px; font-weight: 700;
-      letter-spacing: 1.5px; padding: 3px 8px;
-    }
     .product-page-desc {
       font-size: 15px;
       color: var(--gray);
@@ -147,8 +140,8 @@
     .buy-facts li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 10px; height: 5px; border-left: 2px solid var(--black); border-bottom: 2px solid var(--black); transform: rotate(-45deg); }
     .buy-facts a { text-decoration: underline; }
     .gallery-main { background: var(--tile); }
-    .gallery-main img, .gallery-thumb img, .pair-box-head img { mix-blend-mode: multiply; }
-    .gallery-thumb, .pair-box-head .pair-thumb { background: var(--tile); }
+    .gallery-main img, .gallery-thumb img { mix-blend-mode: multiply; }
+    .gallery-thumb { background: var(--tile); }
     .sticky-buy { display: none; }
     .more-all { text-align: center; margin-top: 28px; }
     .product-foot { position: relative; background: var(--white); }
@@ -162,20 +155,9 @@
       .sticky-buy button { background: var(--black); color: var(--white); border: none; font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 14px 18px; cursor: pointer; white-space: nowrap; }
     }
     .pair-box { margin-top: 28px; padding: 20px; background: white; border: 1px solid var(--border); }
-    .pair-box-head { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
-    .pair-box-head .pair-thumb { display: block; width: 84px; height: 84px; flex-shrink: 0; border: 1px solid var(--border); }
-    .pair-box-head img { width: 84px; height: 84px; object-fit: cover; }
-    .pair-box-head strong { display: block; font-family: var(--font-display); font-size: 15px; margin-bottom: 4px; }
-    .pair-box-head span { font-size: 13px; color: var(--gray); }
     .pair-sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .pair-sizes .size-btn { padding: 10px 18px; font-size: 13px; }
     .pair-box .product-page-add { margin-top: 0; }
-    .product-page-note {
-      font-size: 12px;
-      color: var(--gray);
-      text-align: center;
-      margin-bottom: 40px;
-    }
     .product-page-details {
       border-top: 1px solid var(--border);
       padding-top: 32px;
@@ -251,12 +233,7 @@
     .product-page-add { background: var(--accent); border: 2px solid var(--black); box-shadow: 5px 5px 0 var(--black); font-size: 17px; letter-spacing: 0; text-transform: none; margin-bottom: 18px; transition: transform 0.12s, box-shadow 0.12s; }
     .product-page-add:hover { background: var(--accent); transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--black); }
     .pair-box { border: 2px solid var(--black); background: var(--white); padding: 18px; }
-    .pair-box-head strong { font-size: 24px; font-stretch: 80%; font-weight: 800; letter-spacing: -0.02em; }
-    .pair-box-head span { font-size: 15px; color: #333; }
-    .pair-box-head .pair-thumb { border: 0; }
     .pair-box .product-page-add { margin-bottom: 4px; }
-    .product-page-add.is-second { background: var(--white); color: var(--black); box-shadow: none; margin-top: 16px; font-size: 15px; padding-top: 12px; padding-bottom: 12px; }
-    .product-page-add.is-second:hover { background: var(--tile); transform: none; box-shadow: none; }
     .pair-box { margin-top: 6px; }
     .buy-facts { border-top: 2px solid var(--black); }
     .buy-facts li { font-size: 15px; color: #222; }
@@ -387,10 +364,10 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20261218b"></script>
-  <script src="i18n.js?v=20261218b"></script>
-  <script src="cart.js?v=20261218b"></script>
-  <script src="products.js?v=20261218b"></script>
+  <script src="pricing.js?v=20261218c"></script>
+  <script src="i18n.js?v=20261218c"></script>
+  <script src="cart.js?v=20261218c"></script>
+  <script src="products.js?v=20261218c"></script>
   <script>
     let activeImg = 0;
 
@@ -546,7 +523,7 @@
       document.getElementById('productPage').innerHTML = `
         <div class="product-page-gallery">
           <div class="gallery-wrap">
-            <div class="gallery-main" id="slides">${mainImgs}</div>
+            <div class="gallery-main" id="slides" tabindex="0" role="group" aria-label="${tr('Pictures')}">${mainImgs}</div>
             ${images.length > 1 ? `<button class="gal-arrow gal-prev" onclick="stepImage(-1)" aria-label="${tr('Previous picture')}">&#8249;</button>
             <button class="gal-arrow gal-next" onclick="stepImage(1)" aria-label="${tr('Next picture')}">&#8250;</button>
             <span class="gal-count" id="galCount">1 / ${images.length}</span>` : ''}
@@ -734,6 +711,6 @@
       updateBadge();
     });
   </script>
-  <script src="cookie-banner.js?v=20261218b"></script>
+  <script src="cookie-banner.js?v=20261218c"></script>
 </body>
 </html>

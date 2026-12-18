@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
       - name: Install the test tool
-        run: npm install --no-save playwright@1
+        run: npm install --no-save playwright@1 axe-core
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
       - name: Walk through the shop as a customer

@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://www.voxclunibus.com/withdrawal-form.html" />
   <title>Right of Withdrawal — Voxclunibus</title>
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261218b" />
+  <link rel="stylesheet" href="style.css?v=20261218c" />
   <style>
     .withdrawal-form {
       max-width: 640px;
@@ -129,27 +129,27 @@
     <p data-nb="<strong>Til:</strong> Fourthwall, Inc. (selger), 2041 East St. Suite 1090, Concord, California 94520, USA, withdrawal@fourthwall.com. Kopi til Voxclunibus, support@voxclunibus.com"><strong>To:</strong> Fourthwall, Inc. (the seller), 2041 East St. Suite 1090, Concord, California 94520, USA, withdrawal@fourthwall.com. Copy to Voxclunibus, support@voxclunibus.com</p>
 
     <div class="form-group">
-      <label data-nb="Fullt navn">Your full name</label>
+      <label for="wf-name" data-nb="Fullt navn">Your full name</label>
       <input type="text" id="wf-name" placeholder="Full name" data-nb-placeholder="Fullt navn" />
     </div>
     <div class="form-group">
-      <label data-nb="E-postadresse">Your email address</label>
+      <label for="wf-email" data-nb="E-postadresse">Your email address</label>
       <input type="email" id="wf-email" placeholder="email@example.com" data-nb-placeholder="epost@eksempel.no" />
     </div>
     <div class="form-group">
-      <label data-nb="Ordrenummer">Order number</label>
+      <label for="wf-order" data-nb="Ordrenummer">Order number</label>
       <input type="text" id="wf-order" placeholder="From your order confirmation email" data-nb-placeholder="Står i ordrebekreftelsen på e-post" />
     </div>
     <div class="form-group">
-      <label data-nb="Vare(r) som returneres">Product(s) to return</label>
+      <label for="wf-product" data-nb="Vare(r) som returneres">Product(s) to return</label>
       <input type="text" id="wf-product" placeholder="e.g. I'm Money, size M" data-nb-placeholder="f.eks. I'm Money, størrelse M" />
     </div>
     <div class="form-group">
-      <label data-nb="Dato bestillingen ble mottatt">Date order was received</label>
+      <label for="wf-date" data-nb="Dato bestillingen ble mottatt">Date order was received</label>
       <input type="date" id="wf-date" />
     </div>
     <div class="form-group">
-      <label data-nb="Årsak (valgfritt)">Reason (optional)</label>
+      <label for="wf-reason" data-nb="Årsak (valgfritt)">Reason (optional)</label>
       <textarea id="wf-reason" placeholder="You are not required to give a reason." data-nb-placeholder="Du trenger ikke oppgi noen grunn."></textarea>
     </div>
 
@@ -173,8 +173,8 @@
     </div>
   </footer>
 
-  <script src="pricing.js?v=20261218b"></script>
-  <script src="i18n.js?v=20261218b"></script>
+  <script src="pricing.js?v=20261218c"></script>
+  <script src="i18n.js?v=20261218c"></script>
   <script>
     function submitWithdrawal() {
       const name = document.getElementById('wf-name').value.trim();

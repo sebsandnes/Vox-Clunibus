@@ -66,6 +66,8 @@ function updateBadge() {
   syncCart();
   const total = cart.reduce((s, i) => s + i.qty, 0);
   document.getElementById('cartCount').textContent = total;
+  const btn = document.querySelector('.cart-btn');
+  if (btn) btn.setAttribute('aria-label', tr('Open your bag') + ', ' + total);
 }
 
 function getCartTotal() {

@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-18T01:04:48.170Z",
+  "ranAt": "2026-12-18T06:54:43.301Z",
   "steps": [
     {
       "step": "templates",
@@ -155,14 +155,16 @@
       "reason": "already created"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "nailed_a",
-      "reason": "already created"
+      "productId": "d6d68902-b01b-4fb6-ac0a-e5b9d6971661",
+      "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "nailed_b",
-      "reason": "already created"
+      "productId": "9044572c-54c3-43ee-aa10-a10afc709e9f",
+      "placement": "FULL_REGION"
     },
     {
       "step": "skip",
@@ -235,14 +237,60 @@
       "reason": "already created"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "jealous",
-      "reason": "already created"
+      "productId": "d256bd78-e777-4c10-8bce-ed82c407878d",
+      "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "sixfoot",
-      "reason": "already created"
+      "productId": "011e632c-c77e-4195-8a2b-ad9c525cf715",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "photos",
+      "key": "nailed_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "nailed_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "jealous",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "sixfoot",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "archive",
+      "productId": "6810eacf-2454-4ff6-836c-4eae8a115689",
+      "status": 204
+    },
+    {
+      "step": "archive",
+      "productId": "7238933e-aec8-4136-8ac5-a255ae98f039",
+      "status": 204
+    },
+    {
+      "step": "archive",
+      "productId": "69627c11-8aef-4b02-be8f-ed14321c720d",
+      "status": 204
+    },
+    {
+      "step": "archive",
+      "productId": "849e7055-60f5-4077-8612-2e554e77fd23",
+      "status": 204
     }
   ]
 }

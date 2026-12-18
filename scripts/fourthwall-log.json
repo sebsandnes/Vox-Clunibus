@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-18T06:54:43.301Z",
+  "ranAt": "2026-12-18T09:05:13.978Z",
   "steps": [
     {
       "step": "templates",
-      "total": 692,
+      "total": 690,
       "matches": [
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
@@ -155,16 +155,14 @@
       "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "nailed_a",
-      "productId": "d6d68902-b01b-4fb6-ac0a-e5b9d6971661",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "nailed_b",
-      "productId": "9044572c-54c3-43ee-aa10-a10afc709e9f",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
       "step": "skip",
@@ -237,60 +235,176 @@
       "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "jealous",
-      "productId": "d256bd78-e777-4c10-8bce-ed82c407878d",
+      "reason": "already created"
+    },
+    {
+      "step": "skip",
+      "key": "sixfoot",
+      "reason": "already created"
+    },
+    {
+      "step": "created",
+      "key": "better_a",
+      "productId": "fc87f2e5-e80c-426a-9f80-1f77c3ef6d3c",
       "placement": "FULL_REGION"
     },
     {
       "step": "created",
-      "key": "sixfoot",
-      "productId": "011e632c-c77e-4195-8a2b-ad9c525cf715",
+      "key": "better_b",
+      "productId": "7250d633-d290-4331-9c8b-199a8aab840a",
       "placement": "FULL_REGION"
     },
     {
+      "step": "created",
+      "key": "goals_a",
+      "productId": "57ff282c-af7d-41bb-9e51-a33b8b39b143",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "goals_b",
+      "productId": "e1900fb4-f9ba-4cf0-ae50-8cda88b83c81",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "bubbles_a",
+      "productId": "de07b9c3-7dc8-47c0-baad-3d54a27393bd",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "bubbles_b",
+      "productId": "af752562-8576-466d-bf27-0efdbb78d02f",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "shotgun_a",
+      "productId": "26071997-9953-46d0-b66a-e5499c84e3fe",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "shotgun_b",
+      "productId": "642c1544-355a-45cd-b231-08bfa6ccbeb2",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "sol_a",
+      "productId": "4c98c154-0196-4706-a731-30f2e4a88f22",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "sol_b",
+      "productId": "40dc77c5-0c14-4c13-822a-e5afe53442a9",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "tap_a_back",
+      "productId": "35d859a4-5b54-4c53-ae0b-1c70227e36ad",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "tap_b_back",
+      "productId": "f69e8802-dfdf-4811-b2b2-b69d55729efd",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "eat_a_back",
+      "productId": "f888d82a-deb4-4be9-84ac-92f721fc883d",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "create",
+      "key": "eat_b_back",
+      "status": 403,
+      "body": "{\"code\":\"SAAS_OPERATION_NOT_ALLOWED_ERROR\",\"operation\":\"CREATE_OFFER\",\"shopId\":\"sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b\",\"planUpgradeable\":true,\"title\":\"You've reached your offer limit.\",\"status\":403}"
+    },
+    {
       "step": "photos",
-      "key": "nailed_a",
+      "key": "better_a",
       "ok": true,
       "available": 14
     },
     {
       "step": "photos",
-      "key": "nailed_b",
+      "key": "better_b",
       "ok": true,
       "available": 14
     },
     {
       "step": "photos",
-      "key": "jealous",
+      "key": "goals_a",
       "ok": true,
       "available": 14
     },
     {
       "step": "photos",
-      "key": "sixfoot",
+      "key": "goals_b",
       "ok": true,
       "available": 14
     },
     {
-      "step": "archive",
-      "productId": "6810eacf-2454-4ff6-836c-4eae8a115689",
-      "status": 204
+      "step": "photos",
+      "key": "bubbles_a",
+      "ok": true,
+      "available": 14
     },
     {
-      "step": "archive",
-      "productId": "7238933e-aec8-4136-8ac5-a255ae98f039",
-      "status": 204
+      "step": "photos",
+      "key": "bubbles_b",
+      "ok": true,
+      "available": 14
     },
     {
-      "step": "archive",
-      "productId": "69627c11-8aef-4b02-be8f-ed14321c720d",
-      "status": 204
+      "step": "photos",
+      "key": "shotgun_a",
+      "ok": true,
+      "available": 14
     },
     {
-      "step": "archive",
-      "productId": "849e7055-60f5-4077-8612-2e554e77fd23",
-      "status": 204
+      "step": "photos",
+      "key": "shotgun_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "sol_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "sol_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "tap_a_back",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "tap_b_back",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "eat_a_back",
+      "ok": true,
+      "available": 14
     }
   ]
 }

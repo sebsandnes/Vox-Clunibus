@@ -9,6 +9,15 @@
   "currency": "USD"
  },
  {
+  "id": "pro_oEH9q7C-T2uYRwekI8XCSg",
+  "name": "AS Colour Unisex Premium Relaxed Hoodie",
+  "brand": "AS Colour",
+  "category": "Apparel/Hoodies",
+  "method": "DTG",
+  "base": 38.46,
+  "currency": "USD"
+ },
+ {
   "id": "pro_2-YGyY4UT8G5_I6-9hsELw",
   "name": "Otto Foam Trucker Hat",
   "brand": "Otto Cap",
@@ -33,6 +42,15 @@
   "category": "Apparel/Hoodies",
   "method": "EMBROIDERY",
   "base": 33.49,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_HFDBXZyxRou7uyx6B-wWAA",
+  "name": "AS Colour Unisex Premium Relaxed Hoodie",
+  "brand": "AS Colour",
+  "category": "Apparel/Hoodies",
+  "method": "EMBROIDERY",
+  "base": 41.24,
   "currency": "USD"
  },
  {
@@ -204,24 +222,6 @@
   "category": "Apparel/T-Shirts",
   "method": "DTG",
   "base": 15.4,
-  "currency": "USD"
- },
- {
-  "id": "pro_ee42b007a1954c96b9",
-  "name": "Rabbit Skins Toddler Jersey T-Shirt",
-  "brand": "Rabbit Skins",
-  "category": "Apparel/Kids Clothing",
-  "method": "DTG",
-  "base": 10.5,
-  "currency": "USD"
- },
- {
-  "id": "pro_tC5lJsKHR_qTF1VlrNpsoQ",
-  "name": "Sherpa Vacuum Tumbler & Insulator",
-  "brand": "Spoke",
-  "category": "Drinkware/Tumblers",
-  "method": "UV",
-  "base": 18.95,
   "currency": "USD"
  },
  {
@@ -1476,15 +1476,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_bb51620c46724d1598",
-  "name": "Gildan Classic Crewneck Sweatshirt",
-  "brand": "Gildan",
-  "category": "Apparel/Sweatshirts",
-  "method": "EMBROIDERY",
-  "base": 20.39,
-  "currency": "USD"
- },
- {
   "id": "pro_EIphwG2STWyVtuJmv2be_Q",
   "name": "Hardcover Journal - Ruled Lines",
   "brand": "Spoke",
@@ -1518,15 +1509,6 @@
   "category": "Apparel/Sweatshirts",
   "method": "DTFX",
   "base": 38.95,
-  "currency": "USD"
- },
- {
-  "id": "pro_14kNy0EJQkqopY-Z9Pm41A",
-  "name": "Gildan Classic Crewneck Sweatshirt",
-  "brand": "Gildan",
-  "category": "Apparel/Sweatshirts",
-  "method": "DTG",
-  "base": 18.79,
   "currency": "USD"
  },
  {
@@ -1584,15 +1566,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_oEH9q7C-T2uYRwekI8XCSg",
-  "name": "AS Colour Unisex Premium Relaxed Hoodie",
-  "brand": "AS Colour",
-  "category": "Apparel/Hoodies",
-  "method": "DTG",
-  "base": 38.46,
-  "currency": "USD"
- },
- {
   "id": "pro_SJmfUn0YSOOwCATTBEoQKw",
   "name": "Hardcover Bound Notebook | JournalBook®",
   "brand": "Spoke",
@@ -1617,15 +1590,6 @@
   "category": "Apparel/Sweatshirts",
   "method": "EMBROIDERY",
   "base": 50.7,
-  "currency": "USD"
- },
- {
-  "id": "pro_HFDBXZyxRou7uyx6B-wWAA",
-  "name": "AS Colour Unisex Premium Relaxed Hoodie",
-  "brand": "AS Colour",
-  "category": "Apparel/Hoodies",
-  "method": "EMBROIDERY",
-  "base": 41.24,
   "currency": "USD"
  },
  {
@@ -1854,6 +1818,15 @@
   "currency": "USD"
  },
  {
+  "id": "pro_bb51620c46724d1598",
+  "name": "Gildan Classic Crewneck Sweatshirt",
+  "brand": "Gildan",
+  "category": "Apparel/Sweatshirts",
+  "method": "EMBROIDERY",
+  "base": 20.39,
+  "currency": "USD"
+ },
+ {
   "id": "pro_8651c9165922482da0",
   "name": "Tultex Fine Jersey Raglan Tee",
   "brand": "Tultex",
@@ -1896,6 +1869,15 @@
   "category": "Apparel/Hoodies",
   "method": "DTG",
   "base": 24.43,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_14kNy0EJQkqopY-Z9Pm41A",
+  "name": "Gildan Classic Crewneck Sweatshirt",
+  "brand": "Gildan",
+  "category": "Apparel/Sweatshirts",
+  "method": "DTG",
+  "base": 18.79,
   "currency": "USD"
  },
  {
@@ -3618,21 +3600,21 @@
   "currency": "USD"
  },
  {
-  "id": "pro_0b1e46cc9bb141569b",
-  "name": "SOL'S Stellar Kids Eco Hoodie",
-  "brand": "SOL'S",
-  "category": "Apparel/Kids Clothing",
-  "method": "DTG",
-  "base": 29.5,
-  "currency": "USD"
- },
- {
   "id": "pro_oj4ARjXxT8u9BOBznfLeTA",
   "name": "Stanley/Stella Women's Organic Ribbed Neck T-Shirt",
   "brand": "Stanley/Stella",
   "category": "Apparel/T-Shirts",
   "method": "EMBROIDERY",
   "base": 17.64,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_0b1e46cc9bb141569b",
+  "name": "SOL'S Stellar Kids Eco Hoodie",
+  "brand": "SOL'S",
+  "category": "Apparel/Kids Clothing",
+  "method": "DTG",
+  "base": 29.5,
   "currency": "USD"
  },
  {

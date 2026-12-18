@@ -1007,5 +1007,506 @@
       3,
       4
     ]
+  },
+  "better_a": {
+    "design": "designs/better_a.png",
+    "productId": "fc87f2e5-e80c-426a-9f80-1f77c3ef6d3c",
+    "name": "I've Had Better (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/10be5535-d0cc-4342-be50-95a5ed0c379b.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/7ab915ec-a06c-4c72-ba6a-f658c6bb3628.webp"
+    ],
+    "variants": {
+      "S": "5725de80-d358-4bd5-8f7f-8db88304da55",
+      "M": "ff1abff7-bb13-4f35-a07f-eb63740737cd",
+      "L": "260c69cd-2918-47d2-a9f5-28c574edd9e3",
+      "XL": "53d57896-c47c-447e-8e88-400c3e58dc52",
+      "2XL": "21d1857a-5448-4f36-a932-a1a51b62c6e1",
+      "3XL": "38b06552-02c6-4757-8e0a-2c60e043206d",
+      "4XL": "43893488-4ed1-4eba-b42a-97704ddefe99",
+      "5XL": "aba519bf-277d-4e0e-aedc-ad4c686bfcd2"
+    },
+    "prices": {
+      "S": 24.99,
+      "M": 24.99,
+      "L": 24.99,
+      "XL": 24.99,
+      "2XL": 26.99,
+      "3XL": 28.99,
+      "4XL": 30.99,
+      "5XL": 32.99
+    },
+    "slug": "ive-had-better-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "better_b": {
+    "design": "designs/better_b.png",
+    "productId": "7250d633-d290-4331-9c8b-199a8aab840a",
+    "name": "I'm Better (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/b1492680-5cd9-45cd-9a4c-32dd51a3db2e.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/6516d90b-5bde-488e-995e-a2e532462eac.webp"
+    ],
+    "variants": {
+      "S": "11646fdd-d7ae-4838-ad5b-37cf4ea439c6",
+      "M": "70be6e61-531c-4cf3-a59f-0c244311f8db",
+      "L": "224cb8fb-e4df-4521-8fe3-e4c700a0010a",
+      "XL": "7766ef95-4667-41d0-b7f4-b7f9d897c0d3",
+      "2XL": "dd9bf02e-4ed8-4e7e-ac0a-8ed208c4176d",
+      "3XL": "757ba973-4f99-472b-a7e2-63f6382eb98a",
+      "4XL": "d55c3318-93f2-4e0d-9824-c2cff7c120dd",
+      "5XL": "dbf94d82-7379-4573-a281-266b655d8d21"
+    },
+    "prices": {
+      "S": 25,
+      "M": 25,
+      "L": 25,
+      "XL": 25,
+      "2XL": 27,
+      "3XL": 29,
+      "4XL": 31,
+      "5XL": 33
+    },
+    "slug": "im-better-b",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "goals_a": {
+    "design": "designs/goals_a.png",
+    "productId": "57ff282c-af7d-41bb-9e51-a33b8b39b143",
+    "name": "I Smash Goals (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/37ced5cb-8b94-46f7-9a73-fb01315347a3.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/3e2e3134-95b9-40cb-8754-584cbb99d15c.webp"
+    ],
+    "variants": {
+      "S": "e6eba1b6-6aa3-4354-866d-809f9b1b916a",
+      "M": "5182a8a1-b208-458e-a708-c170e024b8c1",
+      "L": "852ba277-d3f0-4d21-aabe-061576a80f93",
+      "XL": "2a4cd656-8d4f-4256-9502-383c53c312b4",
+      "2XL": "f522b334-120a-4c55-b170-d9cfc9ba5495",
+      "3XL": "1549d965-d0e2-4d6c-94c4-a01b8163618d",
+      "4XL": "60ebfe1a-bd3f-4ce7-a134-6f6e448900a2",
+      "5XL": "9dadfe10-437f-4560-ba35-86fd37b745da"
+    },
+    "prices": {
+      "S": 24.99,
+      "M": 24.99,
+      "L": 24.99,
+      "XL": 24.99,
+      "2XL": 26.99,
+      "3XL": 28.99,
+      "4XL": 30.99,
+      "5XL": 32.99
+    },
+    "slug": "i-smash-goals-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "goals_b": {
+    "design": "designs/goals_b.png",
+    "productId": "e1900fb4-f9ba-4cf0-ae50-8cda88b83c81",
+    "name": "I'm Goals (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/75c81c78-4bee-4458-918c-0a7a4ddce07f.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/d20f354d-4e40-4f33-899d-c4c463a98ad9.webp"
+    ],
+    "variants": {
+      "S": "0e965517-a231-41b7-b789-90d065f91575",
+      "M": "10acc936-721d-43f7-90a3-e43bfdfd56ea",
+      "L": "d8da342b-a748-4907-a2d1-0389251219e4",
+      "XL": "f73756e7-3ac5-474d-9306-06cac88dbff6",
+      "2XL": "955668a7-d6db-4393-918b-81dd708553a6",
+      "3XL": "6b6181c6-0f62-4bc0-aea7-01b28b4ab9f9",
+      "4XL": "c91739c6-fd66-4068-be78-f02ac522423c",
+      "5XL": "4707a17e-17cf-48d2-b23d-9cf04e749c1d"
+    },
+    "prices": {
+      "S": 25,
+      "M": 25,
+      "L": 25,
+      "XL": 25,
+      "2XL": 27,
+      "3XL": 29,
+      "4XL": 31,
+      "5XL": 33
+    },
+    "slug": "im-goals-b",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "bubbles_a": {
+    "design": "designs/bubbles_a.png",
+    "productId": "de07b9c3-7dc8-47c0-baad-3d54a27393bd",
+    "name": "I Blow Bubbles (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/59da56ae-3bb5-453d-8e61-66b46b8050d4.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/e493b9c5-7ec2-4ced-b692-86a706b7b0ba.webp"
+    ],
+    "variants": {
+      "S": "c80e8868-62a3-409a-b0fb-994221e81bc6",
+      "M": "add28ae3-a19b-41b9-a615-aa32c0d9a81b",
+      "L": "6793f853-a935-4c5a-b428-4a7cb60f2150",
+      "XL": "956573ec-e646-4dce-8da0-b6c9a88ad654",
+      "2XL": "6254af99-3afc-4599-9718-a42c55fbb5e4",
+      "3XL": "fda61ae1-9dba-424d-a1c9-a420345624cb",
+      "4XL": "b89cdad1-5d73-4436-8b9a-d145124a61c5",
+      "5XL": "941a90c7-d32d-46b5-a323-c0a755807013"
+    },
+    "prices": {
+      "S": 24.99,
+      "M": 24.99,
+      "L": 24.99,
+      "XL": 24.99,
+      "2XL": 26.99,
+      "3XL": 28.99,
+      "4XL": 30.99,
+      "5XL": 32.99
+    },
+    "slug": "i-blow-bubbles-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "bubbles_b": {
+    "design": "designs/bubbles_b.png",
+    "productId": "af752562-8576-466d-bf27-0efdbb78d02f",
+    "name": "I'm Bubbles (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/4b12fc2c-4303-4714-bd94-1db1ee6260fe.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/9cf7062c-ffd8-4bbd-8de7-4678d89b048a.webp"
+    ],
+    "variants": {
+      "S": "5c219e59-2e75-440c-9c4b-5a259a099e56",
+      "M": "6601f1d1-f757-4b58-b2d1-16f699d76a0e",
+      "L": "9d6d3b4f-d2e2-4ec8-98df-3ecf4c7bf8fd",
+      "XL": "cbe313fa-f5b4-4a31-925b-f934d34f8796",
+      "2XL": "24e404c0-56d2-48f6-9032-6c994829d79f",
+      "3XL": "cb4fd19e-bb25-48c5-803b-8095f4e2a80c",
+      "4XL": "e3b83d8f-1c0e-4451-9afc-afe0a9643aed",
+      "5XL": "79344d40-f150-4c3e-af15-6335677bb9a9"
+    },
+    "prices": {
+      "S": 25,
+      "M": 25,
+      "L": 25,
+      "XL": 25,
+      "2XL": 27,
+      "3XL": 29,
+      "4XL": 31,
+      "5XL": 33
+    },
+    "slug": "im-bubbles-b",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "shotgun_a": {
+    "design": "designs/shotgun_a.png",
+    "productId": "26071997-9953-46d0-b66a-e5499c84e3fe",
+    "name": "I Ride Shotgun (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/3b1fa442-f5b2-43d4-9734-a6fc24658476.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/11f834e7-54b1-46a4-8acd-2630ce896e40.webp"
+    ],
+    "variants": {
+      "S": "77074b80-4742-4bae-b4c5-0a435803b415",
+      "M": "ff21f6a4-1230-4ae7-98af-3159bbdc2da3",
+      "L": "dc46d553-fe87-4dfc-9d38-5939a20a5981",
+      "XL": "7a4ef0e8-7bb2-4f20-81c7-622acc6bad69",
+      "2XL": "1cbe4b57-7bbb-42d5-9ae6-8d91920f9e9d",
+      "3XL": "b806ee54-1e85-40da-acc1-3ac11a1ea5bb",
+      "4XL": "4a77076f-632f-4c46-81b0-18dff0ee70bb",
+      "5XL": "6fd2e491-9a37-4538-88be-0e1567d28485"
+    },
+    "prices": {
+      "S": 24.99,
+      "M": 24.99,
+      "L": 24.99,
+      "XL": 24.99,
+      "2XL": 26.99,
+      "3XL": 28.99,
+      "4XL": 30.99,
+      "5XL": 32.99
+    },
+    "slug": "i-ride-shotgun-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "shotgun_b": {
+    "design": "designs/shotgun_b.png",
+    "productId": "642c1544-355a-45cd-b231-08bfa6ccbeb2",
+    "name": "I'm Shotgun (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/18cd34d1-e560-49b8-94ec-8aad5f7ba9f4.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/ee670371-4bee-4633-95aa-8f4bcb786eb3.webp"
+    ],
+    "variants": {
+      "S": "acea204d-6fcd-4358-a510-c991a6b68af2",
+      "M": "0ec9c777-e7ae-4321-9b35-4d7001ec8f18",
+      "L": "e3bf04b7-92ee-4be1-bd13-2f93730e6502",
+      "XL": "b541e0e9-fd76-4989-a8b3-f90ef1e8f89f",
+      "2XL": "e90999db-c9dd-4d58-bdd1-c5ab8ebbedf7",
+      "3XL": "29731073-4b65-4ea4-b8b2-d3a5e8f332af",
+      "4XL": "dbcad6d9-0312-4892-8a75-757947fcf14c",
+      "5XL": "379fc136-8c75-49ef-8bec-891872447d68"
+    },
+    "prices": {
+      "S": 25,
+      "M": 25,
+      "L": 25,
+      "XL": 25,
+      "2XL": 27,
+      "3XL": 29,
+      "4XL": 31,
+      "5XL": 33
+    },
+    "slug": "im-shotgun-b",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "sol_a": {
+    "design": "designs/sol_a.png",
+    "productId": "4c98c154-0196-4706-a731-30f2e4a88f22",
+    "name": "Jeg slikker sol (A)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/44e7f326-7cb8-407c-92f8-40bfb24256ea.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/b268e9f9-b9cc-469e-986a-1911ae1f78ee.webp"
+    ],
+    "variants": {
+      "S": "3bde137f-7e0f-4c35-92b9-fa1c3aaba4dc",
+      "M": "2e7fe79a-fb5a-4aab-a62c-3af3e9cba457",
+      "L": "3cf18fe1-8b93-4ff4-9d84-b73435ba32e7",
+      "XL": "fad18a75-e427-48d8-a153-989a0bc79d86",
+      "2XL": "21d66001-a926-420f-b1ee-d00305498af7",
+      "3XL": "ffd15416-bd99-42d2-b5a8-e8861f9d2f1a",
+      "4XL": "03edd6b2-fafc-48f4-9e0b-026a832839a9",
+      "5XL": "08bd4126-e4f8-4fb6-a9f1-c7609461556c"
+    },
+    "prices": {
+      "S": 24.99,
+      "M": 24.99,
+      "L": 24.99,
+      "XL": 24.99,
+      "2XL": 26.99,
+      "3XL": 28.99,
+      "4XL": 30.99,
+      "5XL": 32.99
+    },
+    "slug": "jeg-slikker-sol-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "sol_b": {
+    "design": "designs/sol_b.png",
+    "productId": "40dc77c5-0c14-4c13-822a-e5afe53442a9",
+    "name": "Jeg er Sol (B)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/2ea06bbc-e13c-43dd-a9fc-a987e8cff6da.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/88564125-58f5-4c8f-adf9-a7ccdbffb0ab.webp"
+    ],
+    "variants": {
+      "S": "c621a85e-f0fe-48a8-bf41-86bf2a8bf882",
+      "M": "0ddd517d-736d-4f1b-bf63-2f942a8fca36",
+      "L": "0c0ad4ef-4f70-4093-905a-5e1174a24388",
+      "XL": "c5a98c98-0b10-44a1-8715-d63526c57d53",
+      "2XL": "e851bd41-6509-4168-89ee-6f3f7aa4279a",
+      "3XL": "0a22fe92-82ce-4dbd-a6e0-c653395fc1dd",
+      "4XL": "16b768dc-b8b6-424e-b293-1dc485c65a2e",
+      "5XL": "95b139ea-5134-4d9d-acdc-fe2977939526"
+    },
+    "prices": {
+      "S": 25,
+      "M": 25,
+      "L": 25,
+      "XL": 25,
+      "2XL": 27,
+      "3XL": 29,
+      "4XL": 31,
+      "5XL": 33
+    },
+    "slug": "jeg-er-sol-b",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "tap_a_back": {
+    "design": "designs/tap_a.png",
+    "productId": "35d859a4-5b54-4c53-ae0b-1c70227e36ad",
+    "name": "I'd Tap That (A, back)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "region": "back",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/a65dc769-e7bc-4b19-a70e-8c9d45d9bb4e.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/921c71eb-6e12-4426-9f88-75e4068b1da1.webp"
+    ],
+    "variants": {
+      "S": "84ae23a2-1c14-4a27-af7b-c00bdfef6a56",
+      "M": "60b45044-768b-4585-8034-e7636eb4f851",
+      "L": "3d5e8c79-a8a2-4151-a8fb-a4061dc1f48f",
+      "XL": "e7132a78-a92f-4bc0-83c8-d5df43b4e9b9",
+      "2XL": "78b36684-beb6-4e22-ab6a-f4894efa0102",
+      "3XL": "30745f8b-150b-40b8-9186-94537ddb133f",
+      "4XL": "0935654c-d828-4d4b-afda-e4d581af79d7",
+      "5XL": "3b4c356e-5224-417d-9129-36578c546c6c"
+    },
+    "prices": {
+      "S": 24.99,
+      "M": 24.99,
+      "L": 24.99,
+      "XL": 24.99,
+      "2XL": 26.99,
+      "3XL": 28.99,
+      "4XL": 30.99,
+      "5XL": 32.99
+    },
+    "slug": "id-tap-that-a-back",
+    "photos": [
+      0,
+      1
+    ]
+  },
+  "tap_b_back": {
+    "design": "designs/tap_b.png",
+    "productId": "f69e8802-dfdf-4811-b2b2-b69d55729efd",
+    "name": "I'm That (B, back)",
+    "price": 25,
+    "placement": "FULL_REGION",
+    "region": "back",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/65fb75da-73a1-48ce-8607-d47610408938.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/2c265c32-dee2-4aba-8946-ba40b9320a9f.webp"
+    ],
+    "variants": {
+      "S": "28ceb909-9a57-48d1-aeaf-f10cc8f45d18",
+      "M": "a7e6681d-e100-4de3-84bd-96697edea32a",
+      "L": "e84d62bb-8428-4922-9e8e-dc247cf19fa1",
+      "XL": "0dc759f4-0758-4987-9197-eedc1998605a",
+      "2XL": "1245c4bb-9fd8-4664-a9c5-aa1d820216f9",
+      "3XL": "44277a09-cbbd-4294-bdc8-a860d2383560",
+      "4XL": "82340ccb-ac14-46bf-a6ae-756040358dd7",
+      "5XL": "50eaeb3f-564c-42a9-b0da-bb1b94726654"
+    },
+    "prices": {
+      "S": 25,
+      "M": 25,
+      "L": 25,
+      "XL": 25,
+      "2XL": 27,
+      "3XL": 29,
+      "4XL": 31,
+      "5XL": 33
+    },
+    "slug": "im-that-b-back",
+    "photos": [
+      0,
+      1
+    ]
+  },
+  "eat_a_back": {
+    "design": "designs/eat_a.png",
+    "productId": "f888d82a-deb4-4be9-84ac-92f721fc883d",
+    "name": "I Love Eating Out (A, back)",
+    "price": 24.99,
+    "placement": "FULL_REGION",
+    "region": "back",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/2f4d9f29-8396-4d11-abda-47605d27fc22.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f1458806-7e3c-41bf-81b2-5d51eb63b3bb.webp"
+    ],
+    "variants": {
+      "S": "4917a86f-3bcb-49d3-bedb-a7777eed5da9",
+      "M": "2aa863bc-7592-470a-87b5-422436d44d36",
+      "L": "a6ce71c0-c784-4baf-9d9a-3161be1d6e51",
+      "XL": "5276766c-fce2-460f-a7a7-c0e6ddb4f76a",
+      "2XL": "eb5c349b-9393-46d8-978b-3d6214da8da2",
+      "3XL": "74330ffc-3f3f-4022-aa5c-8f2ffd80c2f2",
+      "4XL": "d658cf9e-f204-46f7-b018-c8935db30308",
+      "5XL": "13ba535d-aa09-4acf-8263-f0b68b8bf478"
+    },
+    "prices": {
+      "S": 24.99,
+      "M": 24.99,
+      "L": 24.99,
+      "XL": 24.99,
+      "2XL": 26.99,
+      "3XL": 28.99,
+      "4XL": 30.99,
+      "5XL": 32.99
+    },
+    "slug": "i-love-eating-out-a-back",
+    "photos": [
+      0,
+      1
+    ]
   }
 }

@@ -6,6 +6,7 @@ Bruk (fra roten av repoet):
   python3 scripts/skjorter.py bilder     lager butikkbildene for hver skjorte som har bilder i images/fw-raw
   python3 scripts/skjorter.py modell     lager modellbildene paa nytt for skjortene som har "text"
   python3 scripts/skjorter.py vis        lager /tmp/skjorter-vis.png, alle nye trykk vist paa en skjorte
+  python3 scripts/skjorter.py vis ny     det samme, men bare skjortene som ikke er laget hos Fourthwall ennaa
 
 En skjorte i fourthwall.json kan ha:
   "text":  linjene som skal staa paa brystet, skilt med |   ("I'M HARD|AT WORK")
@@ -136,6 +137,8 @@ def main():
     elif cmd == 'vis':
         blank = Image.open(f'{ROOT}/images/fw-raw/bedok_a-1.webp').convert('RGBA')   # ryggen: en skjorte uten trykk
         new = [p for p in prods if p.get('text')]
+        if 'ny' in sys.argv[2:]:   # bare de som ikke er laget hos Fourthwall ennaa
+            new = [p for p in new if not os.path.exists(f"{ROOT}/images/fw-raw/{p['key']}-0.webp")]
         cell = (614, 620); cols = 4; rows = (len(new) + cols - 1) // cols
         sheet = Image.new('RGB', (cols * cell[0], rows * cell[1]), WHITE)
         for i, p in enumerate(new):

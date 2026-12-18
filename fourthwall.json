@@ -421,6 +421,286 @@
         3,
         4
       ]
+    },
+    {
+      "key": "history_a",
+      "name": "I Go Down in History (A)",
+      "design": "designs/history_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I GO DOWN|IN HISTORY",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "history_b",
+      "name": "I'm History (B)",
+      "design": "designs/history_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M HISTORY",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "fire_a",
+      "name": "I Play with Fire (A)",
+      "design": "designs/fire_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I PLAY|WITH FIRE",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "fire_b",
+      "name": "I'm Fire (B)",
+      "design": "designs/fire_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M FIRE",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "toomuch_a",
+      "name": "I Do Too Much (A)",
+      "design": "designs/toomuch_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I DO|TOO MUCH",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "toomuch_b",
+      "name": "I'm Too Much (B)",
+      "design": "designs/toomuch_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M TOO MUCH",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "trouble_a",
+      "name": "I'm in Trouble (A)",
+      "design": "designs/trouble_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I'M IN|TROUBLE",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "trouble_b",
+      "name": "I'm Trouble (B)",
+      "design": "designs/trouble_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M TROUBLE",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "downbad_a",
+      "name": "I'm Down Bad (A)",
+      "design": "designs/downbad_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I'M DOWN BAD",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "downbad_b",
+      "name": "I'm Bad (B)",
+      "design": "designs/downbad_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M BAD",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "spot_a",
+      "name": "I Hit the Spot (A)",
+      "design": "designs/spot_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I HIT|THE SPOT",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "spot_b",
+      "name": "I'm the Spot (B)",
+      "design": "designs/spot_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M THE SPOT",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "denial_a",
+      "name": "I'm in Denial (A)",
+      "design": "designs/denial_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I'M IN|DENIAL",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "denial_b",
+      "name": "I'm Denial (B)",
+      "design": "designs/denial_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M DENIAL",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "mye_a",
+      "name": "Jeg roter mye (A)",
+      "design": "designs/mye_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "JEG ROTER|MYE",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "mye_b",
+      "name": "Jeg er Mye (B)",
+      "design": "designs/mye_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "JEG ER MYE",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "paa_a",
+      "name": "Jeg står på (A)",
+      "design": "designs/paa_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "JEG STÅR PÅ",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "paa_b",
+      "name": "Jeg er På (B)",
+      "design": "designs/paa_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "JEG ER PÅ",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "alt_a",
+      "name": "Jeg ligger etter med alt (A)",
+      "design": "designs/alt_a.png",
+      "price": 24.99,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "JEG LIGGER ETTER|MED ALT",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "alt_b",
+      "name": "Jeg er Alt (B)",
+      "design": "designs/alt_b.png",
+      "price": 25.0,
+      "description": "The other half of the pair with shirt A.",
+      "text": "JEG ER ALT",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
     }
   ],
   "placement": "FULL_REGION",

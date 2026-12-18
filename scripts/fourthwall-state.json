@@ -1398,115 +1398,21 @@
       4
     ]
   },
-  "tap_a_back": {
-    "design": "designs/tap_a.png",
-    "productId": "35d859a4-5b54-4c53-ae0b-1c70227e36ad",
-    "name": "I'd Tap That (A, back)",
-    "price": 24.99,
-    "placement": "FULL_REGION",
-    "region": "back",
-    "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/a65dc769-e7bc-4b19-a70e-8c9d45d9bb4e.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/921c71eb-6e12-4426-9f88-75e4068b1da1.webp"
-    ],
-    "variants": {
-      "S": "84ae23a2-1c14-4a27-af7b-c00bdfef6a56",
-      "M": "60b45044-768b-4585-8034-e7636eb4f851",
-      "L": "3d5e8c79-a8a2-4151-a8fb-a4061dc1f48f",
-      "XL": "e7132a78-a92f-4bc0-83c8-d5df43b4e9b9",
-      "2XL": "78b36684-beb6-4e22-ab6a-f4894efa0102",
-      "3XL": "30745f8b-150b-40b8-9186-94537ddb133f",
-      "4XL": "0935654c-d828-4d4b-afda-e4d581af79d7",
-      "5XL": "3b4c356e-5224-417d-9129-36578c546c6c"
+  "_archived": {
+    "tap_a_back": {
+      "productId": "35d859a4-5b54-4c53-ae0b-1c70227e36ad",
+      "name": "I'd Tap That (A, back)",
+      "at": "2026-12-18T09:20:45.453Z"
     },
-    "prices": {
-      "S": 24.99,
-      "M": 24.99,
-      "L": 24.99,
-      "XL": 24.99,
-      "2XL": 26.99,
-      "3XL": 28.99,
-      "4XL": 30.99,
-      "5XL": 32.99
+    "tap_b_back": {
+      "productId": "f69e8802-dfdf-4811-b2b2-b69d55729efd",
+      "name": "I'm That (B, back)",
+      "at": "2026-12-18T09:20:45.453Z"
     },
-    "slug": "id-tap-that-a-back",
-    "photos": [
-      0,
-      1
-    ]
-  },
-  "tap_b_back": {
-    "design": "designs/tap_b.png",
-    "productId": "f69e8802-dfdf-4811-b2b2-b69d55729efd",
-    "name": "I'm That (B, back)",
-    "price": 25,
-    "placement": "FULL_REGION",
-    "region": "back",
-    "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/65fb75da-73a1-48ce-8607-d47610408938.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/2c265c32-dee2-4aba-8946-ba40b9320a9f.webp"
-    ],
-    "variants": {
-      "S": "28ceb909-9a57-48d1-aeaf-f10cc8f45d18",
-      "M": "a7e6681d-e100-4de3-84bd-96697edea32a",
-      "L": "e84d62bb-8428-4922-9e8e-dc247cf19fa1",
-      "XL": "0dc759f4-0758-4987-9197-eedc1998605a",
-      "2XL": "1245c4bb-9fd8-4664-a9c5-aa1d820216f9",
-      "3XL": "44277a09-cbbd-4294-bdc8-a860d2383560",
-      "4XL": "82340ccb-ac14-46bf-a6ae-756040358dd7",
-      "5XL": "50eaeb3f-564c-42a9-b0da-bb1b94726654"
-    },
-    "prices": {
-      "S": 25,
-      "M": 25,
-      "L": 25,
-      "XL": 25,
-      "2XL": 27,
-      "3XL": 29,
-      "4XL": 31,
-      "5XL": 33
-    },
-    "slug": "im-that-b-back",
-    "photos": [
-      0,
-      1
-    ]
-  },
-  "eat_a_back": {
-    "design": "designs/eat_a.png",
-    "productId": "f888d82a-deb4-4be9-84ac-92f721fc883d",
-    "name": "I Love Eating Out (A, back)",
-    "price": 24.99,
-    "placement": "FULL_REGION",
-    "region": "back",
-    "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/2f4d9f29-8396-4d11-abda-47605d27fc22.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f1458806-7e3c-41bf-81b2-5d51eb63b3bb.webp"
-    ],
-    "variants": {
-      "S": "4917a86f-3bcb-49d3-bedb-a7777eed5da9",
-      "M": "2aa863bc-7592-470a-87b5-422436d44d36",
-      "L": "a6ce71c0-c784-4baf-9d9a-3161be1d6e51",
-      "XL": "5276766c-fce2-460f-a7a7-c0e6ddb4f76a",
-      "2XL": "eb5c349b-9393-46d8-978b-3d6214da8da2",
-      "3XL": "74330ffc-3f3f-4022-aa5c-8f2ffd80c2f2",
-      "4XL": "d658cf9e-f204-46f7-b018-c8935db30308",
-      "5XL": "13ba535d-aa09-4acf-8263-f0b68b8bf478"
-    },
-    "prices": {
-      "S": 24.99,
-      "M": 24.99,
-      "L": 24.99,
-      "XL": 24.99,
-      "2XL": 26.99,
-      "3XL": 28.99,
-      "4XL": 30.99,
-      "5XL": 32.99
-    },
-    "slug": "i-love-eating-out-a-back",
-    "photos": [
-      0,
-      1
-    ]
+    "eat_a_back": {
+      "productId": "f888d82a-deb4-4be9-84ac-92f721fc883d",
+      "name": "I Love Eating Out (A, back)",
+      "at": "2026-12-18T09:20:45.453Z"
+    }
   }
 }

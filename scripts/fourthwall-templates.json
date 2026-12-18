@@ -9,15 +9,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_oEH9q7C-T2uYRwekI8XCSg",
-  "name": "AS Colour Unisex Premium Relaxed Hoodie",
-  "brand": "AS Colour",
-  "category": "Apparel/Hoodies",
-  "method": "DTG",
-  "base": 38.46,
-  "currency": "USD"
- },
- {
   "id": "pro_2-YGyY4UT8G5_I6-9hsELw",
   "name": "Otto Foam Trucker Hat",
   "brand": "Otto Cap",
@@ -42,15 +33,6 @@
   "category": "Apparel/Hoodies",
   "method": "EMBROIDERY",
   "base": 33.49,
-  "currency": "USD"
- },
- {
-  "id": "pro_HFDBXZyxRou7uyx6B-wWAA",
-  "name": "AS Colour Unisex Premium Relaxed Hoodie",
-  "brand": "AS Colour",
-  "category": "Apparel/Hoodies",
-  "method": "EMBROIDERY",
-  "base": 41.24,
   "currency": "USD"
  },
  {
@@ -225,12 +207,21 @@
   "currency": "USD"
  },
  {
-  "id": "pro_VPTDxok3ROWQrQlONrGnlQ",
-  "name": "Otto Cap Garment-Washed Baseball Cap",
-  "brand": "Otto Cap",
-  "category": "Accessories/Hats",
-  "method": "DTFX",
-  "base": 12.98,
+  "id": "pro_ee42b007a1954c96b9",
+  "name": "Rabbit Skins Toddler Jersey T-Shirt",
+  "brand": "Rabbit Skins",
+  "category": "Apparel/Kids Clothing",
+  "method": "DTG",
+  "base": 10.5,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_tC5lJsKHR_qTF1VlrNpsoQ",
+  "name": "Sherpa Vacuum Tumbler & Insulator",
+  "brand": "Spoke",
+  "category": "Drinkware/Tumblers",
+  "method": "UV",
+  "base": 18.95,
   "currency": "USD"
  },
  {
@@ -402,15 +393,6 @@
   "category": "Apparel/Sweatshirts",
   "method": "EMBROIDERY",
   "base": 26.95,
-  "currency": "USD"
- },
- {
-  "id": "pro_dWMJDO04TgWcXKGQohVnHw",
-  "name": "Black Glossy Mug",
-  "brand": "Mugz",
-  "category": "Drinkware/Coffee Mugs",
-  "method": "SUBLIMATION",
-  "base": 8.95,
   "currency": "USD"
  },
  {
@@ -591,24 +573,6 @@
   "category": "Apparel/T-Shirts",
   "method": "EMBROIDERY",
   "base": 20.33,
-  "currency": "USD"
- },
- {
-  "id": "pro_RROwQXenTG6nC3ZoztM7lQ",
-  "name": "Flexfit Mesh Back Trucker Hat",
-  "brand": "Flexfit",
-  "category": "Accessories/Hats",
-  "method": "EMBROIDERY",
-  "base": 16.99,
-  "currency": "USD"
- },
- {
-  "id": "pro_380",
-  "name": "Cotton Heritage Unisex Premium Hoodie",
-  "brand": "Cotton Heritage",
-  "category": "Apparel/Hoodies",
-  "method": "DTG",
-  "base": 27.29,
   "currency": "USD"
  },
  {
@@ -1188,15 +1152,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_Lb6UCK4GSZG78aY5iN4cFQ",
-  "name": "Die-Cut Stickers",
-  "brand": "Allcolor",
-  "category": "Accessories/Stickers",
-  "method": "STICKER",
-  "base": 3.78,
-  "currency": "USD"
- },
- {
   "id": "pro_kETxMZCkQXyYsLwxFU4GYg",
   "name": "Calendar (2027)",
   "brand": "Allcolor",
@@ -1365,15 +1320,6 @@
   "category": "Apparel/T-Shirts",
   "method": "DTFX",
   "base": 20.95,
-  "currency": "USD"
- },
- {
-  "id": "pro_gUu4CvXsRm-BxogjB89KzA",
-  "name": "Gildan Classic Hoodie",
-  "brand": "Gildan",
-  "category": "Apparel/Hoodies",
-  "method": "DTG",
-  "base": 22.2,
   "currency": "USD"
  },
  {
@@ -1563,6 +1509,15 @@
   "category": "Apparel/Kids Clothing",
   "method": "DTG",
   "base": 9.69,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_oEH9q7C-T2uYRwekI8XCSg",
+  "name": "AS Colour Unisex Premium Relaxed Hoodie",
+  "brand": "AS Colour",
+  "category": "Apparel/Hoodies",
+  "method": "DTG",
+  "base": 38.46,
   "currency": "USD"
  },
  {
@@ -1818,15 +1773,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_bb51620c46724d1598",
-  "name": "Gildan Classic Crewneck Sweatshirt",
-  "brand": "Gildan",
-  "category": "Apparel/Sweatshirts",
-  "method": "EMBROIDERY",
-  "base": 20.39,
-  "currency": "USD"
- },
- {
   "id": "pro_8651c9165922482da0",
   "name": "Tultex Fine Jersey Raglan Tee",
   "brand": "Tultex",
@@ -1908,6 +1854,15 @@
   "currency": "USD"
  },
  {
+  "id": "pro_Lb6UCK4GSZG78aY5iN4cFQ",
+  "name": "Die-Cut Stickers",
+  "brand": "Allcolor",
+  "category": "Accessories/Stickers",
+  "method": "STICKER",
+  "base": 3.78,
+  "currency": "USD"
+ },
+ {
   "id": "pro_Lb51U0TSTDeYSp_h8a-JtQ",
   "name": "All-Over Print Unisex Cotton Sweatshirt",
   "brand": "Sublicolor",
@@ -1923,6 +1878,15 @@
   "category": "Apparel/T-Shirts",
   "method": "EMBROIDERY",
   "base": 18.64,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_dWMJDO04TgWcXKGQohVnHw",
+  "name": "Black Glossy Mug",
+  "brand": "Mugz",
+  "category": "Drinkware/Coffee Mugs",
+  "method": "SUBLIMATION",
+  "base": 8.95,
   "currency": "USD"
  },
  {
@@ -1998,6 +1962,15 @@
   "currency": "USD"
  },
  {
+  "id": "pro_79afd248d4ff4f6da4",
+  "name": "Flexfit Visor",
+  "brand": "Flexfit",
+  "category": "Accessories/Hats",
+  "method": "EMBROIDERY",
+  "base": 18.5,
+  "currency": "USD"
+ },
+ {
   "id": "pro_gTvn3dKWSr-bkXTbSHy6Rg",
   "name": "Bella+Canvas Supersoft Long Sleeve T-Shirt",
   "brand": "Bella+Canvas",
@@ -2034,6 +2007,15 @@
   "currency": "USD"
  },
  {
+  "id": "pro_RROwQXenTG6nC3ZoztM7lQ",
+  "name": "Flexfit Mesh Back Trucker Hat",
+  "brand": "Flexfit",
+  "category": "Accessories/Hats",
+  "method": "EMBROIDERY",
+  "base": 16.99,
+  "currency": "USD"
+ },
+ {
   "id": "pro_31c84f7365a3487db9",
   "name": "All-Over Print Kids Rash Guard",
   "brand": "Sublicolor",
@@ -2049,6 +2031,15 @@
   "category": "Apparel/Long Sleeve Tees",
   "method": "DTG",
   "base": 21.2,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_15bc29bc8a324d449d",
+  "name": "Enhanced Matte Paper Poster",
+  "brand": "Allcolor",
+  "category": "Home & Living/Wall Art",
+  "method": "PRINTED",
+  "base": 5.5,
   "currency": "USD"
  },
  {
@@ -2076,6 +2067,15 @@
   "category": "Apparel/T-Shirts",
   "method": "ALL_OVER_PRINT",
   "base": 22.39,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_gUu4CvXsRm-BxogjB89KzA",
+  "name": "Gildan Classic Hoodie",
+  "brand": "Gildan",
+  "category": "Apparel/Hoodies",
+  "method": "DTG",
+  "base": 22.2,
   "currency": "USD"
  },
  {
@@ -2142,6 +2142,15 @@
   "currency": "USD"
  },
  {
+  "id": "pro_380",
+  "name": "Cotton Heritage Unisex Premium Hoodie",
+  "brand": "Cotton Heritage",
+  "category": "Apparel/Hoodies",
+  "method": "DTG",
+  "base": 27.29,
+  "currency": "USD"
+ },
+ {
   "id": "pro_NagSmUQoR9-cThpCW5qZBw",
   "name": "Royce Brand Comfy Cord Sweatshirt",
   "brand": "Royce Brand",
@@ -2196,12 +2205,12 @@
   "currency": "USD"
  },
  {
-  "id": "pro_79afd248d4ff4f6da4",
-  "name": "Flexfit Visor",
-  "brand": "Flexfit",
-  "category": "Accessories/Hats",
+  "id": "pro_HFDBXZyxRou7uyx6B-wWAA",
+  "name": "AS Colour Unisex Premium Relaxed Hoodie",
+  "brand": "AS Colour",
+  "category": "Apparel/Hoodies",
   "method": "EMBROIDERY",
-  "base": 18.5,
+  "base": 41.24,
   "currency": "USD"
  },
  {
@@ -2211,6 +2220,15 @@
   "category": "Apparel/Hoodies",
   "method": "DTG",
   "base": 30.39,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_O7Dd4-6JTUuq48NSUd3TMg",
+  "name": "Gildan Unisex Softstyle T-Shirt",
+  "brand": "Gildan",
+  "category": "Apparel/T-Shirts",
+  "method": "DTG",
+  "base": 9.5,
   "currency": "USD"
  },
  {
@@ -2247,6 +2265,15 @@
   "category": "Home & Living/Gaming",
   "method": "PRINTED",
   "base": 13.69,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_8be1acca2fe7403f89",
+  "name": "Comfort Colors Garment-Dyed Heavyweight T-Shirt",
+  "brand": "Comfort Colors",
+  "category": "Apparel/T-Shirts",
+  "method": "DTG",
+  "base": 15.45,
   "currency": "USD"
  },
  {
@@ -2328,6 +2355,15 @@
   "category": "Apparel/Sweatshirts",
   "method": "EMBROIDERY",
   "base": 35.5,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_bb51620c46724d1598",
+  "name": "Gildan Classic Crewneck Sweatshirt",
+  "brand": "Gildan",
+  "category": "Apparel/Sweatshirts",
+  "method": "EMBROIDERY",
+  "base": 20.39,
   "currency": "USD"
  },
  {
@@ -2490,15 +2526,6 @@
   "category": "Apparel/Kids Clothing",
   "method": "DTG",
   "base": 13.52,
-  "currency": "USD"
- },
- {
-  "id": "pro_15bc29bc8a324d449d",
-  "name": "Enhanced Matte Paper Poster",
-  "brand": "Allcolor",
-  "category": "Home & Living/Wall Art",
-  "method": "PRINTED",
-  "base": 5.5,
   "currency": "USD"
  },
  {
@@ -3753,15 +3780,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_O7Dd4-6JTUuq48NSUd3TMg",
-  "name": "Gildan Unisex Softstyle T-Shirt",
-  "brand": "Gildan",
-  "category": "Apparel/T-Shirts",
-  "method": "DTG",
-  "base": 9.5,
-  "currency": "USD"
- },
- {
   "id": "pro_ZvilbSMgQkStyU5hAyPBww",
   "name": "Cotton Heritage Men's Heavyweight Long Sleeve",
   "brand": "Cotton Heritage",
@@ -3822,15 +3840,6 @@
   "category": "Home & Living/Aprons",
   "method": "EMBROIDERY",
   "base": 17.95,
-  "currency": "USD"
- },
- {
-  "id": "pro_8be1acca2fe7403f89",
-  "name": "Comfort Colors Garment-Dyed Heavyweight T-Shirt",
-  "brand": "Comfort Colors",
-  "category": "Apparel/T-Shirts",
-  "method": "DTG",
-  "base": 15.45,
   "currency": "USD"
  },
  {

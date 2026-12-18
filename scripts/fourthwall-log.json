@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-18T09:05:13.978Z",
+  "ranAt": "2026-12-18T09:20:45.453Z",
   "steps": [
     {
       "step": "templates",
-      "total": 690,
+      "total": 691,
       "matches": [
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
@@ -18,6 +18,11 @@
       ],
       "gildanTees": [
         {
+          "id": "pro_O7Dd4-6JTUuq48NSUd3TMg",
+          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | DTG",
+          "base": 9.5
+        },
+        {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
           "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
           "base": 9.5
@@ -31,11 +36,6 @@
           "id": "pro_92081b33cf7042aebd",
           "label": "Gildan Unisex Softstyle T-Shirt | Gildan | EMBROIDERY",
           "base": 12.48
-        },
-        {
-          "id": "pro_O7Dd4-6JTUuq48NSUd3TMg",
-          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | DTG",
-          "base": 9.5
         },
         {
           "id": "pro_5786d059adeb42899b",
@@ -245,166 +245,176 @@
       "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "better_a",
-      "productId": "fc87f2e5-e80c-426a-9f80-1f77c3ef6d3c",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "better_b",
-      "productId": "7250d633-d290-4331-9c8b-199a8aab840a",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "goals_a",
-      "productId": "57ff282c-af7d-41bb-9e51-a33b8b39b143",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "goals_b",
-      "productId": "e1900fb4-f9ba-4cf0-ae50-8cda88b83c81",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "bubbles_a",
-      "productId": "de07b9c3-7dc8-47c0-baad-3d54a27393bd",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "bubbles_b",
-      "productId": "af752562-8576-466d-bf27-0efdbb78d02f",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "shotgun_a",
-      "productId": "26071997-9953-46d0-b66a-e5499c84e3fe",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "shotgun_b",
-      "productId": "642c1544-355a-45cd-b231-08bfa6ccbeb2",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "sol_a",
-      "productId": "4c98c154-0196-4706-a731-30f2e4a88f22",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "sol_b",
-      "productId": "40dc77c5-0c14-4c13-822a-e5afe53442a9",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
-      "key": "tap_a_back",
+      "step": "archive",
       "productId": "35d859a4-5b54-4c53-ae0b-1c70227e36ad",
-      "placement": "FULL_REGION"
+      "status": 204
     },
     {
-      "step": "created",
-      "key": "tap_b_back",
+      "step": "archive",
       "productId": "f69e8802-dfdf-4811-b2b2-b69d55729efd",
-      "placement": "FULL_REGION"
+      "status": 204
     },
     {
-      "step": "created",
-      "key": "eat_a_back",
+      "step": "archive",
       "productId": "f888d82a-deb4-4be9-84ac-92f721fc883d",
-      "placement": "FULL_REGION"
+      "status": 204
     },
     {
-      "step": "create",
-      "key": "eat_b_back",
-      "status": 403,
-      "body": "{\"code\":\"SAAS_OPERATION_NOT_ALLOWED_ERROR\",\"operation\":\"CREATE_OFFER\",\"shopId\":\"sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b\",\"planUpgradeable\":true,\"title\":\"You've reached your offer limit.\",\"status\":403}"
-    },
-    {
-      "step": "photos",
-      "key": "better_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "better_b",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "goals_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "goals_b",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "bubbles_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "bubbles_b",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "shotgun_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "shotgun_b",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "sol_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "sol_b",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "tap_a_back",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "tap_b_back",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "eat_a_back",
-      "ok": true,
-      "available": 14
+      "step": "count",
+      "atFourthwall": 68,
+      "knownHere": 46,
+      "unknown": [
+        {
+          "id": "2c36e125-0499-47ae-8ed9-24bc8b545264",
+          "name": "Jeg elsker taco",
+          "state": "AVAILABLE"
+        },
+        {
+          "id": "878304cd-26e5-4c03-935e-52c9b1177e29",
+          "name": "Jeg elsker taco (A)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "b54a884f-3ab2-4bd2-95b4-ff3720dd2c83",
+          "name": "Jeg elsker taco (B)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "680a3c19-a339-43ca-be0e-3b90de162304",
+          "name": "I Wish Summer Lasted Longer (A)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "61254bd2-170f-47e2-ab40-0b416afa7f5b",
+          "name": "I'm Summer (B)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "f0274889-7a12-4325-a3f6-6c9664a6f145",
+          "name": "I'd Tap That (A)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "2e1647c2-5da0-44ef-bffb-4befa4711871",
+          "name": "I'm That (B)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "20251279-7e03-467b-8015-476f262dfafd",
+          "name": "I Love Eating Out (A)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "4060b68b-a143-46e0-bc90-d3402f6b46ee",
+          "name": "I'm Out (B)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "f693994a-5efb-499a-a428-30a4daeb41e2",
+          "name": "I Blow Money (A)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "6627b22d-87e9-420d-a5a6-d384d8f29d39",
+          "name": "I'm Money (B)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "56b85217-9d7a-4ff2-9ccc-736c86225dba",
+          "name": "I Screw Around (A)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "596a6373-6fe4-49c5-b2a0-4dc6983eca82",
+          "name": "I'm Around (B)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "10a8b000-bff8-4e12-88a5-57e90c7f5941",
+          "name": "Jeg strøk i Bedøk (A)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "75029972-78aa-4075-986f-854403682bd7",
+          "name": "Jeg fikk A i Bedøk (B)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "6810eacf-2454-4ff6-836c-4eae8a115689",
+          "name": "I Nailed It (A)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "7238933e-aec8-4136-8ac5-a255ae98f039",
+          "name": "I'm It (B)",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "69627c11-8aef-4b02-be8f-ed14321c720d",
+          "name": "I'm Not Jealous",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "849e7055-60f5-4077-8612-2e554e77fd23",
+          "name": "I'm 6'0 on the Apps",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "35d859a4-5b54-4c53-ae0b-1c70227e36ad",
+          "name": "I'd Tap That (A, back)",
+          "state": "SOLD_OUT"
+        }
+      ]
     }
   ]
 }

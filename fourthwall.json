@@ -118,7 +118,19 @@
       "design": "designs/work_a.png",
       "price": 24.99,
       "description": "One half of a matching pair with shirt B.",
-      "text": "I'M HARD|AT WORK"
+      "text": "I'M HARD|AT WORK",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "work_b",
@@ -126,7 +138,19 @@
       "design": "designs/work_b.png",
       "price": 25.0,
       "description": "The other half of the pair with shirt A.",
-      "text": "I'M WORK"
+      "text": "I'M WORK",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "pressure_a",
@@ -134,7 +158,19 @@
       "design": "designs/pressure_a.png",
       "price": 24.99,
       "description": "One half of a matching pair with shirt B.",
-      "text": "I'M UNDER|PRESSURE"
+      "text": "I'M UNDER|PRESSURE",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "pressure_b",
@@ -142,7 +178,19 @@
       "design": "designs/pressure_b.png",
       "price": 25.0,
       "description": "The other half of the pair with shirt A.",
-      "text": "I'M PRESSURE"
+      "text": "I'M PRESSURE",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "nailed_a",
@@ -150,7 +198,19 @@
       "design": "designs/nailed_a.png",
       "price": 24.99,
       "description": "One half of a matching pair with shirt B.",
-      "text": "I NAILED IT"
+      "text": "I NAILED IT",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "nailed_b",
@@ -158,7 +218,19 @@
       "design": "designs/nailed_b.png",
       "price": 25.0,
       "description": "The other half of the pair with shirt A.",
-      "text": "I'M IT"
+      "text": "I'M IT",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "baggage_a",
@@ -166,7 +238,19 @@
       "design": "designs/baggage_a.png",
       "price": 24.99,
       "description": "One half of a matching pair with shirt B.",
-      "text": "I COME WITH|BAGGAGE"
+      "text": "I COME WITH|BAGGAGE",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "baggage_b",
@@ -174,7 +258,19 @@
       "design": "designs/baggage_b.png",
       "price": 25.0,
       "description": "The other half of the pair with shirt A.",
-      "text": "I'M BAGGAGE"
+      "text": "I'M BAGGAGE",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "charm_a",
@@ -182,7 +278,19 @@
       "design": "designs/charm_a.png",
       "price": 24.99,
       "description": "One half of a matching pair with shirt B.",
-      "text": "I TURN ON|THE CHARM"
+      "text": "I TURN ON|THE CHARM",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "charm_b",
@@ -190,7 +298,19 @@
       "design": "designs/charm_b.png",
       "price": 25.0,
       "description": "The other half of the pair with shirt A.",
-      "text": "I'M THE CHARM"
+      "text": "I'M THE CHARM",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "handful_a",
@@ -198,7 +318,19 @@
       "design": "designs/handful_a.png",
       "price": 24.99,
       "description": "One half of a matching pair with shirt B.",
-      "text": "I HAVE MY|HANDS FULL"
+      "text": "I HAVE MY|HANDS FULL",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "handful_b",
@@ -206,7 +338,19 @@
       "design": "designs/handful_b.png",
       "price": 25.0,
       "description": "The other half of the pair with shirt A.",
-      "text": "I'M A HANDFUL"
+      "text": "I'M A HANDFUL",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "close_a",
@@ -214,7 +358,19 @@
       "design": "designs/close_a.png",
       "price": 24.99,
       "description": "One half of a matching pair with shirt B.",
-      "text": "I'M ALMOST|THERE"
+      "text": "I'M ALMOST|THERE",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "close_b",
@@ -222,7 +378,19 @@
       "design": "designs/close_b.png",
       "price": 25.0,
       "description": "The other half of the pair with shirt A.",
-      "text": "I'M NOT|EVEN CLOSE"
+      "text": "I'M NOT|EVEN CLOSE",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "stari_a",
@@ -230,7 +398,19 @@
       "design": "designs/stari_a.png",
       "price": 24.99,
       "description": "One half of a matching pair with shirt B.",
-      "text": "JEG STÅR|I DET"
+      "text": "JEG STÅR|I DET",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "stari_b",
@@ -238,7 +418,19 @@
       "design": "designs/stari_b.png",
       "price": 25.0,
       "description": "The other half of the pair with shirt A.",
-      "text": "JEG ER DET"
+      "text": "JEG ER DET",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "snart_a",
@@ -246,7 +438,19 @@
       "design": "designs/snart_a.png",
       "price": 24.99,
       "description": "One half of a matching pair with shirt B.",
-      "text": "JEG KOMMER|SNART"
+      "text": "JEG KOMMER|SNART",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "snart_b",
@@ -254,7 +458,19 @@
       "design": "designs/snart_b.png",
       "price": 25.0,
       "description": "The other half of the pair with shirt A.",
-      "text": "JEG ER IKKE|I NÆRHETEN"
+      "text": "JEG ER IKKE|I NÆRHETEN",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "scoret_a",
@@ -262,7 +478,19 @@
       "design": "designs/scoret_a.png",
       "price": 24.99,
       "description": "One half of a matching pair with shirt B.",
-      "text": "JEG SCORET"
+      "text": "JEG SCORET",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "scoret_b",
@@ -270,7 +498,19 @@
       "design": "designs/scoret_b.png",
       "price": 25.0,
       "description": "The other half of the pair with shirt A.",
-      "text": "JEG ER MÅLET"
+      "text": "JEG ER MÅLET",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "jealous",
@@ -279,7 +519,19 @@
       "price": 24.99,
       "description": "A calm and reasonable shirt.",
       "text": "I'M NOT JEALOUS",
-      "small": "WHO IS SHE"
+      "small": "WHO IS SHE",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "sixfoot",
@@ -288,7 +540,19 @@
       "price": 24.99,
       "description": "Honest about one thing.",
       "text": "I'M 6'0",
-      "small": "ON THE APPS"
+      "small": "ON THE APPS",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
     }
   ],
   "placement": "FULL_REGION",

@@ -60,6 +60,10 @@ async function main() {
     if (!fresh.length || (r.json.total && templates.length >= r.json.total)) break;
   }
   const label = t => [t.name, t.brand, t.productionMethod].filter(Boolean).join(' | ');
+  // The whole catalogue with base prices, so other garments can be compared without logging in.
+  fs.writeFileSync(path.join(__dirname, 'fourthwall-templates.json'), JSON.stringify(templates.map(t => ({
+    id: t.productId, name: t.name, brand: t.brand, category: t.category, method: t.productionMethod,
+    base: t.basePrice && t.basePrice.amount, currency: t.basePrice && t.basePrice.currency })), null, 1) + '\n');
   let matches = templates.filter(t => want.every(w => (t.name || '').toLowerCase().includes(w)));
   const printed = matches.filter(t => t.productionMethod !== 'EMBROIDERY');
   if (printed.length) matches = printed;

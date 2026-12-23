@@ -643,13 +643,13 @@ const PRODUCTS = [
     id: "par_bedok_a",
     lang: "nb",
     name: "Jeg strøk i Bedøk",
-    price: 24.99,
-    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
+    price: 23.57,
+    priceBySize: { "2XL": 25.57, "3XL": 27.57 },
     image: "images/fw/bedok_a-0.webp",
     images: ["images/fw/bedok_a-0.webp", "images/fw/bedok_a-m1.webp", "images/fw/bedok_a-m2.webp"],
     description: "Norwegian for 'I failed business economics'. For everyone who walked out of that exam and knew.",
     variants: {
-      White: { S: "0e12832a-e783-4f7b-b68e-79d6a29370f7", M: "9aae8936-7c36-43b3-954f-a29519774481", L: "eadf8885-b0d1-436c-af75-c59f16116e23", XL: "1f30379b-5b64-4679-be21-529b83eafb35", "2XL": "9dcd2abe-c1d3-4d15-9859-a3655907bdfa", "3XL": "6524de92-330f-4555-a0fa-3c8a47645ab7" }
+      White: { S: "a8ed77df-e8bf-4d1f-97a4-7d2a231d6bc2", M: "49a20240-ef12-48d4-8359-4ae6fea5acef", L: "157094e0-36ea-4f5b-9e92-bfc9500350f1", XL: "e19e97c0-2171-4d1f-a0d2-dc61a3c2adaf", "2XL": "27777740-a0a1-426a-82d5-df49f3f5d0cb", "3XL": "3b5cd97f-ad78-4b13-8c11-71dd0201fe73" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -657,13 +657,13 @@ const PRODUCTS = [
     id: "par_bedok_b",
     lang: "nb",
     name: "Jeg fikk A i Bedøk",
-    price: 24.99,
-    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
+    price: 23.57,
+    priceBySize: { "2XL": 25.57, "3XL": 27.57 },
     image: "images/fw/bedok_b-0.webp",
     images: ["images/fw/bedok_b-0.webp", "images/fw/bedok_b-m1.webp", "images/fw/bedok_b-m2.webp"],
     description: "Norwegian for 'I got an A in business economics (stop whining)'. For the one who thought the exam was fine.",
     variants: {
-      White: { S: "183f797f-a4ad-4bfd-a90a-b9c084d83642", M: "e7739933-18c2-41a6-bcae-a4c3eeed83ea", L: "a9e1d30f-01e9-4e63-a8b8-3ed1f89d2826", XL: "4d96fc7a-3dbb-4839-8a4b-2f483d01a798", "2XL": "32477964-fe76-4fa1-9609-5425c29ac661", "3XL": "ad240669-d58b-4227-8b5c-94fdea5fb72b" }
+      White: { S: "79e6369d-f3b2-4dcc-81d2-fb642d957f5e", M: "35621398-e4ef-4e70-afab-305117cf072d", L: "6e091e11-38cb-4a32-a559-e72bf410c30b", XL: "a19b3cd3-e69d-4049-bf74-403ed200ad4b", "2XL": "514128b0-ced3-437c-be35-1343859f2391", "3XL": "12747dd3-5ee7-4e21-83fa-22b5b60f07d6" }
     },
     defaultColor: "White", availableColors: ["White"]
   },

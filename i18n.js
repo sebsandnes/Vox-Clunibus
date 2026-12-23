@@ -108,6 +108,7 @@ const NB = {
   'Bad with a budget. One half of a matching pair, and it only gets funny next to shirt B.': 'Dårlig med penger. Den ene halvdelen av et par, og først morsom ved siden av skjorte B.',
   'Not a serious person. One half of a matching pair with shirt B.': 'Ikke en seriøs person. Den ene halvdelen av et par med skjorte B.',
   'Please fill in all required fields.': 'Fyll ut alle feltene som må fylles ut.',
+  'Sold and shipped by Fourthwall:': 'Solgt og sendt av Fourthwall:', 'terms of sale': 'salgsvilkår', 'privacy': 'personvern',
   'Privacy': 'Personvern', 'Terms': 'Vilkår', '© Voxclunibus. All rights reserved.': '© Voxclunibus. Alle rettigheter forbeholdt.',
   "Norwegian for 'I failed business economics'. For everyone who walked out of that exam and knew.": 'For deg som gikk ut av eksamenslokalet og visste det.',
   "Norwegian for 'I got an A in business economics (stop whining)'. For the one who thought the exam was fine.": 'For deg som synes eksamen var helt grei.',

@@ -37,7 +37,7 @@
       "dest": "/api/$1"
     },
     {
-      "src": "/(trekk|draw)/?",
+      "src": "/(trekk|deal|draw)/?",
       "dest": "/trekk.html"
     },
     {

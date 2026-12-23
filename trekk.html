@@ -4,22 +4,22 @@
   <meta charset="UTF-8" />
   <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Write in your friends and let everyone draw a shirt. Two and two belong together, and nobody knows who until the cards are turned." />
-  <title>Draw a shirt | Voxclunibus</title>
+  <meta name="description" content="Write in your friends and everyone is dealt a shirt. Two and two belong together, and nobody knows who until the cards are turned." />
+  <title>Who gets who? | Voxclunibus</title>
   <!-- Not linked from the menu yet. Take this line away when it is. -->
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://www.voxclunibus.com/trekk.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Voxclunibus" />
-  <meta property="og:title" content="Draw a shirt | Voxclunibus" />
-  <meta property="og:description" content="Everyone draws a shirt. Two and two belong together. Who gets who?" />
+  <meta property="og:title" content="Who gets who? | Voxclunibus" />
+  <meta property="og:description" content="Everyone is dealt a shirt. Two and two belong together." />
   <meta property="og:url" content="https://www.voxclunibus.com/trekk.html" />
-  <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
+  <meta property="og:image" content="https://www.voxclunibus.com/images/og-trekk.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261224c" />
+  <link rel="stylesheet" href="style.css?v=20261224e" />
   <style>
     .draw { max-width: 1100px; margin: 0 auto; padding: 44px 32px 72px; }
     .draw-intro h1 { font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: clamp(42px, 7vw, 84px); line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 14px; }
@@ -49,6 +49,9 @@
     .draw-front img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; background: var(--tile); }
     .draw-front b { font-size: 16px; padding: 10px 12px; border-top: 2px solid var(--black); overflow-wrap: anywhere; }
     .draw-card.pair-lit .draw-front { background: var(--yellow); }
+    .draw-send { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    .draw-send[hidden] { display: none; }
+    .draw-send p { font-size: 17px; }
     .draw-after { margin-top: 32px; }
     .draw-after h2 { font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: 34px; letter-spacing: -0.02em; margin-bottom: 14px; }
     .draw-pairs { list-style: none; padding: 0; margin: 0 0 28px; border-top: 2px solid var(--black); }
@@ -64,10 +67,17 @@
       .draw-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
       .draw-front b { font-size: 14px; padding: 8px 10px; }
       .draw-buttons { flex-direction: column; }
+      .draw-send .btn { width: 100%; }
       .draw-buttons .btn, .draw-buttons .btn-red { width: 100%; padding-left: 12px; padding-right: 12px; }
     }
     @media (prefers-reduced-motion: reduce) { .draw-inner { transition: none; } }
   </style>
+  <script>
+    // A draw sent by a friend lies after the # in the address. It is read and taken away
+    // before visits are counted, so the names never leave the phone.
+    window.sentDraw = location.hash.slice(1);
+    if (window.sentDraw) history.replaceState(null, '', location.pathname);
+  </script>
   <!-- Visitor counting without cookies (Vercel Web Analytics). -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -98,20 +108,24 @@
 
   <main class="draw" id="draw">
     <div class="draw-intro">
-      <h1 data-nb="Trekk en skjorte">Draw a shirt</h1>
-      <p data-nb="Skriv inn gjengen. Alle får én skjorte hver. To og to hører sammen, og ingen vet hvem før kortene er snudd.">Write in your friends. Everyone gets one shirt. Two and two belong together, and nobody knows who until the cards are turned.</p>
+      <h1 data-nb="Trekk en skjorte">Who gets who?</h1>
+      <p id="drawIntro" data-nb="Skriv inn gjengen. Alle får én skjorte hver. To og to hører sammen, og ingen vet hvem før kortene er snudd.">Write in your friends. Everyone is dealt one shirt. Two and two belong together, and nobody knows who until the cards are turned.</p>
     </div>
 
     <form class="draw-form" id="drawForm" autocomplete="off">
       <div class="draw-names" id="drawNames"></div>
       <button type="button" class="draw-more" id="drawMore" data-nb="Én til">One more</button>
-      <button type="submit" class="btn-red" id="drawGo" data-nb="Trekk skjorter">Draw shirts</button>
-      <p class="draw-small" data-nb="Navnene blir på telefonen din. Vi ser dem aldri.">The names stay on your phone. We never see them.</p>
+      <button type="submit" class="btn-red" id="drawGo" data-nb="Trekk skjorter">Deal the shirts</button>
+      <p class="draw-small" data-nb="Dere ser alle skjortene før noen betaler. Vi ser aldri navnene.">You see every shirt before anyone pays. We never see the names.</p>
     </form>
 
     <div class="draw-result" id="drawResult" hidden>
       <p class="draw-hint" id="drawHint" role="status"></p>
       <div class="draw-cards" id="drawCards"></div>
+      <div class="draw-send" id="drawSend" hidden>
+        <p data-nb="Send lenken, så snur alle sitt eget kort.">Send the link, and everyone turns their own card.</p>
+        <button type="button" class="btn" id="drawSendGo" data-nb="Send til gjengen">Send to the group</button>
+      </div>
       <div class="draw-after" id="drawAfter" hidden></div>
     </div>
   </main>
@@ -183,12 +197,12 @@
     </div>
   </footer>
 
-  <script src="pricing.js?v=20261224c"></script>
-  <script src="i18n.js?v=20261224c"></script>
-  <script src="cart.js?v=20261224c"></script>
-  <script src="products.js?v=20261224c"></script>
-  <script src="main.js?v=20261224c"></script>
-  <script src="trekk.js?v=20261224c"></script>
-  <script src="cookie-banner.js?v=20261224c"></script>
+  <script src="pricing.js?v=20261224e"></script>
+  <script src="i18n.js?v=20261224e"></script>
+  <script src="cart.js?v=20261224e"></script>
+  <script src="products.js?v=20261224e"></script>
+  <script src="main.js?v=20261224e"></script>
+  <script src="trekk.js?v=20261224e"></script>
+  <script src="cookie-banner.js?v=20261224e"></script>
 </body>
 </html>

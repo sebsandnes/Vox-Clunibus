@@ -211,6 +211,19 @@ async function run() {
     if (drew.alone !== 1 || !drew.pairs || drew.ids !== 5) fail(`${code} draw`, `the shirts do not belong together: ${JSON.stringify(drew)}`);
     if (code === 'US' && drew.norsk) fail(`${code} draw`, 'an American got a Norwegian shirt');
     await a11y(page, `${code} draw`);
+    // The draw can be sent as a link. The friend gets the same shirts, face down, and the names are gone from the address.
+    const sent = await page.evaluate(() => ({ link: drawToLink(), who: drawn.map(d => [d.name, d.shirt.id]) }));
+    const friend = await page.context().newPage();
+    await friend.goto(base + 'trekk.html#' + sent.link.split('#')[1], { waitUntil: 'load' });
+    await friend.waitForTimeout(900);
+    const got = await friend.evaluate(() => ({ who: drawn.map(d => [d.name, d.shirt.id]), hash: location.hash, down: !document.querySelector('.draw-card.turned'), form: document.getElementById('drawForm').hidden }));
+    if (JSON.stringify(got.who) !== JSON.stringify(sent.who) || !got.down || !got.form) fail(`${code} sent draw`, `the friend sees something else: ${JSON.stringify(got)}`);
+    if (got.hash) fail(`${code} sent draw`, 'the names are still in the address');
+    await a11y(friend, `${code} sent draw`);
+    await friend.goto(base + 'trekk.html?x#W1siYSIsIm5vIl1d', { waitUntil: 'load' });
+    await friend.waitForTimeout(600);
+    if (await friend.evaluate(() => document.getElementById('drawForm').hidden)) fail(`${code} sent draw`, 'a broken link does not lead to the form');
+    await friend.close();
     await page.locator('.draw-buttons .btn-red').click();
     if (await page.locator('.draw-sizes select.missing').count() !== 5) fail(`${code} draw`, 'missing sizes are not pointed out');
     for (const pick of await page.locator('.draw-sizes select').all()) await pick.selectOption('L');

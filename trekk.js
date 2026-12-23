@@ -1,6 +1,7 @@
 // «Trekk en skjorte»: a group of friends writes in their names, everyone draws one
-// half of a pair, and the cards are turned one by one. Nothing is sent anywhere:
-// the names live on this page only and are gone when it is closed.
+// half of a pair, and the cards are turned one by one. Nothing is sent to us: the names
+// live on this page and in the link the group sends to each other, after the # sign,
+// which a browser never sends to a server.
 Object.assign(NB, {
   'Tap a card to turn it.': 'Trykk på et kort for å snu det.',
   '{n} left.': '{n} igjen.',
@@ -16,17 +17,21 @@ Object.assign(NB, {
   "Pick your sizes and you're set.": 'Velg størrelser, så er dere klare.',
   'Size': 'Størrelse', 'Name {n}': 'Navn {n}', 'Remove {name}': 'Fjern {name}',
   'Put all in the bag · {price}': 'Legg alle i handlekurven · {price}',
-  'Draw again': 'Trekk på nytt', 'Change the names': 'Endre navnene', 'Send the result': 'Send resultatet',
+  'Deal again': 'Trekk på nytt', 'Change the names': 'Endre navnene',
+  'Send to the group': 'Send til gjengen', 'Send the link, and everyone turns their own card.': 'Send lenken, så snur alle sitt eget kort.',
+  'I dealt us all a shirt. Tap your name:': 'Jeg har trukket skjorter til oss. Trykk på navnet ditt:',
+  'Someone dealt you all a shirt. Tap your name.': 'Noen har trukket skjorter til dere. Trykk på navnet ditt.',
+  'Do it with your own friends': 'Trekk for din egen gjeng',
   'Write in at least two names.': 'Skriv inn minst to navn.',
   'Two of you have the same name. Add a letter.': 'To av dere heter det samme. Legg til en bokstav.',
   'Pick a size for {name}.': 'Velg størrelse til {name}.',
-  'We drew shirts:': 'Vi trakk skjorter:', 'Draw for your own friends:': 'Trekk for din egen gjeng:',
-  'The result is copied.': 'Resultatet er kopiert.',
+  'The link is copied.': 'Lenken er kopiert.',
 });
 
 const DRAW_MAX = 12;
 const drawEl = id => document.getElementById(id);
 let drawn = []; // one entry for each person: { name, shirt, pair, turned }
+let fromFriend = false; // true when the draw came in a link from someone else
 
 // A fair shuffle.
 function shuffled(list) {
@@ -94,9 +99,33 @@ function drawShirts(names) {
   drawn.sort((x, y) => names.indexOf(x.name) - names.indexOf(y.name));
 }
 
+// ---- A draw as a link ----
+function drawToLink() {
+  const bytes = new TextEncoder().encode(JSON.stringify(drawn.map(d => [d.name, d.shirt.id])));
+  const code = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `https://www.voxclunibus.com/${isNorwegian() ? 'trekk' : 'deal'}#${code}`;
+}
+// Anyone can write such a link, so everything in it is checked. Returns null when it does not hold.
+function drawFromLink(code) {
+  try {
+    const bytes = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const list = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    if (!Array.isArray(list) || list.length < 2 || list.length > DRAW_MAX) return null;
+    const people = list.map(([name, id]) => ({ name: String(name).trim().slice(0, 20), shirt: SHOWN.find(p => p.id === id), pair: null }));
+    if (people.some(d => !d.name || !d.shirt) || new Set(people.map(d => d.shirt.id)).size < people.length) return null;
+    let n = 0;
+    people.forEach(d => {
+      const mate = d.pair === null && people.find(x => x !== d && d.shirt.pair && x.shirt.id === d.shirt.pair);
+      if (mate) d.pair = mate.pair = n++;
+    });
+    return people;
+  } catch (e) { return null; }
+}
+
 function showCards() {
   const box = drawEl('drawCards');
   box.textContent = '';
+  drawEl('drawSend').hidden = fromFriend;
   drawEl('drawAfter').hidden = true;
   drawn.forEach(d => {
     d.turned = false;
@@ -119,7 +148,21 @@ function showCards() {
     d.card = card; d.sides = [back, front];
     box.append(card);
   });
-  drawEl('drawHint').textContent = t('Tap a card to turn it.');
+  drawEl('drawHint').textContent = t(fromFriend ? 'Someone dealt you all a shirt. Tap your name.' : 'Tap a card to turn it.');
+}
+
+function openDraw() {
+  drawEl('drawForm').hidden = true;
+  drawEl('drawResult').hidden = false;
+  // The friend has nothing to write in, so the invitation to do so is left out.
+  drawEl('drawIntro').hidden = fromFriend;
+  showCards();
+}
+function backToNames() {
+  fromFriend = false;
+  drawEl('drawIntro').hidden = false;
+  drawEl('drawResult').hidden = true;
+  drawEl('drawForm').hidden = false;
 }
 
 function turnCard(d, card) {
@@ -142,6 +185,9 @@ const DRAW_LINES = ['Congratulations to {a} and {b}.', "{a} and {b}. We'll say n
 function showMatches() {
   const box = drawEl('drawAfter');
   box.textContent = '';
+  drawEl('drawSend').hidden = true;
+  // Norwegian shirts are sold in Norway only. A friend abroad may look, but not buy.
+  const canBuy = PRICING.country === 'NO' || drawn.every(d => d.shirt.lang !== 'nb');
   const head = document.createElement('h2'); head.textContent = t('Who belongs together?');
   const list = document.createElement('ul'); list.className = 'draw-pairs';
   const lines = shuffled(DRAW_LINES);
@@ -182,11 +228,15 @@ function showMatches() {
   const buttons = document.createElement('div'); buttons.className = 'draw-buttons';
   const button = (cls, text, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', fn); buttons.append(b); return b; };
   const total = drawn.reduce((sum, d) => sum + shown(d.shirt.price), 0);
-  button('btn-red', t('Put all in the bag · {price}', { price: fmtLocal(total) }), allInBag);
-  button('btn', t('Send the result'), sendResult);
-  button('btn', t('Draw again'), () => { drawShirts(drawn.map(d => d.name)); showCards(); drawEl('drawHint').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
-  button('btn', t('Change the names'), () => { drawEl('drawResult').hidden = true; drawEl('drawForm').hidden = false; });
-  box.append(head, list, note, sizes, buttons);
+  if (canBuy) button('btn-red', t('Put all in the bag · {price}', { price: fmtLocal(total) }), allInBag);
+  if (fromFriend) {
+    button('btn', t('Do it with your own friends'), () => { backToNames(); drawEl('drawForm').scrollIntoView({ block: 'center' }); });
+  } else {
+    button('btn', t('Send to the group'), sendDraw);
+    button('btn', t('Deal again'), () => { drawShirts(drawn.map(d => d.name)); showCards(); drawEl('drawHint').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+    button('btn', t('Change the names'), backToNames);
+  }
+  box.append(head, list, ...(canBuy ? [note, sizes] : []), buttons);
   box.hidden = false;
 }
 
@@ -202,18 +252,25 @@ function allInBag() {
   openCart();
 }
 
-async function sendResult() {
-  const text = [t('We drew shirts:'), ...drawn.map(d => `${d.name}: ${d.shirt.name.replace(/ \([AB]\)$/, '')}`), '', t('Draw for your own friends:')].join('\n');
-  const url = 'https://www.voxclunibus.com/trekk';
+async function sendDraw() {
+  const text = t('I dealt us all a shirt. Tap your name:'), url = drawToLink();
   countStep('/steg/delt');
   if (navigator.share) { try { await navigator.share({ text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-  try { await navigator.clipboard.writeText(text + ' ' + url); showToast(t('The result is copied.')); } catch (e) {}
+  try { await navigator.clipboard.writeText(text + ' ' + url); showToast(t('The link is copied.')); } catch (e) {}
 }
 
 whenPricing(() => {
   if (isNorwegian()) document.title = 'Trekk en skjorte | Voxclunibus';
   if (PRICING.country !== 'NO') PAIRS = PAIRS.filter(x => x[0].lang !== 'nb');
   for (let i = 0; i < 4; i++) addNameRow();
+  drawEl('drawSendGo').addEventListener('click', sendDraw);
+  const sent = window.sentDraw && drawFromLink(window.sentDraw);
+  if (sent) {
+    drawn = sent;
+    fromFriend = true;
+    countStep('/steg/trekk-fra-venn');
+    openDraw();
+  }
   drawEl('drawMore').addEventListener('click', () => { const row = addNameRow(); if (row) row.querySelector('input').focus(); });
   drawEl('drawForm').addEventListener('submit', e => {
     e.preventDefault();
@@ -223,9 +280,7 @@ whenPricing(() => {
     countStep('/steg/trekk');
     drawShirts(names);
     document.activeElement.blur();
-    drawEl('drawForm').hidden = true;
-    drawEl('drawResult').hidden = false;
-    showCards();
+    openDraw();
     drawEl('drawResult').scrollIntoView({ block: 'start' });
   });
 });

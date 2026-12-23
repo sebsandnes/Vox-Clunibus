@@ -192,6 +192,12 @@ async function run() {
       const askedFor = await page.locator('#feature').innerText().catch(() => '');
       if (!/Bedøk/.test(askedFor)) fail('NO front page', 'a link with ?p=bedok does not open with the Bedøk shirts');
     }
+    // Fourthwall takes back a shirt nobody wanted only where the law says so. The shop must not promise more.
+    {
+      const said = await page.locator('body').innerText(), days = /14 days to change|14 dagers angrerett/i;
+      if (code === 'NO' && !days.test(said)) fail(`${code} front page`, 'the 14 days are not mentioned');
+      if (code === 'US' && days.test(said)) fail(`${code} front page`, 'promises 14 days to a visitor who does not get them');
+    }
     // «Trekk en skjorte»: everyone gets one shirt, two and two belong together, and all go in the bag.
     await page.goto(base + 'trekk.html', { waitUntil: 'load' });
     await page.waitForTimeout(900);

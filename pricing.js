@@ -85,6 +85,19 @@ const pricingReady = new Promise(resolve => {
 });
 function whenPricing(fn) { pricingReady.then(fn); }
 
+// The right to change your mind for 14 days follows from the law in these countries, and
+// Fourthwall honours it there. Elsewhere Fourthwall takes back faulty shirts only, so the
+// shop must not promise more than the customer will get.
+const canChangeMind = () => ['NO', 'SE', 'DK', 'FI', 'DE', 'FR', 'GB'].includes(PRICING.country);
+const promiseText = () => tr(canChangeMind() ? '14 days to change your mind.' : 'Misprint or damage? New shirt or your money back.');
+whenPricing(() => {
+  if (canChangeMind()) return;
+  document.querySelectorAll('.trust-withdraw').forEach(el => { el.textContent = 'Misprint? New shirt or your money back'; });
+  document.querySelectorAll('.cart-withdraw').forEach(el => {
+    el.innerHTML = 'Misprint or damage? New shirt or your money back. <a href="returns.html" style="text-decoration:underline">Returns</a> and <a href="terms.html" style="text-decoration:underline">terms</a>.';
+  });
+});
+
 function setCountry(code) {
   if (!COUNTRY_CODES.includes(code)) return;
   try { localStorage.setItem('vox_country', code); localStorage.removeItem('vox_pricing'); } catch (e) {}

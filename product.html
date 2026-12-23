@@ -356,7 +356,7 @@
       </div>
       <button class="btn-checkout" onclick="startCheckout()">Checkout →</button>
       <p class="cart-secure">Checkout and payment are handled by Fourthwall</p>
-      <p class="cart-secure">You have 14 days to change your mind. <a href="returns.html" style="text-decoration:underline">Returns</a>, <a href="withdrawal-form.html" style="text-decoration:underline">withdrawal form</a> and <a href="terms.html" style="text-decoration:underline">terms</a>.</p>
+      <p class="cart-secure cart-withdraw">You have 14 days to change your mind. <a href="returns.html" style="text-decoration:underline">Returns</a>, <a href="withdrawal-form.html" style="text-decoration:underline">withdrawal form</a> and <a href="terms.html" style="text-decoration:underline">terms</a>.</p>
     </div>
   </aside>
 
@@ -584,7 +584,7 @@
             <li><strong>${tr('Free shipping')}</strong> ${tr('when you buy two shirts or more')}</li>
             <li>${tr('Printed in 2–5 business days, usually delivered within two weeks')}</li>
             ${PRICING.country === 'NO' ? `<li>${tr('Norwegian VAT is paid at checkout.')} <a href="faq.html">${tr('Nothing extra on delivery')}</a></li>` : ''}
-            <li>${tr('14 days to change your mind.')} <a href="returns.html">${tr('Returns')}</a></li>
+            <li>${promiseText()} <a href="returns.html">${tr('Returns')}</a></li>
             <li>${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')} ${tr('Secure checkout, run by Fourthwall')}</li>
           </ul>
 

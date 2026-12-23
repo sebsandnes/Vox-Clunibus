@@ -199,7 +199,9 @@ async function run() {
       if (code === 'US' && days.test(said)) fail(`${code} front page`, 'promises 14 days to a visitor who does not get them');
     }
     // «Trekk en skjorte»: everyone gets one shirt, two and two belong together, and all go in the bag.
+    if (await page.locator('#siteNav a[href="trekk.html"], .group-band a[href="trekk.html"]').count() !== 2) fail(`${code} front page`, 'the draw is missing from the menu or the page');
     await page.goto(base + 'trekk.html', { waitUntil: 'load' });
+    if (await page.locator('meta[name="robots"]').count()) fail(`${code} draw`, 'hidden from search engines while it is in the menu');
     await page.waitForTimeout(900);
     await page.evaluate(() => { cart.length = 0; saveCart(); });
     const gang = ['Kari', '<img src=x onerror=window.hacked=1>'.slice(0, 20), 'Mia', 'Ola', 'Thea'];

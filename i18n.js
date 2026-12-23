@@ -15,6 +15,8 @@ const NB = {
   'Or pick another pair': 'Eller velg et annet par',
   'Or pick a pair': 'Eller velg et par', 'per shirt': 'per skjorte',
   'Get the pair': 'Kjøp paret', 'See all pairs': 'Se alle par',
+  'Who gets who?': 'Trekk en skjorte', 'Deal the shirts': 'Trekk skjorter', 'You': 'Deg',
+  'Write in your friends. Everyone is dealt one shirt, and two and two belong together. Nobody knows who until the cards are turned.': 'Skriv inn gjengen. Alle får én skjorte hver, og to og to hører sammen. Ingen vet hvem før kortene er snudd.',
   'More pairs': 'Flere par', 'Two shirts, one joke.': 'To skjorter, én vits.',
   'Two shirts, one joke. Free shipping on every pair.': 'To skjorter, én vits. Gratis frakt på alle par.',
   'Pair': 'Par', 'for both': 'for begge', 'free shipping': 'gratis frakt',

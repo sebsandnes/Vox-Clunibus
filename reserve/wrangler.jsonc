@@ -1,0 +1,15 @@
+{
+  // The reserve on Cloudflare. See README.md in this folder.
+  "name": "voxclunibus",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "..",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    // Pictures, fonts, scripts and styles are served straight away. Only pages pass through worker.js.
+    "run_worker_first": ["/*", "!/images/*", "!/fonts/*", "!/*.js", "!/*.css", "!/*.svg"]
+  }
+}

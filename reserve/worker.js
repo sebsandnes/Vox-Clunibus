@@ -7,7 +7,11 @@ import vercel from '../vercel.json';
 
 const HEADERS = vercel.routes[0].headers;
 const PREVIEW_BOTS = new RegExp(vercel.routes.find(r => r.dest === '/api/og').has[0].value);
-const VIDEO_LINK = new RegExp('^' + vercel.routes.find(r => r.dest === '/index.html').src + '$');
+// Short addresses that open a page: /tt and /ig for the front page, /trekk and /deal for the draw.
+// Read from vercel.json, so an address added there also works here.
+const SHORT = vercel.routes
+  .filter(r => r.src && !r.has && !r.status && /^\/[a-z]+\.html$/.test(r.dest || ''))
+  .map(r => [new RegExp('^' + r.src + '$'), r.dest]);
 
 function withHeaders(res) {
   const out = new Response(res.body, res);
@@ -62,7 +66,9 @@ export default {
       if (PREVIEW_BOTS.test(request.headers.get('user-agent') || '')) return withHeaders(await run(og, request, url));
       return withHeaders(await page('/product.html'));
     }
-    if (url.pathname === '/' || VIDEO_LINK.test(url.pathname)) return withHeaders(await page('/index.html'));
+    if (url.pathname === '/') return withHeaders(await page('/index.html'));
+    const short = SHORT.find(([src]) => src.test(url.pathname));
+    if (short) return withHeaders(await page(short[1]));
     const file = await env.ASSETS.fetch(request);
     if (file.status !== 404) return withHeaders(file);
     return withHeaders(new Response((await page('/404.html')).body, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));

@@ -182,66 +182,6 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_work_a", hidden: true,
-    pair: "par_work_b",
-    name: "I'm Hard at Work",
-    pairName: "I'm hard at work",
-    pairBlurb: "One of you is busy at the office. The other one happens to be called Work.",
-    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
-    price: 24.99,
-    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
-    image: "images/fw/work_a-0.webp",
-    images: ["images/fw/work_a-0.webp", "images/fw/work_a-m1.webp", "images/fw/work_a-m2.webp"],
-    variants: {
-      White: { S: "48f958e7-b813-4aa5-9c8e-e080535eb7ec", M: "34c7d81a-8363-4cbe-9781-acc35fa93661", L: "596884a6-48a8-4118-b288-9b2430510572", XL: "6d943763-b7d3-4e12-81b2-700f2517d22b", "2XL": "90cce5ec-93c3-4080-a046-afadd4107079", "3XL": "842b3809-ed57-41d3-bb91-ae3857c5cb65" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_work_b", hidden: true,
-    pair: "par_work_a",
-    name: "I'm Work",
-    description: "The other half of the pair. Stand next to the person wearing shirt A.",
-    price: 25.00,
-    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
-    image: "images/fw/work_b-0.webp",
-    images: ["images/fw/work_b-0.webp", "images/fw/work_b-m1.webp", "images/fw/work_b-m2.webp"],
-    variants: {
-      White: { S: "65b672a6-7ae2-4845-9025-ef4c901573ad", M: "c0f99a86-91c4-4bb7-9f1d-411a746a7c54", L: "429edf18-202a-4d9c-a5a2-25b183b2d94f", XL: "818fa3f8-3fb5-44ab-ad72-e0ce02e9b9f3", "2XL": "d4d9f31e-93f9-4633-957e-e2ae6f0a1168", "3XL": "feb62443-4fd5-4a0e-9b42-d15112c38620" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_pressure_a", hidden: true,
-    pair: "par_pressure_b",
-    name: "I'm Under Pressure",
-    pairName: "I'm under pressure",
-    pairBlurb: "One of you has a lot on at the moment. The other one happens to be called Pressure.",
-    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
-    price: 24.99,
-    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
-    image: "images/fw/pressure_a-0.webp",
-    images: ["images/fw/pressure_a-0.webp", "images/fw/pressure_a-m1.webp", "images/fw/pressure_a-m2.webp"],
-    variants: {
-      White: { S: "4ca894e7-25f0-4f79-85ea-8726a004ae2b", M: "1fe2f073-40a3-4966-95cf-aa25261db281", L: "f51504e6-d6cd-4322-89a7-21a46bce6ce0", XL: "9a9e36c7-c33b-4846-b83a-ff38d6d91c01", "2XL": "7d9ff6e1-4d8c-47fc-9420-5a8c05a854f0", "3XL": "4c483bb7-959e-4103-b730-596fe10d5adf" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_pressure_b", hidden: true,
-    pair: "par_pressure_a",
-    name: "I'm Pressure",
-    description: "The other half of the pair. Stand next to the person wearing shirt A.",
-    price: 25.00,
-    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
-    image: "images/fw/pressure_b-0.webp",
-    images: ["images/fw/pressure_b-0.webp", "images/fw/pressure_b-m1.webp", "images/fw/pressure_b-m2.webp"],
-    variants: {
-      White: { S: "78e44511-38b4-4050-933e-edbcab60b7e7", M: "24cdd97a-2e6e-48f3-a95d-0f78e4a563d7", L: "97a6c40b-e65e-48bd-a6bf-85b3b0ccdcb0", XL: "fc6b9681-3445-4b54-bd54-faf61b09519a", "2XL": "97c35be1-a7be-432a-b831-f9772b918b14", "3XL": "66a4d94d-e8b4-42c3-b1d1-c8fdc19bc212" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
     id: "par_nailed_a",
     pair: "par_nailed_b",
     name: "I Nailed It",
@@ -268,222 +208,6 @@ const PRODUCTS = [
     images: ["images/fw/nailed_b-0.webp", "images/fw/nailed_b-m1.webp", "images/fw/nailed_b-m2.webp"],
     variants: {
       White: { S: "c58bb0ff-f314-45c4-90d9-26d8953b3d83", M: "1a54d894-00ce-4221-8713-6d88f1e3bc2f", L: "7ba2e0f9-0044-4b65-a6d6-f150a59fec29", XL: "04aa9fda-f9a6-4cba-aa1a-196dd0b8be43", "2XL": "5c64859e-0e43-4e46-8c0f-6cd99647d6b5", "3XL": "219e6018-eaf4-4ae8-9190-e963acc3d7e5" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_baggage_a", hidden: true,
-    pair: "par_baggage_b",
-    name: "I Come With Baggage",
-    pairName: "I come with baggage",
-    pairBlurb: "One of you never travels light. The other one happens to be called Baggage.",
-    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
-    price: 24.99,
-    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
-    image: "images/fw/baggage_a-0.webp",
-    images: ["images/fw/baggage_a-0.webp", "images/fw/baggage_a-m1.webp", "images/fw/baggage_a-m2.webp"],
-    variants: {
-      White: { S: "6104eb4b-950e-414a-9d5e-e252621e8b3a", M: "b903dc4a-6405-40ad-8a81-77c6de8e4918", L: "194b1750-70dc-4f3b-9667-0cc3cbea9aa2", XL: "1c428fef-3325-4e59-aadf-3b7f1e68f0b6", "2XL": "065a7072-02cc-4aae-9203-4f053ceb9b1c", "3XL": "f35077ee-6a11-4d59-89dc-3e2ddd2ce699" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_baggage_b", hidden: true,
-    pair: "par_baggage_a",
-    name: "I'm Baggage",
-    description: "The other half of the pair. Stand next to the person wearing shirt A.",
-    price: 25.00,
-    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
-    image: "images/fw/baggage_b-0.webp",
-    images: ["images/fw/baggage_b-0.webp", "images/fw/baggage_b-m1.webp", "images/fw/baggage_b-m2.webp"],
-    variants: {
-      White: { S: "d579786f-3f84-4dd2-91fd-97d594398219", M: "6411f7cb-88fd-49f6-838a-ffd5718b8283", L: "0d365878-07ff-4d6c-9908-92aa03993531", XL: "554649d8-e917-4bb9-b238-939f4645caae", "2XL": "63a1af7d-28de-40df-9887-a148b3f6e014", "3XL": "a75333df-52a7-4dcb-bfd7-034b9cb7826f" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_charm_a", hidden: true,
-    pair: "par_charm_b",
-    name: "I Turn On the Charm",
-    pairName: "I turn on the charm",
-    pairBlurb: "One of you is good with people. The other one happens to be called the Charm.",
-    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
-    price: 24.99,
-    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
-    image: "images/fw/charm_a-0.webp",
-    images: ["images/fw/charm_a-0.webp", "images/fw/charm_a-m1.webp", "images/fw/charm_a-m2.webp"],
-    variants: {
-      White: { S: "5aafbd2a-60a5-47f8-9fa3-d3ff5ecde15f", M: "3dbecf26-7dff-4194-aec0-7963bf8471f8", L: "08df9c6f-42e5-4ea1-9dce-99fa5db3678a", XL: "15e5241d-2534-4cd6-8393-bca07d1462fc", "2XL": "725a5f14-ec86-4e42-b324-e15d90408093", "3XL": "33b426c7-1dd6-4584-a752-11c219ab1fa3" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_charm_b", hidden: true,
-    pair: "par_charm_a",
-    name: "I'm the Charm",
-    description: "The other half of the pair. Stand next to the person wearing shirt A.",
-    price: 25.00,
-    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
-    image: "images/fw/charm_b-0.webp",
-    images: ["images/fw/charm_b-0.webp", "images/fw/charm_b-m1.webp", "images/fw/charm_b-m2.webp"],
-    variants: {
-      White: { S: "14169555-c56c-41f2-85b5-3365d9694079", M: "945b547f-cd88-4273-8dd5-20823370a4bc", L: "6bb59b8c-e576-4788-abe3-001f62dcbf9b", XL: "942051ff-4889-4842-9a5b-3578a8efbe5f", "2XL": "6eab641c-f2f5-4f1f-8352-3966ddb79a3b", "3XL": "ea727a56-34b7-4d00-ae7a-fd1d6e1ea304" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_handful_a", hidden: true,
-    pair: "par_handful_b",
-    name: "I Have My Hands Full",
-    pairName: "I have my hands full",
-    pairBlurb: "One of you is very busy. The other one is the reason.",
-    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
-    price: 24.99,
-    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
-    image: "images/fw/handful_a-0.webp",
-    images: ["images/fw/handful_a-0.webp", "images/fw/handful_a-m1.webp", "images/fw/handful_a-m2.webp"],
-    variants: {
-      White: { S: "b805a555-2e81-48fb-a032-e07170a039fb", M: "4c7a36b8-8f13-49ba-895a-c5bb61ef5a44", L: "40cafef6-37fc-4315-a399-bf57d2c59e2f", XL: "ef32e2be-7ade-4212-b609-7471f1eb3423", "2XL": "438b1179-db75-448a-a043-ea5e01a4b186", "3XL": "f34f243f-64d3-4ccf-af35-e1677827917b" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_handful_b", hidden: true,
-    pair: "par_handful_a",
-    name: "I'm a Handful",
-    description: "The other half of the pair. Stand next to the person wearing shirt A.",
-    price: 25.00,
-    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
-    image: "images/fw/handful_b-0.webp",
-    images: ["images/fw/handful_b-0.webp", "images/fw/handful_b-m1.webp", "images/fw/handful_b-m2.webp"],
-    variants: {
-      White: { S: "21060eba-ae6f-43bb-a9b3-1dbd5bc65a8c", M: "73fe93e8-e018-476f-b145-ca030dc7c87a", L: "5942ee0a-54f1-4c89-9392-07e3fbbd2e92", XL: "54285ad9-171b-4271-8bd7-884569710ca3", "2XL": "8993a896-da76-4dbe-bcc3-b4842afb87a9", "3XL": "c503dbfb-cb42-4cf5-8acd-a9d618dda2be" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_close_a", hidden: true,
-    pair: "par_close_b",
-    name: "I'm Almost There",
-    pairName: "I'm almost there",
-    pairBlurb: "A shirt for the one who is always ready on time. And one for the one who is not.",
-    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
-    price: 24.99,
-    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
-    image: "images/fw/close_a-0.webp",
-    images: ["images/fw/close_a-0.webp", "images/fw/close_a-m1.webp", "images/fw/close_a-m2.webp"],
-    variants: {
-      White: { S: "3a7a5c1f-7c58-45f0-8ec7-a1ef22f063cd", M: "6eaca2e2-cd91-4e1a-871d-8bc5c5347bdb", L: "3cfa18d1-da41-46a5-93ed-d1c041802d63", XL: "b61ac38a-75ca-4b90-976d-701539f01673", "2XL": "f9d44a9f-6b95-40d5-8da3-4e953618de27", "3XL": "91c61e35-56b6-4c7a-a002-cf6f8aa77d0b" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_close_b", hidden: true,
-    pair: "par_close_a",
-    name: "I'm Not Even Close",
-    description: "The other half of the pair. Stand next to the person wearing shirt A.",
-    price: 25.00,
-    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
-    image: "images/fw/close_b-0.webp",
-    images: ["images/fw/close_b-0.webp", "images/fw/close_b-m1.webp", "images/fw/close_b-m2.webp"],
-    variants: {
-      White: { S: "623ec7dc-03c0-42ef-bf9c-aa7fca570bff", M: "94d9a3d9-6a34-4489-b11d-af4a5a3f9f6c", L: "3615289c-48b2-4573-8689-d19ac0bc4a45", XL: "91d48283-1820-4baa-8519-a06fa7055bd1", "2XL": "1f394a41-3208-4154-b240-11e7cca08208", "3XL": "4beeebc2-9122-4db3-bb1c-6b40bf35f085" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_stari_a", hidden: true,
-    pair: "par_stari_b",
-    name: "Jeg står i det",
-    pairName: "Jeg står i det",
-    lang: "nb",
-    pairBlurb: "Den ene holder ut. Den andre heter tilfeldigvis Det.",
-    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
-    price: 24.99,
-    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
-    image: "images/fw/stari_a-0.webp",
-    images: ["images/fw/stari_a-0.webp", "images/fw/stari_a-m1.webp", "images/fw/stari_a-m2.webp"],
-    variants: {
-      White: { S: "c721d193-c816-4e32-b06c-3362a7f3bc02", M: "38f88cf2-777d-4fd7-b648-af94d0d0cdcb", L: "a644fa93-6c7d-4d12-bd28-6407628c151d", XL: "39ff636d-6b6a-4fe3-95c7-1af93c2b354e", "2XL": "66101638-3eef-4162-8a1c-11039db52411", "3XL": "b03a2fdc-2809-41d8-8ce0-19c950b20f51" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_stari_b", hidden: true,
-    pair: "par_stari_a",
-    name: "Jeg er Det",
-    lang: "nb",
-    description: "The other half of the pair. Stand next to the person wearing shirt A.",
-    price: 25.00,
-    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
-    image: "images/fw/stari_b-0.webp",
-    images: ["images/fw/stari_b-0.webp", "images/fw/stari_b-m1.webp", "images/fw/stari_b-m2.webp"],
-    variants: {
-      White: { S: "fec75f76-68e0-42b2-8db2-e681fbeaddec", M: "b5217075-8c15-41ec-bc91-3db0138f4d7d", L: "5889dd3c-fadf-4f73-913c-91dc065017d7", XL: "6c9ed9c5-65d9-4e90-a1db-c06d47616691", "2XL": "b3aa4b97-6466-4203-a158-8d21a185670c", "3XL": "1633b82c-854d-4718-9f1d-39b7eaf5971d" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_snart_a", hidden: true,
-    pair: "par_snart_b",
-    name: "Jeg kommer snart",
-    pairName: "Jeg kommer snart",
-    lang: "nb",
-    pairBlurb: "En skjorte til den som er på vei. Og én til den som ikke har gått hjemmefra ennå.",
-    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
-    price: 24.99,
-    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
-    image: "images/fw/snart_a-0.webp",
-    images: ["images/fw/snart_a-0.webp", "images/fw/snart_a-m1.webp", "images/fw/snart_a-m2.webp"],
-    variants: {
-      White: { S: "2b3db423-69ea-488a-beca-3d2f86634df5", M: "0062f91f-daf1-4c3e-8d81-a1012f13d268", L: "231bc581-e833-4133-a120-31112d05406a", XL: "7d367340-94d0-449b-b36b-0ccbb5a55767", "2XL": "bd29ed14-260f-422f-8b2a-f769c8eba86b", "3XL": "588e1b96-3aa7-4b14-8ae7-19aa79347818" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_snart_b", hidden: true,
-    pair: "par_snart_a",
-    name: "Jeg er ikke i nærheten",
-    lang: "nb",
-    description: "The other half of the pair. Stand next to the person wearing shirt A.",
-    price: 25.00,
-    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
-    image: "images/fw/snart_b-0.webp",
-    images: ["images/fw/snart_b-0.webp", "images/fw/snart_b-m1.webp", "images/fw/snart_b-m2.webp"],
-    variants: {
-      White: { S: "9ec69260-3f32-440e-8277-0acc52b69e53", M: "565c39a7-2b62-4758-b192-052421291660", L: "cfb9a9b6-196d-4df9-9009-b149517583fd", XL: "8bc41ad6-8530-40a8-99ba-e0c42ad93ae1", "2XL": "be634536-33dd-43fa-a8a7-362766721a5a", "3XL": "1c9533f4-cc3d-48bb-81ca-d75a1e99b721" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_scoret_a", hidden: true,
-    pair: "par_scoret_b",
-    name: "Jeg scoret",
-    pairName: "Jeg scoret",
-    lang: "nb",
-    pairBlurb: "Den ene hadde en god kamp. Den andre er målet.",
-    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
-    price: 24.99,
-    priceBySize: { "2XL": 26.99, "3XL": 28.99 },
-    image: "images/fw/scoret_a-0.webp",
-    images: ["images/fw/scoret_a-0.webp", "images/fw/scoret_a-m1.webp", "images/fw/scoret_a-m2.webp"],
-    variants: {
-      White: { S: "d8279b8d-7227-4407-a4aa-ceff89cd3544", M: "edaed9d9-b42a-45d0-88c7-001ef88dcc2c", L: "3ac5a0df-640d-47f9-954d-c66bd2d60464", XL: "954d4c2f-2b57-4ec8-a9f9-000865e9930c", "2XL": "ac134c40-69b9-4cf1-8899-68ed4d11561d", "3XL": "cf62364f-f1f4-46e9-8b7c-e772d4fa3e91" }
-    },
-    defaultColor: "White", availableColors: ["White"]
-  },
-  {
-    id: "par_scoret_b", hidden: true,
-    pair: "par_scoret_a",
-    name: "Jeg er Målet",
-    lang: "nb",
-    description: "The other half of the pair. Stand next to the person wearing shirt A.",
-    price: 25.00,
-    priceBySize: { "2XL": 27.00, "3XL": 29.00 },
-    image: "images/fw/scoret_b-0.webp",
-    images: ["images/fw/scoret_b-0.webp", "images/fw/scoret_b-m1.webp", "images/fw/scoret_b-m2.webp"],
-    variants: {
-      White: { S: "30db6346-0436-4abd-979d-921ac9a99bfb", M: "6d6d2c17-f5d2-493c-a8df-9a16deb6de8b", L: "269cc38e-0cde-40dd-bb7b-3ac2196f30da", XL: "66a0fb2f-2ac3-40fe-99fb-76cdb30e8fb3", "2XL": "a5bdafa4-ab3c-4041-88f9-21ed958a46ff", "3XL": "80f69645-01ef-40c4-8699-179557d67cdb" }
     },
     defaultColor: "White", availableColors: ["White"]
   },
@@ -518,7 +242,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_goals_a", hidden: true,
+    id: "par_goals_a",
     pair: "par_goals_b",
     name: "I Smash Goals",
     pairName: "I smash goals",
@@ -534,7 +258,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_goals_b", hidden: true,
+    id: "par_goals_b",
     pair: "par_goals_a",
     name: "I'm Goals",
     description: "The other half of the pair. Stand next to the person wearing shirt A.",
@@ -608,7 +332,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_sol_a", hidden: true,
+    id: "par_sol_a",
     pair: "par_sol_b",
     name: "Jeg slikker sol",
     pairName: "Jeg slikker sol",
@@ -625,7 +349,7 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
-    id: "par_sol_b", hidden: true,
+    id: "par_sol_b",
     pair: "par_sol_a",
     name: "Jeg er Sol",
     lang: "nb",

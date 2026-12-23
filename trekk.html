@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <base href="/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Write in your friends and let everyone draw a shirt. Two and two belong together, and nobody knows who until the cards are turned." />
+  <title>Draw a shirt | Voxclunibus</title>
+  <!-- Not linked from the menu yet. Take this line away when it is. -->
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://www.voxclunibus.com/trekk.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Voxclunibus" />
+  <meta property="og:title" content="Draw a shirt | Voxclunibus" />
+  <meta property="og:description" content="Everyone draws a shirt. Two and two belong together. Who gets who?" />
+  <meta property="og:url" content="https://www.voxclunibus.com/trekk.html" />
+  <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20261224c" />
+  <style>
+    .draw { max-width: 1100px; margin: 0 auto; padding: 44px 32px 72px; }
+    .draw-intro h1 { font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: clamp(42px, 7vw, 84px); line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .draw-intro p { font-size: 18px; line-height: 1.5; max-width: 54ch; }
+    .draw-form { margin-top: 28px; max-width: 560px; }
+    .draw-names { display: grid; gap: 10px; }
+    .draw-row { display: grid; grid-template-columns: 1fr 44px; gap: 8px; }
+    .draw-row input { font: inherit; font-size: 17px; padding: 12px 14px; border: 2px solid var(--black); background: var(--white); color: var(--black); border-radius: 0; min-width: 0; }
+    .draw-row button { font: inherit; font-size: 18px; border: 0; background: none; cursor: pointer; color: var(--gray); }
+    .draw-row button[hidden] { display: block; visibility: hidden; }
+    .draw-more { font: inherit; font-weight: 700; background: none; border: 0; padding: 14px 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; color: var(--black); }
+    .draw-more[hidden] { display: none; }
+    .draw-form .btn-red { display: block; width: 100%; margin-top: 6px; }
+    .draw-small { font-size: 14px; color: var(--gray); margin-top: 16px; }
+    .draw-result { scroll-margin-top: calc(var(--header-h) + 4px); }
+    .draw-hint { font-size: 18px; font-weight: 700; margin: 18px 0 14px; min-height: 1.5em; }
+    .draw-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .draw-card { font: inherit; padding: 0; border: 0; background: none; cursor: pointer; perspective: 900px; color: var(--black); text-align: left; }
+    .draw-card[aria-disabled="true"] { cursor: default; }
+    .draw-inner { display: block; position: relative; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.3, .7, .3, 1.2); aspect-ratio: 1 / 1.18; }
+    .draw-card.turned .draw-inner { transform: rotateY(180deg); }
+    .draw-side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 2px solid var(--black); display: flex; flex-direction: column; overflow: hidden; }
+    .draw-back { background: var(--yellow); justify-content: space-between; padding: 14px; }
+    .draw-back b { font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: clamp(24px, 6vw, 34px); line-height: 1; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+    .draw-back span { font-size: 14px; font-weight: 600; }
+    .draw-front { background: var(--white); transform: rotateY(180deg); }
+    .draw-front img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; background: var(--tile); }
+    .draw-front b { font-size: 16px; padding: 10px 12px; border-top: 2px solid var(--black); overflow-wrap: anywhere; }
+    .draw-card.pair-lit .draw-front { background: var(--yellow); }
+    .draw-after { margin-top: 32px; }
+    .draw-after h2 { font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: 34px; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .draw-pairs { list-style: none; padding: 0; margin: 0 0 28px; border-top: 2px solid var(--black); }
+    .draw-pairs li { border-bottom: 2px solid var(--black); padding: 14px 0; font-size: 18px; line-height: 1.4; }
+    .draw-pairs small { display: block; font-size: 15px; color: var(--gray); margin-top: 2px; }
+    .draw-sizes { display: grid; gap: 10px; max-width: 560px; margin-bottom: 18px; }
+    .draw-sizes label { display: grid; grid-template-columns: 1fr 130px; gap: 10px; align-items: center; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+    .draw-sizes select { font: inherit; font-size: 16px; padding: 11px 8px; border: 2px solid var(--black); background: var(--white); color: var(--black); border-radius: 0; }
+    .draw-sizes select.missing { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .draw-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 768px) {
+      .draw { padding: 24px 16px 56px; }
+      .draw-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .draw-front b { font-size: 14px; padding: 8px 10px; }
+      .draw-buttons { flex-direction: column; }
+      .draw-buttons .btn, .draw-buttons .btn-red { width: 100%; padding-left: 12px; padding-right: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .draw-inner { transition: none; } }
+  </style>
+  <!-- Visitor counting without cookies (Vercel Web Analytics). -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <a href="/" class="logo">voxclunibus</a>
+    <nav id="siteNav">
+      <a href="pairs.html">Pairs</a>
+      <a href="singles.html">Singles</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-right">
+      <button class="cart-btn" onclick="openCart()" aria-label="Open your bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))" aria-expanded="false" aria-label="Menu" aria-controls="siteNav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="promo-strip"><span><strong>Buy any two shirts</strong> and shipping is free</span></div>
+
+  <main class="draw" id="draw">
+    <div class="draw-intro">
+      <h1 data-nb="Trekk en skjorte">Draw a shirt</h1>
+      <p data-nb="Skriv inn gjengen. Alle får én skjorte hver. To og to hører sammen, og ingen vet hvem før kortene er snudd.">Write in your friends. Everyone gets one shirt. Two and two belong together, and nobody knows who until the cards are turned.</p>
+    </div>
+
+    <form class="draw-form" id="drawForm" autocomplete="off">
+      <div class="draw-names" id="drawNames"></div>
+      <button type="button" class="draw-more" id="drawMore" data-nb="Én til">One more</button>
+      <button type="submit" class="btn-red" id="drawGo" data-nb="Trekk skjorter">Draw shirts</button>
+      <p class="draw-small" data-nb="Navnene blir på telefonen din. Vi ser dem aldri.">The names stay on your phone. We never see them.</p>
+    </form>
+
+    <div class="draw-result" id="drawResult" hidden>
+      <p class="draw-hint" id="drawHint" role="status"></p>
+      <div class="draw-cards" id="drawCards"></div>
+      <div class="draw-after" id="drawAfter" hidden></div>
+    </div>
+  </main>
+
+  <!-- CART DRAWER -->
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-header">
+      <h3 id="cartTitle">Your bag</h3>
+      <button onclick="closeCart()" class="close-btn" aria-label="Close bag">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Your bag is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-lines" id="cartLines"></div>
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn-checkout" onclick="startCheckout()">Checkout →</button>
+      <p class="cart-secure">Checkout and payment are handled by Fourthwall</p>
+      <p class="cart-secure">You have 14 days to change your mind. <a href="returns.html" style="text-decoration:underline">Returns</a>, <a href="withdrawal-form.html" style="text-decoration:underline">withdrawal form</a> and <a href="terms.html" style="text-decoration:underline">terms</a>.</p>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">voxclunibus</span>
+        <div class="footer-social">
+          <a href="https://www.tiktok.com/@voxclunibus" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/voxclunibus" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h4>Shop</h4>
+        <a href="pairs.html">Pairs</a>
+        <a href="singles.html">Singles</a>
+        <a href="faq.html#sizing">Size guide</a>
+      </div>
+      <div class="footer-links-group">
+        <h4>Help</h4>
+        <a href="faq.html">FAQ</a>
+        <a href="returns.html">Returns</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-links-group">
+        <h4>Company</h4>
+        <a href="about.html">About us</a>
+        <a href="mailto:support@voxclunibus.com">support@voxclunibus.com</a>
+      </div>
+      <div class="footer-links-group">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© Voxclunibus. All rights reserved. Printed on demand.</p>
+    </div>
+  </footer>
+
+  <script src="pricing.js?v=20261224c"></script>
+  <script src="i18n.js?v=20261224c"></script>
+  <script src="cart.js?v=20261224c"></script>
+  <script src="products.js?v=20261224c"></script>
+  <script src="main.js?v=20261224c"></script>
+  <script src="trekk.js?v=20261224c"></script>
+  <script src="cookie-banner.js?v=20261224c"></script>
+</body>
+</html>

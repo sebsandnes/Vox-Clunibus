@@ -113,62 +113,6 @@
       "description": "Norwegian for I got an A in business economics (stop whining)."
     },
     {
-      "key": "work_a",
-      "name": "I'm Hard at Work (A)",
-      "design": "designs/work_a.png",
-      "price": 24.99,
-      "description": "One half of a matching pair with shirt B.",
-      "text": "I'M HARD|AT WORK",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "work_b",
-      "name": "I'm Work (B)",
-      "design": "designs/work_b.png",
-      "price": 25.0,
-      "description": "The other half of the pair with shirt A.",
-      "text": "I'M WORK",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "pressure_a",
-      "name": "I'm Under Pressure (A)",
-      "design": "designs/pressure_a.png",
-      "price": 24.99,
-      "description": "One half of a matching pair with shirt B.",
-      "text": "I'M UNDER|PRESSURE",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "pressure_b",
-      "name": "I'm Pressure (B)",
-      "design": "designs/pressure_b.png",
-      "price": 25.0,
-      "description": "The other half of the pair with shirt A.",
-      "text": "I'M PRESSURE",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
       "key": "nailed_a",
       "name": "I Nailed It (A)",
       "design": "designs/nailed_a_2.png",
@@ -189,202 +133,6 @@
       "price": 25.0,
       "description": "The other half of the pair with shirt A.",
       "text": "I'M IT",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "baggage_a",
-      "name": "I Come With Baggage (A)",
-      "design": "designs/baggage_a.png",
-      "price": 24.99,
-      "description": "One half of a matching pair with shirt B.",
-      "text": "I COME WITH|BAGGAGE",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "baggage_b",
-      "name": "I'm Baggage (B)",
-      "design": "designs/baggage_b.png",
-      "price": 25.0,
-      "description": "The other half of the pair with shirt A.",
-      "text": "I'M BAGGAGE",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "charm_a",
-      "name": "I Turn On the Charm (A)",
-      "design": "designs/charm_a.png",
-      "price": 24.99,
-      "description": "One half of a matching pair with shirt B.",
-      "text": "I TURN ON|THE CHARM",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "charm_b",
-      "name": "I'm the Charm (B)",
-      "design": "designs/charm_b.png",
-      "price": 25.0,
-      "description": "The other half of the pair with shirt A.",
-      "text": "I'M THE CHARM",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "handful_a",
-      "name": "I Have My Hands Full (A)",
-      "design": "designs/handful_a.png",
-      "price": 24.99,
-      "description": "One half of a matching pair with shirt B.",
-      "text": "I HAVE MY|HANDS FULL",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "handful_b",
-      "name": "I'm a Handful (B)",
-      "design": "designs/handful_b.png",
-      "price": 25.0,
-      "description": "The other half of the pair with shirt A.",
-      "text": "I'M A HANDFUL",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "close_a",
-      "name": "I'm Almost There (A)",
-      "design": "designs/close_a.png",
-      "price": 24.99,
-      "description": "One half of a matching pair with shirt B.",
-      "text": "I'M ALMOST|THERE",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "close_b",
-      "name": "I'm Not Even Close (B)",
-      "design": "designs/close_b.png",
-      "price": 25.0,
-      "description": "The other half of the pair with shirt A.",
-      "text": "I'M NOT|EVEN CLOSE",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "stari_a",
-      "name": "Jeg står i det (A)",
-      "design": "designs/stari_a.png",
-      "price": 24.99,
-      "description": "One half of a matching pair with shirt B.",
-      "text": "JEG STÅR|I DET",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "stari_b",
-      "name": "Jeg er Det (B)",
-      "design": "designs/stari_b.png",
-      "price": 25.0,
-      "description": "The other half of the pair with shirt A.",
-      "text": "JEG ER DET",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "snart_a",
-      "name": "Jeg kommer snart (A)",
-      "design": "designs/snart_a.png",
-      "price": 24.99,
-      "description": "One half of a matching pair with shirt B.",
-      "text": "JEG KOMMER|SNART",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "snart_b",
-      "name": "Jeg er ikke i nærheten (B)",
-      "design": "designs/snart_b.png",
-      "price": 25.0,
-      "description": "The other half of the pair with shirt A.",
-      "text": "JEG ER IKKE|I NÆRHETEN",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "scoret_a",
-      "name": "Jeg scoret (A)",
-      "design": "designs/scoret_a.png",
-      "price": 24.99,
-      "description": "One half of a matching pair with shirt B.",
-      "text": "JEG SCORET",
-      "photos": [
-        0,
-        1,
-        3,
-        4
-      ]
-    },
-    {
-      "key": "scoret_b",
-      "name": "Jeg er Målet (B)",
-      "design": "designs/scoret_b.png",
-      "price": 25.0,
-      "description": "The other half of the pair with shirt A.",
-      "text": "JEG ER MÅLET",
       "photos": [
         0,
         1,
@@ -564,7 +312,7 @@
     }
   ],
   "placement": "FULL_REGION",
-  "archiveRetired": false,
+  "archiveRetired": true,
   "photos": [
     0,
     1,
@@ -572,8 +320,23 @@
     6
   ],
   "retire": [
-    "tap_a_back",
-    "tap_b_back",
-    "eat_a_back"
+    "work_a",
+    "work_b",
+    "pressure_a",
+    "pressure_b",
+    "baggage_a",
+    "baggage_b",
+    "charm_a",
+    "charm_b",
+    "handful_a",
+    "handful_b",
+    "close_a",
+    "close_b",
+    "stari_a",
+    "stari_b",
+    "snart_a",
+    "snart_b",
+    "scoret_a",
+    "scoret_b"
   ]
 }

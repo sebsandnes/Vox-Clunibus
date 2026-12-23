@@ -16,7 +16,7 @@ const VISITORS = {
   NO: { country: 'NO', currency: 'NOK', rate: 10, vat: 0.25, shippingUsd: 10.39 },
   US: { country: 'US', currency: 'USD', rate: 1, vat: null, shippingUsd: null },
 };
-const PAGES = ['index.html', 'pairs.html', 'faq.html', 'returns.html', 'contact.html', 'terms.html', 'privacy.html', 'withdrawal-form.html', 'about.html', 'gift.html'];
+const PAGES = ['index.html', 'pairs.html', 'faq.html', 'returns.html', 'contact.html', 'terms.html', 'privacy.html', 'withdrawal-form.html', 'about.html', 'gift.html', 'trekk.html'];
 // Words that only belong in one of the two languages.
 const ENGLISH = /\b(shipping|checkout|your bag|add to bag|returns|the pair|free on two)\b/i;
 const NORWEGIAN = /\b(frakt|handlekurv|kassen|angrerett|størrelse|skjorter)\b/i;
@@ -192,6 +192,46 @@ async function run() {
       const askedFor = await page.locator('#feature').innerText().catch(() => '');
       if (!/Bedøk/.test(askedFor)) fail('NO front page', 'a link with ?p=bedok does not open with the Bedøk shirts');
     }
+    // «Trekk en skjorte»: everyone gets one shirt, two and two belong together, and all go in the bag.
+    await page.goto(base + 'trekk.html', { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    await page.evaluate(() => { cart.length = 0; saveCart(); });
+    const gang = ['Kari', '<img src=x onerror=window.hacked=1>'.slice(0, 20), 'Mia', 'Ola', 'Thea'];
+    for (let i = 0; i < gang.length; i++) {
+      if (await page.locator('.draw-row').count() <= i) await page.locator('#drawMore').click();
+      await page.locator('.draw-row input').nth(i).fill(gang[i]);
+    }
+    await page.locator('#drawGo').click();
+    await page.waitForTimeout(400);
+    if (await page.locator('.draw-card').count() !== 5) fail(`${code} draw`, 'not everyone got a card');
+    if (await page.locator('.draw-card img[src="x"]').count()) fail(`${code} draw`, 'a name was read as code');
+    for (let i = 0; i < 5; i++) await page.locator('.draw-card').nth(i).click();
+    await page.waitForTimeout(1700);
+    const drew = await page.evaluate(() => ({ alone: drawn.filter(d => d.pair === null).length, pairs: drawn.filter(d => d.pair !== null).every(d => drawn.some(x => x !== d && x.pair === d.pair && x.shirt.id === d.shirt.pair)), ids: new Set(drawn.map(d => d.shirt.id)).size, norsk: drawn.some(d => d.shirt.lang === 'nb') }));
+    if (drew.alone !== 1 || !drew.pairs || drew.ids !== 5) fail(`${code} draw`, `the shirts do not belong together: ${JSON.stringify(drew)}`);
+    if (code === 'US' && drew.norsk) fail(`${code} draw`, 'an American got a Norwegian shirt');
+    await a11y(page, `${code} draw`);
+    // The draw can be sent as a link. The friend gets the same shirts, face down, and the names are gone from the address.
+    const sent = await page.evaluate(() => ({ link: drawToLink(), who: drawn.map(d => [d.name, d.shirt.id]) }));
+    const friend = await page.context().newPage();
+    await friend.goto(base + 'trekk.html#' + sent.link.split('#')[1], { waitUntil: 'load' });
+    await friend.waitForTimeout(900);
+    const got = await friend.evaluate(() => ({ who: drawn.map(d => [d.name, d.shirt.id]), hash: location.hash, down: !document.querySelector('.draw-card.turned'), form: document.getElementById('drawForm').hidden }));
+    if (JSON.stringify(got.who) !== JSON.stringify(sent.who) || !got.down || !got.form) fail(`${code} sent draw`, `the friend sees something else: ${JSON.stringify(got)}`);
+    if (got.hash) fail(`${code} sent draw`, 'the names are still in the address');
+    await a11y(friend, `${code} sent draw`);
+    await friend.goto(base + 'trekk.html?x#W1siYSIsIm5vIl1d', { waitUntil: 'load' });
+    await friend.waitForTimeout(600);
+    if (await friend.evaluate(() => document.getElementById('drawForm').hidden)) fail(`${code} sent draw`, 'a broken link does not lead to the form');
+    await friend.close();
+    await page.locator('.draw-buttons .btn-red').click();
+    if (await page.locator('.draw-sizes select.missing').count() !== 5) fail(`${code} draw`, 'missing sizes are not pointed out');
+    for (const pick of await page.locator('.draw-sizes select').all()) await pick.selectOption('L');
+    await page.locator('.draw-buttons .btn-red').click();
+    await page.waitForTimeout(400);
+    if (await page.evaluate(() => cart.length) !== 5) fail(`${code} draw`, 'not all shirts are in the bag');
+    await page.evaluate(() => { cart.length = 0; saveCart(); closeCart(); });
+
     // Asking to buy without a size points at the size row.
     await page.goto(base + 'product.html?id=' + shown.find(p => p.pairName).id, { waitUntil: 'load' });
     await page.waitForTimeout(900);

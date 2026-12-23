@@ -335,28 +335,42 @@
       6
     ]
   },
-  "_retired": [],
+  "_retired": [
+    "1db208ac-d06a-4781-8941-2ea08e6c9de3",
+    "93b2227e-501b-40b1-b610-f8476c7f348d"
+  ],
   "bedok_a": {
     "design": "designs/bedok_a.png",
-    "productId": "1db208ac-d06a-4781-8941-2ea08e6c9de3",
-    "name": "Jeg strøk i Bedøk",
-    "price": 24.99,
+    "productId": "9c219f85-bbd5-48ce-88dd-77bbc5c0da5e",
+    "name": "Jeg strøk i Bedøk 2026",
+    "price": 23.57,
     "placement": "FULL_REGION",
+    "region": "front",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/2fed19a0-6728-4b1a-906d-233ae1b7b53c.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/4b233cee-8ffa-4367-9705-e69d5ce2f4d2.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/2a928ede-916c-4cf6-acb4-565011f47fd9.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/df55993d-54a7-41d6-acdf-c7ed49b3d315.webp"
     ],
     "variants": {
-      "S": "0e12832a-e783-4f7b-b68e-79d6a29370f7",
-      "M": "9aae8936-7c36-43b3-954f-a29519774481",
-      "L": "eadf8885-b0d1-436c-af75-c59f16116e23",
-      "XL": "1f30379b-5b64-4679-be21-529b83eafb35",
-      "2XL": "9dcd2abe-c1d3-4d15-9859-a3655907bdfa",
-      "3XL": "6524de92-330f-4555-a0fa-3c8a47645ab7",
-      "4XL": "c1a9079c-4ae4-4ea2-95b9-258efb849077",
-      "5XL": "c86192aa-7b6c-4ee6-a32c-f3f0148e5a31"
+      "S": "a8ed77df-e8bf-4d1f-97a4-7d2a231d6bc2",
+      "M": "49a20240-ef12-48d4-8359-4ae6fea5acef",
+      "L": "157094e0-36ea-4f5b-9e92-bfc9500350f1",
+      "XL": "e19e97c0-2171-4d1f-a0d2-dc61a3c2adaf",
+      "2XL": "27777740-a0a1-426a-82d5-df49f3f5d0cb",
+      "3XL": "3b5cd97f-ad78-4b13-8c11-71dd0201fe73",
+      "4XL": "f725f18f-9e02-45f0-be64-1bf92550539b",
+      "5XL": "ca3ce543-b467-4d3f-a6f7-4ca589b78016"
     },
-    "slug": "jeg-stroek-i-bedoek",
+    "prices": {
+      "S": 23.57,
+      "M": 23.57,
+      "L": 23.57,
+      "XL": 23.57,
+      "2XL": 25.57,
+      "3XL": 27.57,
+      "4XL": 29.57,
+      "5XL": 31.57
+    },
+    "slug": "jeg-stroek-i-bedoek-2026",
     "photos": [
       0,
       1,
@@ -366,25 +380,36 @@
   },
   "bedok_b": {
     "design": "designs/bedok_b.png",
-    "productId": "93b2227e-501b-40b1-b610-f8476c7f348d",
-    "name": "Jeg fikk A i Bedøk",
-    "price": 24.99,
+    "productId": "ac92548a-2a06-4e3f-9a7c-d9c590f597e3",
+    "name": "Jeg fikk A i Bedøk 2026",
+    "price": 23.57,
     "placement": "FULL_REGION",
+    "region": "front",
     "preview": [
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/4ecc6070-c52f-407c-af80-76ec0f040219.webp",
-      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/634d7c52-efcc-4815-910f-7ed71a503a14.webp"
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/baa6cfd0-ab8d-4a0e-bad2-0675b1a14d76.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/ab1d2f9a-353e-4d68-b9f8-370a9148e7e0.webp"
     ],
     "variants": {
-      "S": "183f797f-a4ad-4bfd-a90a-b9c084d83642",
-      "M": "e7739933-18c2-41a6-bcae-a4c3eeed83ea",
-      "L": "a9e1d30f-01e9-4e63-a8b8-3ed1f89d2826",
-      "XL": "4d96fc7a-3dbb-4839-8a4b-2f483d01a798",
-      "2XL": "32477964-fe76-4fa1-9609-5425c29ac661",
-      "3XL": "ad240669-d58b-4227-8b5c-94fdea5fb72b",
-      "4XL": "d743fdc3-6cb8-4440-a5c4-69012afd0d05",
-      "5XL": "a5e56713-2d23-4a8d-a34a-cbaefb987972"
+      "S": "79e6369d-f3b2-4dcc-81d2-fb642d957f5e",
+      "M": "35621398-e4ef-4e70-afab-305117cf072d",
+      "L": "6e091e11-38cb-4a32-a559-e72bf410c30b",
+      "XL": "a19b3cd3-e69d-4049-bf74-403ed200ad4b",
+      "2XL": "514128b0-ced3-437c-be35-1343859f2391",
+      "3XL": "12747dd3-5ee7-4e21-83fa-22b5b60f07d6",
+      "4XL": "9b148c7d-ca26-4dc6-8a2d-35eeb8a3a71b",
+      "5XL": "a3a26a37-d016-4bba-a405-0e54528f2e54"
     },
-    "slug": "jeg-fikk-a-i-bedoek",
+    "prices": {
+      "S": 23.57,
+      "M": 23.57,
+      "L": 23.57,
+      "XL": 23.57,
+      "2XL": 25.57,
+      "3XL": 27.57,
+      "4XL": 29.57,
+      "5XL": 31.57
+    },
+    "slug": "jeg-fikk-a-i-bedoek-2026",
     "photos": [
       0,
       1,

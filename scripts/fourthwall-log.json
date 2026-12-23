@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-18T09:20:45.453Z",
+  "ranAt": "2026-12-23T18:59:05.569Z",
   "steps": [
     {
       "step": "templates",
-      "total": 691,
+      "total": 669,
       "matches": [
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
@@ -18,9 +18,9 @@
       ],
       "gildanTees": [
         {
-          "id": "pro_O7Dd4-6JTUuq48NSUd3TMg",
-          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | DTG",
-          "base": 9.5
+          "id": "pro_92081b33cf7042aebd",
+          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | EMBROIDERY",
+          "base": 12.48
         },
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
@@ -33,9 +33,9 @@
           "base": 9.5
         },
         {
-          "id": "pro_92081b33cf7042aebd",
-          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | EMBROIDERY",
-          "base": 12.48
+          "id": "pro_Evll-pjOShWJUUk8AW5cVw",
+          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | DTFX",
+          "base": 9.5
         },
         {
           "id": "pro_5786d059adeb42899b",
@@ -43,8 +43,8 @@
           "base": 14.95
         },
         {
-          "id": "pro_Evll-pjOShWJUUk8AW5cVw",
-          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | DTFX",
+          "id": "pro_O7Dd4-6JTUuq48NSUd3TMg",
+          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | DTG",
           "base": 9.5
         },
         {
@@ -125,14 +125,16 @@
       "reason": "already created"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "bedok_a",
-      "reason": "already created"
+      "productId": "9c219f85-bbd5-48ce-88dd-77bbc5c0da5e",
+      "placement": "FULL_REGION"
     },
     {
-      "step": "skip",
+      "step": "created",
       "key": "bedok_b",
-      "reason": "already created"
+      "productId": "ac92548a-2a06-4e3f-9a7c-d9c590f597e3",
+      "placement": "FULL_REGION"
     },
     {
       "step": "skip",
@@ -295,23 +297,8 @@
       "reason": "already created"
     },
     {
-      "step": "archive",
-      "productId": "35d859a4-5b54-4c53-ae0b-1c70227e36ad",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "f69e8802-dfdf-4811-b2b2-b69d55729efd",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "f888d82a-deb4-4be9-84ac-92f721fc883d",
-      "status": 204
-    },
-    {
       "step": "count",
-      "atFourthwall": 68,
+      "atFourthwall": 70,
       "knownHere": 46,
       "unknown": [
         {
@@ -380,6 +367,16 @@
           "state": "SOLD_OUT"
         },
         {
+          "id": "1db208ac-d06a-4781-8941-2ea08e6c9de3",
+          "name": "Jeg strøk i Bedøk",
+          "state": "AVAILABLE"
+        },
+        {
+          "id": "93b2227e-501b-40b1-b610-f8476c7f348d",
+          "name": "Jeg fikk A i Bedøk",
+          "state": "AVAILABLE"
+        },
+        {
           "id": "10a8b000-bff8-4e12-88a5-57e90c7f5941",
           "name": "Jeg strøk i Bedøk (A)",
           "state": "SOLD_OUT"
@@ -403,18 +400,20 @@
           "id": "69627c11-8aef-4b02-be8f-ed14321c720d",
           "name": "I'm Not Jealous",
           "state": "SOLD_OUT"
-        },
-        {
-          "id": "849e7055-60f5-4077-8612-2e554e77fd23",
-          "name": "I'm 6'0 on the Apps",
-          "state": "SOLD_OUT"
-        },
-        {
-          "id": "35d859a4-5b54-4c53-ae0b-1c70227e36ad",
-          "name": "I'd Tap That (A, back)",
-          "state": "SOLD_OUT"
         }
       ]
+    },
+    {
+      "step": "photos",
+      "key": "bedok_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "bedok_b",
+      "ok": true,
+      "available": 14
     }
   ]
 }

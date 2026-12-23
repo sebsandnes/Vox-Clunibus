@@ -706,6 +706,6 @@ const FEATURED = {
   country: "NO",
   until: "2027-01-15",
   title: "Bedøk 2026",
-  blurb: "Sensuren kommer 22. desember. Velg skjorte etter karakter.",
+  blurb: "Sensuren er ute. Velg skjorte etter karakter.",
   buttons: ["Jeg strøk", "Jeg fikk A"]
 };

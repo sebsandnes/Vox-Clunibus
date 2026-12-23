@@ -28,6 +28,18 @@ function removeFromCart(index) {
   saveCart(); renderCart(); updateBadge();
 }
 
+// One more or one less of a shirt that is already in the bag.
+function changeQty(index, step) {
+  const item = cart[index];
+  if (!item) return;
+  item.qty = Math.max(1, Math.min(MAX_QTY, item.qty + step));
+  saveCart(); renderCart(); updateBadge();
+  // The list is drawn again, so the button that was pressed gets the focus back.
+  const again = document.querySelectorAll('.cart-item')[index];
+  const btn = again && (again.querySelector(`[data-step="${step}"]:not(:disabled)`) || again.querySelector('.cart-qty button:not(:disabled)'));
+  if (btn) btn.focus();
+}
+
 function saveCart() {
   try { localStorage.setItem('vox_cart', JSON.stringify(cart)); } catch(e) {}
 }
@@ -65,7 +77,9 @@ function syncCart() {
 function updateBadge() {
   syncCart();
   const total = cart.reduce((s, i) => s + i.qty, 0);
-  document.getElementById('cartCount').textContent = total;
+  const badge = document.getElementById('cartCount');
+  if (!badge) return; // a page without a bag
+  badge.textContent = total;
   const btn = document.querySelector('.cart-btn');
   if (btn) btn.setAttribute('aria-label', tr('Open your bag') + ', ' + total);
 }
@@ -85,8 +99,12 @@ function renderCart() {
 
   const linesEl = document.getElementById('cartLines');
 
+  // An empty bag has nothing to pay for, so it points to the shirts instead of the checkout.
+  const footer = document.querySelector('.cart-footer');
+  if (footer) footer.hidden = cart.length === 0;
   if (cart.length === 0) {
-    container.innerHTML = `<p class="cart-empty">${tr('Your bag is empty.')}</p>`;
+    container.innerHTML = `<p class="cart-empty">${tr('Your bag is empty.')}</p>
+      <p class="cart-empty-go"><a class="btn" href="pairs.html">${tr('See all pairs')}</a></p>`;
     totalEl.textContent = fmt(0);
     if (linesEl) linesEl.innerHTML = '';
     return;
@@ -98,9 +116,14 @@ function renderCart() {
       <div class="cart-item-img"><img src="${esc(item.image)}" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
       <div class="cart-item-info">
         <div class="cart-item-name">${esc(item.name)}</div>
-        <div class="cart-item-size">${tr('Size')}: ${esc(item.size)} · ${tr('Qty')}: ${Number(item.qty)}</div>
-        <div class="cart-item-price">
-          ${fmtLocal(lines[i])}
+        <div class="cart-item-size">${tr('Size')}: ${esc(item.size)}</div>
+        <div class="cart-item-row">
+          <div class="cart-qty" role="group" aria-label="${tr('Qty')}, ${esc(item.name)}">
+            <button type="button" data-step="-1" onclick="changeQty(${i}, -1)" aria-label="${tr('One less')}"${item.qty <= 1 ? ' disabled' : ''}>−</button>
+            <span>${Number(item.qty)}</span>
+            <button type="button" data-step="1" onclick="changeQty(${i}, 1)" aria-label="${tr('One more')}"${item.qty >= MAX_QTY ? ' disabled' : ''}>+</button>
+          </div>
+          <div class="cart-item-price">${fmtLocal(lines[i])}</div>
         </div>
       </div>
       <button class="cart-item-remove" onclick="removeFromCart(${i})" aria-label="${tr('Remove')} ${esc(item.name)}">×</button>
@@ -155,22 +178,53 @@ function pairOffer() {
   return '';
 }
 
+let bagOpenedFrom = null;
 function openCart() {
   renderCart();
-  document.getElementById('cart').classList.add('open');
+  const bag = document.getElementById('cart');
+  if (!bag) return;
+  // A message about a missing size is answered once the shirt is in the bag.
+  const toast = document.getElementById('toast');
+  if (toast) toast.classList.remove('show');
+  if (!bag.classList.contains('open')) bagOpenedFrom = document.activeElement;
+  bag.classList.add('open');
   document.getElementById('overlay').classList.add('active');
+  document.documentElement.classList.add('bag-open');
+  const close = bag.querySelector('.close-btn');
+  if (close) close.focus({ preventScroll: true });
 }
 
 function closeCart() {
-  document.getElementById('cart').classList.remove('open');
+  const bag = document.getElementById('cart');
+  if (!bag || !bag.classList.contains('open')) return;
+  bag.classList.remove('open');
   document.getElementById('overlay').classList.remove('active');
+  document.documentElement.classList.remove('bag-open');
+  if (bagOpenedFrom && document.contains(bagOpenedFrom)) bagOpenedFrom.focus({ preventScroll: true });
+  bagOpenedFrom = null;
 }
+
+// Keyboard: Escape closes the bag, and Tab stays inside it while it is open.
+document.addEventListener('keydown', e => {
+  const bag = document.getElementById('cart');
+  if (!bag || !bag.classList.contains('open')) return;
+  if (e.key === 'Escape') { closeCart(); return; }
+  if (e.key !== 'Tab') return;
+  const stops = [...bag.querySelectorAll('a[href], button:not(:disabled)')].filter(el => el.offsetParent);
+  if (!stops.length) return;
+  const first = stops[0], last = stops[stops.length - 1];
+  if (!bag.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 
 function showToast(msg) {
   const toast = document.getElementById('toast');
+  if (!toast) return;
   toast.textContent = msg;
   toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2500);
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove('show'), 2500);
 }
 
 // Sends the bag to the Fourthwall checkout as a plain link:
@@ -186,3 +240,9 @@ function startCheckout() {
 }
 
 loadCart();
+
+// The bag icon on the text pages (FAQ, returns and so on) leads here.
+if (location.hash === '#bag') whenPricing(() => {
+  history.replaceState(null, '', location.pathname + location.search);
+  openCart();
+});

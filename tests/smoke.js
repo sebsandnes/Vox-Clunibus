@@ -43,8 +43,8 @@ function serve(visitor) {
     if (url.startsWith('/_vercel/')) { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end(''); }
     if (url.startsWith('/api/prices')) { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(visitor)); }
     // Short addresses for links in videos (see vercel.json) show the front page.
-    const file = path.join(ROOT, url === '/' || /^\/(tt|ig|sc|jo|yt)[a-z0-9]{0,8}$/.test(url) ? 'index.html' : decodeURIComponent(url));
-    if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('not found'); }
+    const file = path.join(ROOT, url === '/' || /^\/(tt|ig|sc|jo|yt)[a-z0-9]{0,8}\/?$/.test(url) ? 'index.html' : decodeURIComponent(url));
+    if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404, { 'Content-Type': 'text/html' }); return res.end(fs.readFileSync(path.join(ROOT, '404.html'))); }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);
   });
@@ -87,6 +87,7 @@ async function run() {
   for (const name of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !['product.html', '404.html'].includes(f))) {
     const html = fs.readFileSync(path.join(ROOT, name), 'utf8');
     if (!/<meta name="description" content="[^"]{40,}"/.test(html)) fail(name, 'no description for search engines');
+    if (/<meta[^>]*(description|title)"[^>]*(\$|\d ?kr)\d*/.test(html)) fail(name, 'a price is written into the text for search engines, where nobody will remember to change it');
     if (!/<link rel="canonical" href="https:\/\/www\.voxclunibus\.com\//.test(html)) fail(name, 'no address for search engines');
   }
   // On GitHub the Chrome that is already installed is used, which saves several minutes.
@@ -126,6 +127,60 @@ async function run() {
     await page.waitForTimeout(2500);
     const fromVideo = await page.locator('.duo-half img').first().getAttribute('src').catch(() => '');
     if (!/tap_a/.test(fromVideo || '')) fail(`${code} video link`, `front page opened with "${fromVideo}"`);
+    // The same address typed with a slash at the end must not end on an error page or lose its pictures.
+    await page.goto(base + 'tt/?p=tap', { waitUntil: 'load' });
+    await page.waitForTimeout(1500);
+    if (!await page.evaluate(() => { const i = document.querySelector('.duo-half img'); return !!i && i.naturalWidth > 0 && /tap_a/.test(i.src); })) fail(`${code} video link with a slash`, 'the front page did not open with its pictures');
+
+    // An old link to a shirt that is gone says so. It must not show a different shirt.
+    await page.goto(base + 'product.html?id=par_finnes_ikke', { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    const gone = await page.locator('#productPage').innerText();
+    if (!(code === 'NO' ? /borte/ : /gone/).test(gone) || await page.locator('.product-page-add').count()) fail(`${code} old link`, `the page says "${gone.slice(0, 60)}"`);
+    if (await page.locator('#morePairs a').count() < 2) fail(`${code} old link`, 'the pairs are not shown');
+
+    // The error page keeps its look on a deep address, is in the visitor's language and shows shirts.
+    {
+      const lost = await context.newPage();
+      const bad = [];
+      lost.on('response', r => { if (r.status() >= 400 && !/gammel/.test(r.url())) bad.push(r.url().replace(base, '')); });
+      await lost.goto(base + 'en/gammel/side', { waitUntil: 'load' });
+      await lost.waitForTimeout(1500);
+      const says = await lost.locator('body').innerText();
+      if (bad.length) fail(`${code} error page`, `missing files: ${bad.slice(0, 3).join(', ')}`);
+      if (!(code === 'NO' ? /finnes ikke/ : /doesn't exist/).test(says)) fail(`${code} error page`, 'wrong language');
+      if (await lost.locator('#pairsGrid a').count() < 3) fail(`${code} error page`, 'no shirts are shown');
+      await a11y(lost, `${code} error page`);
+      await lost.close();
+    }
+
+    // An empty bag points to the shirts. A shirt can be counted up and down, and Escape closes the bag.
+    await page.goto(base + 'pairs.html', { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    await page.evaluate(() => { cart.length = 0; saveCart(); });
+    await page.locator('.cart-btn').click();
+    await page.waitForTimeout(400);
+    if (await page.locator('.btn-checkout').isVisible()) fail(`${code} empty bag`, 'shows a checkout button');
+    if (!await page.locator('.cart-empty-go a').isVisible()) fail(`${code} empty bag`, 'does not point to the shirts');
+    await page.evaluate(() => { const p = PRODUCTS.find(x => !x.hidden); addToCart(p, 'M'); });
+    await page.locator('.cart-qty [data-step="1"]').click();
+    const counted = await page.evaluate(() => [cart[0].qty, document.querySelector('.cart-qty span').textContent, document.getElementById('cartCount').textContent, document.activeElement.dataset.step]);
+    if (counted.join() !== '2,2,2,1') fail(`${code} bag`, `one more gave ${counted.join()}`);
+    await page.locator('.cart-qty [data-step="-1"]').click();
+    if (await page.evaluate(() => cart[0].qty) !== 1) fail(`${code} bag`, 'one less did not work');
+    await a11y(page, `${code} open bag`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(400);
+    if (await page.evaluate(() => getComputedStyle(document.getElementById('cart')).visibility) !== 'hidden') fail(`${code} bag`, 'Escape does not close it');
+    // The icon on the text pages counts the shirts and leads to the open bag.
+    await page.goto(base + 'faq.html', { waitUntil: 'load' });
+    await page.waitForTimeout(700);
+    if (await page.locator('.bag-link .cart-count').innerText() !== '1') fail(`${code} FAQ`, 'the bag icon does not count the shirts');
+    await page.locator('.bag-link').click();
+    await page.waitForTimeout(1500);
+    if (!await page.locator('.btn-checkout').isVisible()) fail(`${code} FAQ`, 'the bag icon does not open the bag');
+    await page.evaluate(() => { cart.length = 0; saveCart(); closeCart(); });
+
     // The Bedøk shirts open the front page only for a link that asks for them (?p=bedok).
     if (code === 'NO') {
       await page.goto(base + 'index.html', { waitUntil: 'load' });
@@ -137,6 +192,13 @@ async function run() {
       const askedFor = await page.locator('#feature').innerText().catch(() => '');
       if (!/Bedøk/.test(askedFor)) fail('NO front page', 'a link with ?p=bedok does not open with the Bedøk shirts');
     }
+    // Asking to buy without a size points at the size row.
+    await page.goto(base + 'product.html?id=' + shown.find(p => p.pairName).id, { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    await page.locator('.pair-box .product-page-add').click();
+    if (await page.locator('.product-page-sizes.needs-size').count() !== 1) fail(`${code} pair page`, 'a missing size is not pointed out');
+    await page.goto(base + 'index.html', { waitUntil: 'load' });
+    await page.waitForTimeout(2500);
     // Every shirt has a picture for link previews.
     for (const p of shown) if (!fs.existsSync(path.join(ROOT, 'images/share', p.id.replace(/^par_/, '') + '.jpg'))) fail(p.id, 'no picture for link previews');
 

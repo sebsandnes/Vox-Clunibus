@@ -2,21 +2,23 @@
 <html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
+  <!-- Addresses like /tt/ and /some/old/page are shown by this file too, so its links start from the top. -->
+  <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Matching pair t-shirts with a joke that only works when you stand together. Printed on demand, shipping and VAT shown at checkout." />
-  <title>Voxclunibus — Matching Pair T-Shirts</title>
+  <title>Voxclunibus | Matching pair t-shirts</title>
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://www.voxclunibus.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Voxclunibus" />
-  <meta property="og:title" content="Voxclunibus — Matching Pair T-Shirts" />
-  <meta property="og:description" content="Matching pair t-shirts. Shipping and VAT shown at checkout." />
+  <meta property="og:title" content="Voxclunibus | Matching pair t-shirts" />
+  <meta property="og:description" content="Two shirts, one joke. It only works when you stand together." />
   <meta property="og:url" content="https://www.voxclunibus.com/" />
   <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261223e" />
+  <link rel="stylesheet" href="style.css?v=20261224a" />
   <!-- Visitor counting without cookies (Vercel Web Analytics). -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -87,9 +89,9 @@
 
   <!-- CART DRAWER -->
   <div class="overlay" id="overlay" onclick="closeCart()"></div>
-  <aside class="cart" id="cart">
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
     <div class="cart-header">
-      <h3>Your bag</h3>
+      <h3 id="cartTitle">Your bag</h3>
       <button onclick="closeCart()" class="close-btn" aria-label="Close bag">✕</button>
     </div>
     <div class="cart-items" id="cartItems">
@@ -147,15 +149,15 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Voxclunibus. All rights reserved. Printed on demand.</p>
+      <p>© Voxclunibus. All rights reserved. Printed on demand.</p>
     </div>
   </footer>
 
-  <script src="pricing.js?v=20261223e"></script>
-  <script src="i18n.js?v=20261223e"></script>
-  <script src="cart.js?v=20261223e"></script>
-  <script src="products.js?v=20261223e"></script>
-  <script src="main.js?v=20261223e"></script>
-  <script src="cookie-banner.js?v=20261223e"></script>
+  <script src="pricing.js?v=20261224a"></script>
+  <script src="i18n.js?v=20261224a"></script>
+  <script src="cart.js?v=20261224a"></script>
+  <script src="products.js?v=20261224a"></script>
+  <script src="main.js?v=20261224a"></script>
+  <script src="cookie-banner.js?v=20261224a"></script>
 </body>
 </html>

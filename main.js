@@ -13,6 +13,10 @@ let PAIRS = SHOWN.filter(p => p.pair && p.pairName)
 // Pairs written in Norwegian are shown to Norwegian visitors only.
 const pairKey = a => a.id.replace(/^par_/, '').replace(/_a$/, '');
 function orderPairs() {
+  if (typeof PAIR_ORDER !== 'undefined') {
+    const at = x => { const i = PAIR_ORDER.indexOf(pairKey(x[0])); return i < 0 ? 99 : i; };
+    PAIRS.sort((x, y) => at(x) - at(y));
+  }
   if (PRICING.country !== 'NO') PAIRS = PAIRS.filter(x => x[0].lang !== 'nb');
   // A link like voxclunibus.com/?p=tap opens with that pair, so the link in a
   // video's bio can show the same shirts as the video.
@@ -103,7 +107,8 @@ function renderPairs() {
   const grid = document.getElementById('pairsGrid');
   if (!grid) return;
   // pairs.html lists every pair; the front page skips the one in the hero.
-  const rest = grid.dataset.all || !heroIsPair ? PAIRS : PAIRS.slice(1);
+  let rest = grid.dataset.all || !heroIsPair ? PAIRS : PAIRS.slice(1);
+  if (grid.dataset.limit) rest = rest.slice(0, Number(grid.dataset.limit));
   const sec = document.getElementById('pairs');
   if (!rest.length) return;
   grid.innerHTML = rest.map(([a, b]) => `

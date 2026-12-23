@@ -2,58 +2,65 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <!-- This page is shown for any missing address, also deep ones like /some/old/page, so its links start from the top. -->
+  <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>404 — Voxclunibus</title>
+  <meta name="theme-color" content="#ffffff" />
+  <title>Page not found | Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261223e" />
+  <link rel="stylesheet" href="style.css?v=20261224a" />
   <style>
-    .error-page {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px 24px;
-      flex-direction: column;
-      background: var(--black);
-      color: var(--white);
-    }
-    .error-page .code {
-      font-family: var(--font-display);
-      font-size: clamp(80px, 20vw, 160px);
-      font-weight: 700;
-      letter-spacing: -4px;
-      line-height: 1;
-      color: #6e6e6e;
-      margin-bottom: 0;
-    }
-    .error-page h1 {
-      font-family: var(--font-display);
-      font-size: clamp(22px, 4vw, 36px);
-      font-weight: 700;
-      margin-bottom: 12px;
-      margin-top: -20px;
-    }
-    .error-page p {
-      font-size: 15px;
-      color: #a3a3a3;
-      max-width: 380px;
-      line-height: 1.7;
-      margin-bottom: 32px;
-    }
+    .lost { max-width: 1400px; margin: 0 auto; padding: 120px 32px 24px; }
+    .lost h1 { font-size: clamp(40px, 7vw, 88px); margin-bottom: 14px; }
+    .lost p { font-size: 17px; max-width: 52ch; margin-bottom: 24px; }
+    @media (max-width: 768px) { .lost { padding: 96px 16px 12px; } }
   </style>
   <!-- Visitor counting without cookies (Vercel Web Analytics). -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-  <div class="error-page">
-    <div class="code">404</div>
-    <h1>This page doesn't exist.</h1>
-    <p>Maybe it was never here. Maybe it left without saying goodbye. Either way, the shirts are still here.</p>
-    <a href="/" class="btn">Back to shop</a>
-  </div>
+
+  <header id="header">
+    <a href="/" class="logo">voxclunibus</a>
+    <nav id="siteNav">
+      <a href="pairs.html">Pairs</a>
+      <a href="singles.html">Singles</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-right">
+      <a class="cart-btn bag-link" href="/#bag" aria-label="Open your bag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="cart-count">0</span></a>
+      <button class="menu-btn" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))" aria-expanded="false" aria-label="Menu" aria-controls="siteNav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="lost">
+    <h1>This page doesn't exist</h1>
+    <p>Maybe it was never here. Maybe it left without saying goodbye. The shirts are still here.</p>
+    <a class="btn-red" href="pairs.html">See all pairs</a>
+  </section>
+
+  <section id="pairs" class="shop-section" hidden>
+    <div class="products-grid" id="pairsGrid" data-all="1" data-limit="4"></div>
+  </section>
+
+  <footer>
+    <div class="footer-bottom">
+      <p>© Voxclunibus. All rights reserved.</p>
+      <p><a href="privacy.html" style="text-decoration:underline">Privacy</a> · <a href="terms.html" style="text-decoration:underline">Terms</a> · <a href="returns.html" style="text-decoration:underline">Returns</a> · <a href="contact.html" style="text-decoration:underline">Contact</a></p>
+    </div>
+  </footer>
+
+  <script src="pricing.js?v=20261224a"></script>
+  <script src="i18n.js?v=20261224a"></script>
+  <script src="bag-link.js?v=20261224a"></script>
+  <script src="cart.js?v=20261224a"></script>
+  <script src="products.js?v=20261224a"></script>
+  <script src="main.js?v=20261224a"></script>
 </body>
 </html>

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Answers about sizes, shipping, VAT, returns and payment for Voxclunibus t-shirts." />
   <link rel="canonical" href="https://www.voxclunibus.com/faq.html" />
-  <title>FAQ — Voxclunibus</title>
+  <title>FAQ | Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261223e" />
+  <link rel="stylesheet" href="style.css?v=20261224a" />
   <style>
     .faq-page { max-width: 720px; margin: 0 auto; padding: 120px 40px 80px; }
     .faq-page h1 { font-size: 64px; margin-bottom: 40px; }
@@ -23,6 +23,7 @@
     .size-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 16px; }
     .size-table th { text-align: left; padding: 8px 12px; background: var(--off-white); font-weight: 600; border: 1px solid var(--border); }
     .size-table td { padding: 8px 12px; border: 1px solid var(--border); color: #222; }
+    @media (max-width: 480px) { .size-table { font-size: 14px; } .size-table th, .size-table td { padding: 8px 7px; } .size-table th { line-height: 1.25; hyphens: auto; } }
     @media (max-width: 768px) { .faq-page { padding: 100px 20px 60px; } }
   </style>
   <!-- Visitor counting without cookies (Vercel Web Analytics). -->
@@ -38,7 +39,9 @@
       <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <div class="header-right">  <button class="menu-btn" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))" aria-expanded="false" aria-label="Menu" aria-controls="siteNav">
+    <div class="header-right">
+      <a class="cart-btn bag-link" href="/#bag" aria-label="Open your bag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="cart-count">0</span></a>
+      <button class="menu-btn" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))" aria-expanded="false" aria-label="Menu" aria-controls="siteNav">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
       </button>
     </div>
@@ -88,21 +91,21 @@
       <h2>Sizing</h2>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">What shirt do you use?</div>
-        <div class="faq-a">We use the Gildan 5000 Heavyweight T-Shirt. It's 100% cotton, around 180 g/m², with a regular unisex cut. Most people find it true to size.</div>
+        <div class="faq-a">We use the Gildan 5000 Heavyweight T-Shirt. It's 100% cotton, around 170 g/m², with a regular unisex cut. Most people find it true to size.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q open" onclick="toggleFaq(this)">Size guide (chest width in cm)</div>
+        <div class="faq-q open" onclick="toggleFaq(this)">Size guide</div>
         <div class="faq-a open">
           <table class="size-table">
-            <tr><th>Size</th><th>Chest (cm)</th><th>Length (cm)</th></tr>
-            <tr><td>S</td><td>91–96</td><td>71</td></tr>
-            <tr><td>M</td><td>99–104</td><td>74</td></tr>
-            <tr><td>L</td><td>107–112</td><td>76</td></tr>
-            <tr><td>XL</td><td>117–122</td><td>79</td></tr>
-            <tr><td>2XL</td><td>127–132</td><td>81</td></tr>
-            <tr><td>3XL</td><td>137–142</td><td>84</td></tr>
-          </table>
-          <p style="margin-top:10px;">If you're between sizes, size up for a looser fit.</p>
+              <tr><th>Size</th><th>Fits chest (cm)</th><th>Shirt width (cm)</th><th>Length (cm)</th></tr>
+              <tr><td>S</td><td>86–91</td><td>46</td><td>71</td></tr>
+              <tr><td>M</td><td>97–102</td><td>51</td><td>74</td></tr>
+              <tr><td>L</td><td>107–112</td><td>56</td><td>76</td></tr>
+              <tr><td>XL</td><td>117–122</td><td>61</td><td>79</td></tr>
+              <tr><td>2XL</td><td>127–132</td><td>66</td><td>81</td></tr>
+              <tr><td>3XL</td><td>137–142</td><td>71</td><td>84</td></tr>
+            </table>
+          <p style="margin-top:10px;">The width is measured flat, from armpit to armpit. Lay a shirt you like on a table and compare. If you're between sizes, size up for a looser fit.</p>
         </div>
       </div>
     </div>
@@ -169,21 +172,21 @@
       <h2>Størrelser</h2>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">Hvilken skjorte bruker dere?</div>
-        <div class="faq-a">Vi bruker Gildan 5000 Heavyweight T-Shirt. Den er i 100 % bomull, rundt 180 g/m², med vanlig unisex passform. De fleste opplever den som normal i størrelsen.</div>
+        <div class="faq-a">Vi bruker Gildan 5000 Heavyweight T-Shirt. Den er i 100&nbsp;% bomull, rundt 170 g/m², med vanlig unisex passform. De fleste opplever den som normal i størrelsen.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q open" onclick="toggleFaq(this)">Størrelsesguide (brystvidde i cm)</div>
+        <div class="faq-q open" onclick="toggleFaq(this)">Størrelsesguide</div>
         <div class="faq-a open">
           <table class="size-table">
-            <tr><th>Størrelse</th><th>Bryst (cm)</th><th>Lengde (cm)</th></tr>
-            <tr><td>S</td><td>91–96</td><td>71</td></tr>
-            <tr><td>M</td><td>99–104</td><td>74</td></tr>
-            <tr><td>L</td><td>107–112</td><td>76</td></tr>
-            <tr><td>XL</td><td>117–122</td><td>79</td></tr>
-            <tr><td>2XL</td><td>127–132</td><td>81</td></tr>
-            <tr><td>3XL</td><td>137–142</td><td>84</td></tr>
-          </table>
-          <p style="margin-top:10px;">Er du mellom to størrelser, gå opp for løsere passform.</p>
+              <tr><th>Størrelse</th><th>Passer brystmål (cm)</th><th>Bredde på skjorten (cm)</th><th>Lengde (cm)</th></tr>
+              <tr><td>S</td><td>86–91</td><td>46</td><td>71</td></tr>
+              <tr><td>M</td><td>97–102</td><td>51</td><td>74</td></tr>
+              <tr><td>L</td><td>107–112</td><td>56</td><td>76</td></tr>
+              <tr><td>XL</td><td>117–122</td><td>61</td><td>79</td></tr>
+              <tr><td>2XL</td><td>127–132</td><td>66</td><td>81</td></tr>
+              <tr><td>3XL</td><td>137–142</td><td>71</td><td>84</td></tr>
+            </table>
+          <p style="margin-top:10px;">Bredden er målt flatt, fra armhule til armhule. Legg en skjorte du liker på bordet og sammenlign. Er du mellom to størrelser, gå opp for løsere passform.</p>
         </div>
       </div>
     </div>
@@ -209,18 +212,26 @@
 
   <footer>
     <div class="footer-bottom">
-      <p>© 2026 Voxclunibus. All rights reserved.</p>
+      <p>© Voxclunibus. All rights reserved.</p>
       <p><a href="privacy.html" style="text-decoration:underline">Privacy</a> · <a href="terms.html" style="text-decoration:underline">Terms</a> · <a href="returns.html" style="text-decoration:underline">Returns</a></p>
     </div>
   </footer>
 
   <script>
     function toggleFaq(el) {
-      el.classList.toggle('open');
+      el.setAttribute('aria-expanded', el.classList.toggle('open'));
       el.nextElementSibling.classList.toggle('open');
     }
+    // The questions can be reached and opened with the keyboard and are read out as buttons.
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.tabIndex = 0;
+      q.setAttribute('role', 'button');
+      q.setAttribute('aria-expanded', q.classList.contains('open'));
+      q.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFaq(q); } });
+    });
   </script>
-  <script src="pricing.js?v=20261223e"></script>
-  <script src="i18n.js?v=20261223e"></script>
+  <script src="pricing.js?v=20261224a"></script>
+  <script src="i18n.js?v=20261224a"></script>
+  <script src="bag-link.js?v=20261224a"></script>
 </body>
 </html>

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Voxclunibus makes matching pair t-shirts: two shirts, one joke. A small independent shop run from Norway." />
   <link rel="canonical" href="https://www.voxclunibus.com/about.html" />
-  <title>About — Voxclunibus</title>
+  <title>About | Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261223e" />
+  <link rel="stylesheet" href="style.css?v=20261224a" />
   <style>
     .about-page {
       max-width: 720px;
@@ -119,7 +119,9 @@
       <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <div class="header-right">  <button class="menu-btn" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))" aria-expanded="false" aria-label="Menu" aria-controls="siteNav">
+    <div class="header-right">
+      <a class="cart-btn bag-link" href="/#bag" aria-label="Open your bag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="cart-count">0</span></a>
+      <button class="menu-btn" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))" aria-expanded="false" aria-label="Menu" aria-controls="siteNav">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
       </button>
     </div>
@@ -186,7 +188,7 @@
     <div class="about-section">
       <h2>Slik fungerer det</h2>
       <p>Hver skjorte trykkes etter at du har bestilt. Ingenting lages på forhånd, så ingenting kastes.</p>
-      <p>Vi bruker Gildan 5000, en tykk skjorte i 100 % bomull. Trykket lages rett på stoffet og holder seg når du vasker på vranga i kaldt vann og dropper tørketrommelen.</p>
+      <p>Vi bruker Gildan 5000, en tykk skjorte i 100&nbsp;% bomull. Trykket lages rett på stoffet og holder seg når du vasker på vranga i kaldt vann og dropper tørketrommelen.</p>
     </div>
     <div class="about-section">
       <h2>Dette står vi for</h2>
@@ -220,11 +222,12 @@
 
   <footer>
     <div class="footer-bottom">
-      <p>© 2026 Voxclunibus. All rights reserved.</p>
+      <p>© Voxclunibus. All rights reserved.</p>
       <p><a href="privacy.html" style="text-decoration:underline">Privacy</a> · <a href="terms.html" style="text-decoration:underline">Terms</a> · <a href="returns.html" style="text-decoration:underline">Returns</a></p>
     </div>
   </footer>
-  <script src="pricing.js?v=20261223e"></script>
-  <script src="i18n.js?v=20261223e"></script>
+  <script src="pricing.js?v=20261224a"></script>
+  <script src="i18n.js?v=20261224a"></script>
+  <script src="bag-link.js?v=20261224a"></script>
 </body>
 </html>

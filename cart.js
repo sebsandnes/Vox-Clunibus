@@ -15,8 +15,9 @@ function countStep(path) {
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const MAX_QTY = 20;
 
-function addToCart(product, size) {
-  countStep('/steg/lagt-i-handlekurv');
+// quiet: used when several shirts go in at once, so it is counted as one step.
+function addToCart(product, size, quiet) {
+  if (!quiet) countStep('/steg/lagt-i-handlekurv');
   const existing = cart.find(i => i.id === product.id && i.size === size);
   if (existing) { existing.qty = Math.min(MAX_QTY, existing.qty + 1); }
   else { cart.push({ id: product.id, size, qty: 1 }); }

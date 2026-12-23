@@ -56,8 +56,8 @@
     }
     .cookie-content button:hover { opacity: 0.85; }
     .cookie-short { display: none; }
-    /* On a phone the notice is one short line, so it never covers the size buttons. */
-    @media (max-width: 768px) {
+    /* On a phone, also when it is held sideways, the notice is one short line. */
+    @media (max-width: 768px), (max-height: 500px) {
       #cookie-banner { padding: 8px 14px; }
       .cookie-content { gap: 10px; }
       .cookie-content p { font-size: 13px; line-height: 1.35; }
@@ -69,6 +69,11 @@
 
   document.head.appendChild(style);
   document.body.appendChild(banner);
+  // The buy button at the bottom of a product page moves up by the height of the notice.
+  const root = document.documentElement;
+  const lift = () => root.style.setProperty('--notice-h', banner.isConnected ? banner.offsetHeight + 'px' : '0px');
+  lift();
+  if ('ResizeObserver' in window) new ResizeObserver(lift).observe(banner);
 
   // The notice only informs; nothing here needs consent. So it also goes away by
   // itself once the visitor starts using the page, instead of sitting on top of
@@ -88,4 +93,5 @@ function acceptCookies() {
   try { localStorage.setItem('cookies_accepted', '1'); } catch (e) {}
   const banner = document.getElementById('cookie-banner');
   if (banner) banner.remove();
+  document.documentElement.style.removeProperty('--notice-h');
 }

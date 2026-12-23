@@ -422,6 +422,10 @@ const PRODUCTS = [
 // Lets the server (api/og.js) and the checks read the same list.
 if (typeof module !== 'undefined' && module.exports) { module.exports = PRODUCTS; }
 
+// The order the pairs are shown in. The first one a visitor can read opens the front page,
+// so Norwegians meet the taco and everyone else meets the tap. Pairs left out come last.
+const PAIR_ORDER = ['taco', 'sol', 'tap', 'blow', 'goals', 'screw', 'nailed', 'eat', 'summer'];
+
 // Two single shirts that open the front page for a while, in place of a pair.
 // Only for visitors in the given country, and only until the given date.
 const FEATURED = {

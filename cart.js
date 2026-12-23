@@ -174,13 +174,15 @@ function showToast(msg) {
 }
 
 // Sends the bag to the Fourthwall checkout as a plain link:
-// /cart/checkout?products=<variant id>:<quantity>,...
+// /cart/checkout?products=<variant id>:<quantity>,...&currency=<the currency this page shows>
+// Without "currency" the checkout opens in dollars, whatever the page showed (seen 18 Dec 2026).
 function startCheckout() {
   syncCart();
   if (cart.length === 0) { showToast(tr('Your bag is empty.')); return; }
   const products = cart.map(i => `${encodeURIComponent(i.variantId)}:${Number(i.qty)}`).join(',');
+  const currency = /^[A-Z]{3}$/.test(String(PRICING.currency)) ? PRICING.currency : 'USD';
   countStep('/steg/til-kassen');
-  window.location.href = `${FW_CHECKOUT}/cart/checkout?products=${products}`;
+  window.location.href = `${FW_CHECKOUT}/cart/checkout?products=${products}&currency=${currency}`;
 }
 
 loadCart();

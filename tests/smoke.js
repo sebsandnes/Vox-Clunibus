@@ -308,6 +308,9 @@ async function run() {
       if (!desc || desc.length < 40) fail(`${code} product page`, 'no description for search engines');
       const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
       if (ld.offers.price !== (a.price + b.price).toFixed(2)) fail(`${code} product page`, `search engines are told the price is ${ld.offers.price}, the page says ${(a.price + b.price).toFixed(2)}`);
+      const ship = ld.offers.shippingDetails, back = ld.offers.hasMerchantReturnPolicy;
+      if (!ship || ship.shippingRate.value !== '0' || ship.shippingRate.currency !== ld.offers.priceCurrency) fail(`${code} product page`, 'search engines are not told that a pair ships free');
+      if (!back || back.merchantReturnDays !== 14 || !back.applicableCountry.includes('NO')) fail(`${code} product page`, 'search engines are not told about the 14 days');
       await a11y(page, `${code} product page`);
       const guide = page.locator('.size-guide h3');
       await guide.focus(); await page.keyboard.press('Enter');

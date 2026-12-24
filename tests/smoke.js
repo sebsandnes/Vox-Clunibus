@@ -502,6 +502,8 @@ async function run() {
         if (!text.includes(one) && !text.includes(pair)) fail(`${country} product page`, `neither ${one} nor ${pair} is shown`);
         if (/plus tax/i.test(text)) fail(`${country} product page`, 'says that tax comes on top');
         await north.close();
+      }
+
       // Americans get the size table in inches, the rest of the world in centimetres.
       await page.goto(base + 'faq.html', { waitUntil: 'load' });
       await page.waitForTimeout(1500);

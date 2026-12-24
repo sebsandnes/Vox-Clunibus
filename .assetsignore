@@ -1,0 +1,15 @@
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+api
+designs
+tests
+scripts
+reserve
+node_modules
+images/fw-raw
+fourthwall.json
+package.json
+vercel.json

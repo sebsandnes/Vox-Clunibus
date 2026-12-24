@@ -230,6 +230,15 @@ async function run() {
     await page.locator('.draw-buttons .btn-red').click();
     await page.waitForTimeout(400);
     if (await page.evaluate(() => cart.length) !== 5) fail(`${code} draw`, 'not all shirts are in the bag');
+    // Pressed once more with a larger size: still one shirt each, and the button says the same sum as the bag.
+    await page.evaluate(() => closeCart());
+    await page.locator('.draw-sizes select').first().selectOption('3XL');
+    const said = await page.locator('.draw-buttons .btn-red').innerText();
+    await page.locator('.draw-buttons .btn-red').click();
+    await page.waitForTimeout(300);
+    const bag = await page.evaluate(() => ({ n: getCartCount(), big: cart.filter(i => i.size === '3XL').length, sum: fmt(getCartTotal()) }));
+    if (bag.n !== 5 || bag.big !== 1) fail(`${code} draw`, `pressed twice, the bag has ${bag.n} shirts for five people`);
+    if (!said.includes(bag.sum)) fail(`${code} draw`, `the button says «${said}», the bag ${bag.sum}`);
     await page.evaluate(() => { cart.length = 0; saveCart(); closeCart(); });
 
     // Asking to buy without a size points at the size row.

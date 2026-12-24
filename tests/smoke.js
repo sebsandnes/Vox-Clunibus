@@ -158,6 +158,20 @@ async function run() {
     await page.waitForTimeout(1500);
     if (!await page.evaluate(() => { const i = document.querySelector('.duo-half img'); return !!i && i.naturalWidth > 0 && /tap_a/.test(i.src); })) fail(`${code} video link with a slash`, 'the front page did not open with its pictures');
 
+    // The largest sizes cost more. The page, the button and the bag must agree before the customer goes to the checkout.
+    await page.goto(base + 'product.html?id=par_tap_a', { waitUntil: 'load' });
+    await page.waitForTimeout(1200);
+    const before = await page.locator('.product-page-price span').innerText();
+    await page.locator('.product-page-sizes .size-btn', { hasText: '3XL' }).click();
+    await page.locator('.pair-sizes .size-btn', { hasText: '2XL' }).click();
+    const bigPrice = await page.locator('.product-page-price span').innerText();
+    const onButton = await page.locator('.product-page-add').innerText();
+    if (await page.locator('.second-cost:visible').count()) fail(`${code} large sizes`, 'the cost of the second shirt is shown for ordinary sizes');
+    await page.evaluate(() => { cart = []; addPairToCart(); });
+    const inBag = await page.locator('#cartTotal').innerText();
+    if (bigPrice === before || !onButton.includes(bigPrice) || inBag !== bigPrice) fail(`${code} large sizes`, `page ${bigPrice}, button "${onButton}", bag ${inBag}, ordinary sizes ${before}`);
+    await page.evaluate(() => { cart = []; saveCart(); });
+
     // An old link to a shirt that is gone says so. It must not show a different shirt.
     await page.goto(base + 'product.html?id=par_finnes_ikke', { waitUntil: 'load' });
     await page.waitForTimeout(900);

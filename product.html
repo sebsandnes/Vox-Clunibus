@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261224m" />
+  <link rel="stylesheet" href="style.css?v=20261224p" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -136,6 +136,7 @@
       margin-bottom: 12px;
     }
     .product-page-add:hover { background: #333; }
+    .size-note { font-size: 14px; color: var(--gray); margin: 2px 0 12px; }
     .price-note { font-size: 13px; color: var(--gray); margin: -8px 0 18px; }
     .buy-facts { list-style: none; margin: 22px 0 0; padding: 16px 0 0; border-top: 1px solid var(--border); }
     .buy-facts li { font-size: 13px; color: #444; padding: 4px 0 4px 22px; position: relative; line-height: 1.5; }
@@ -377,10 +378,10 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20261224m"></script>
-  <script src="i18n.js?v=20261224m"></script>
-  <script src="cart.js?v=20261224m"></script>
-  <script src="products.js?v=20261224m"></script>
+  <script src="pricing.js?v=20261224p"></script>
+  <script src="i18n.js?v=20261224p"></script>
+  <script src="cart.js?v=20261224p"></script>
+  <script src="products.js?v=20261224p"></script>
   <script>
     let activeImg = 0;
 
@@ -519,6 +520,9 @@
       ).join('');
 
       const partner = mate || null;
+      const big = p.priceBySize || {};
+      const more = size => fmtLocal(shown(big[size]) - shown(p.price));
+      const bigNote = big['2XL'] && big['3XL'] ? `<p class="size-note">${tr('2XL costs {a} more, 3XL {b} more.', { a: more('2XL'), b: more('3XL') })}</p>` : '';
       const pairTotal = partner ? p.price + partner.price : 0;
       const oneShip = shippingText(p.price);
       // What the second shirt adds to the bill: the pair, minus one shirt with its shipping.
@@ -542,6 +546,7 @@
                 `<button class="size-btn" aria-pressed="false" onclick="selectPairSize('${s}', this)">${s}</button>`).join('')}</div>
             </div>
           </div>
+          ${bigNote}
           <div class="pair-box is-plain">
             <button class="product-page-add" onclick="addPairToCart()">${tr('Add the pair to bag')} · ${fmt(pairTotal)}</button>
           </div>
@@ -554,6 +559,7 @@
       const singleBuy = partner ? '' : `
           <span class="product-page-label">${tr('Size')} <button class="guide-link" onclick="showSizeGuide()">${tr('Size guide')}</button></span>
           <div class="product-page-sizes" role="group" aria-label="${partner ? tr('Size, shirt 1') : tr('Size')}">${sizeButtons}</div>
+          ${bigNote}
           <button class="product-page-add" onclick="addToCartFromPage()">${tr('Add to bag')} · ${fmt(p.price)}</button>`;
       const head = partner ? `
           <h1>${p.pairName}</h1>
@@ -646,6 +652,28 @@
       catch (e) { prompt('', url); }
     }
 
+    // 2XL and 3XL cost a little more at Fourthwall. The price on the page follows the sizes that are
+    // picked, so nobody meets a higher price first in the bag.
+    const sizePrice = (p, size) => (p.priceBySize && p.priceBySize[size]) || p.price;
+    function showPrices() {
+      const p = currentProduct;
+      const partner = PRODUCTS.find(x => x.id === p.pair && !x.hidden);
+      const one = sizePrice(p, selectedSize), two = partner ? sizePrice(partner, selectedPairSize) : 0;
+      const total = fmt(one + two);
+      document.querySelector('.product-page-price span').textContent = total;
+      document.querySelector('.product-page-add').textContent = `${tr(partner ? 'Add the pair to bag' : 'Add to bag')} · ${total}`;
+      document.getElementById('stickyPrice').textContent = total;
+      const alone = document.querySelectorAll('.one-only button');
+      if (alone.length === 2) {
+        alone[0].textContent = `${tr('Shirt 1 alone')} · ${fmt(one)}`;
+        alone[1].textContent = `${tr('Shirt 2 alone')} · ${fmt(two)}`;
+      }
+      // What the second shirt adds is worked out for the ordinary sizes, so it is left out here.
+      const second = document.querySelector('.second-cost');
+      const extra = one + two - p.price - (partner ? partner.price : 0);
+      if (second) second.style.display = extra > 0 ? 'none' : '';
+    }
+
     function selectSize(size, btn) {
       selectedSize = size;
       document.querySelector('.product-page-sizes').classList.remove('needs-size');
@@ -653,6 +681,7 @@
         .forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('selected');
       btn.setAttribute('aria-pressed', 'true');
+      showPrices();
     }
 
     function addToCartFromPage() {
@@ -675,6 +704,7 @@
       document.querySelectorAll('.pair-sizes .size-btn').forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('selected');
       btn.setAttribute('aria-pressed', 'true');
+      showPrices();
     }
 
     function addPairToCart() {
@@ -798,6 +828,6 @@
       openAtBuyBox();
     });
   </script>
-  <script src="cookie-banner.js?v=20261224m"></script>
+  <script src="cookie-banner.js?v=20261224p"></script>
 </body>
 </html>

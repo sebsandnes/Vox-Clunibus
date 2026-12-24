@@ -4,6 +4,9 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
+  // Visits are counted as lines in the log (see count in worker.js). Only our own lines are kept,
+  // not a line for every request, because those would hold the visitor's IP address.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
   "assets": {
     "directory": "..",
     "binding": "ASSETS",

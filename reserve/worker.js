@@ -11,7 +11,31 @@ const PREVIEW_BOTS = new RegExp(vercel.routes.find(r => r.dest === '/api/og').ha
 // Read from vercel.json, so an address added there also works here.
 const SHORT = vercel.routes
   .filter(r => r.src && !r.has && !r.status && /^\/[a-z]+\.html$/.test(r.dest || ''))
-  .map(r => [new RegExp('^' + r.src + '$'), r.dest]);
+  .map(r => [new RegExp('^' + r.src + '$', 'i'), r.dest]);
+
+// Addresses that send people on to another one, like /shop to /pairs.html.
+const MOVED = vercel.routes
+  .filter(r => r.status === 308 && r.headers && r.headers.Location)
+  .map(r => [new RegExp('^' + r.src + '$', 'i'), r.headers.Location]);
+
+const ROBOTS = /bot|crawl|spider|preview|externalhit|headless|monitor|curl|python/i;
+
+// The pages ask for Vercel's counting script at /_vercel/insights/script.js. In this branch that is a small file
+// of our own, which sends the page here, so no page has to change on the day of the move.
+// One line in the log for each visit and each step towards the checkout: page, country, phone or computer,
+// and which website they came from. The IP address is never written down.
+async function count(request) {
+  const agent = request.headers.get('user-agent') || '';
+  if (!agent || ROBOTS.test(agent)) return;
+  let seen = {};
+  try { seen = JSON.parse((await request.text()).slice(0, 2000)); } catch (e) { return; }
+  const path = String(seen.path || '');
+  if (!/^\/[\w./-]{0,80}$/.test(path)) return;
+  let from = '';
+  try { from = new URL(String(seen.from)).hostname.slice(0, 80); } catch (e) {}
+  if (from.endsWith('voxclunibus.com')) from = '';
+  console.log({ visit: path, country: (request.cf && request.cf.country) || '', device: /mobi|android|iphone/i.test(agent) ? 'phone' : 'computer', from });
+}
 
 function withHeaders(res) {
   const out = new Response(res.body, res);
@@ -49,6 +73,10 @@ export default {
     }
     const page = path => env.ASSETS.fetch(new Request(new URL(path, url), { method: 'GET', headers: request.headers }));
 
+    if (url.pathname === '/_vercel/insights/view') {
+      if (request.method === 'POST') await count(request);
+      return withHeaders(new Response(null, { status: 204 }));
+    }
     if (url.pathname === '/api/prices') {
       // Kept for half an hour for each country, so Fourthwall is not asked on every visit.
       // Both what was chosen and where the visitor is: the answer depends on both.
@@ -68,6 +96,11 @@ export default {
       return withHeaders(await page('/product.html'));
     }
     if (url.pathname === '/') return withHeaders(await page('/index.html'));
+    const moved = MOVED.find(([src]) => src.test(url.pathname));
+    if (moved) {
+      const to = url.pathname.replace(moved[0], moved[1]);
+      return withHeaders(new Response(null, { status: 308, headers: { Location: to + url.search } }));
+    }
     const short = SHORT.find(([src]) => src.test(url.pathname));
     if (short) return withHeaders(await page(short[1]));
     const file = await env.ASSETS.fetch(request);

@@ -42,10 +42,77 @@ function featuredSingles() {
 }
 let heroIsPair = true;
 
+// The group picture that opens the front page: six people, three couples.
+// Tap two who belong together, and that pair can be bought. Returns false when the page should open another way.
+function crew() {
+  const box = document.getElementById('crew');
+  if (!box) return false;
+  const shirts = [...box.querySelectorAll('.crew-shirt')];
+  const product = b => SHOWN.find(p => p.id === b.dataset.id);
+  // If one of the six is no longer sold, the page opens with an ordinary pair instead.
+  if (!shirts.every(product)) { box.remove(); return false; }
+  const say = document.getElementById('crewSay');
+  const buy = document.getElementById('crewBuy');
+  const total = shirts.length / 2;
+  let first = null, found = 0, started = 0;
+  const seconds = () => Math.max(2, Math.round((Date.now() - started) / 1000));
+
+  const offer = (a, b) => {
+    const [x, y] = a ? [a, b] : PAIRS[0];
+    buy.innerHTML = `
+      <div class="duo-price"><strong>${money(x.price + y.price)}</strong>${tr(a ? 'for both' : 'for two shirts')}, ${taxNote()}, ${tr('free shipping')}</div>
+      <a class="btn-red" href="${a ? `product.html?id=${x.id}#pair` : '#pairs'}">${tr(a ? 'Get the pair' : 'See all pairs')}</a>
+      <p class="duo-trust">${promiseText()} ${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')}</p>`;
+  };
+  const press = (b, on) => { b.classList.toggle('is-picked', on); b.setAttribute('aria-pressed', on); };
+
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.crew-shirt');
+    if (!b) return;
+    if (!started) { started = Date.now(); countStep('/steg/hvem-horer-sammen'); }
+    const p = product(b);
+    if (b.dataset.couple) { const o = SHOWN.find(s => s.id === p.pair); offer(...(p.pairName ? [p, o] : [o, p])); return; }
+    if (!first) { first = b; press(b, true); say.textContent = tr('{a}, and who?', { a: p.name }); return; }
+    if (first === b) { first = null; press(b, false); say.textContent = tr('Three couples. Tap two people who belong together.'); return; }
+    const q = product(first);
+    press(first, false);
+    if (q.pair !== p.id) { first = null; say.textContent = tr('Not those two. Read them out loud.'); return; }
+    found++;
+    for (const s of [first, b]) { s.classList.add('is-found'); s.dataset.couple = found; }
+    first = null;
+    const [x, y] = p.pairName ? [p, q] : [q, p];
+    offer(x, y);
+    const left = total - found;
+    say.textContent = left
+      ? tr(left === 1 ? '{a}. {b}. One couple left.' : '{a}. {b}. Two couples left.', { a: x.name, b: y.name })
+      : tr('All three couples in {s} seconds.', { s: seconds() }) + ' ';
+    if (!left) {
+      countStep('/steg/alle-par-funnet');
+      const time = seconds();
+      const send = document.createElement('button');
+      send.type = 'button'; send.className = 'crew-send'; send.textContent = tr('Send it to someone slower');
+      send.addEventListener('click', async () => {
+        const text = tr('I matched all three couples in {s} seconds. Your turn.', { s: time });
+        const url = 'https://www.voxclunibus.com/';
+        countStep('/steg/delt');
+        try {
+          if (navigator.share) await navigator.share({ text, url });
+          else { await navigator.clipboard.writeText(text + ' ' + url); showToast(tr('The link is copied')); }
+        } catch (err) {}
+      });
+      say.append(send);
+    }
+  });
+  offer();
+  heroIsPair = false;
+  document.getElementById('pairsTitle').textContent = tr('Pairs');
+  return true;
+}
+
 // The first pair opens the page, both halves side by side.
 function renderFeature() {
   const el = document.getElementById('feature');
-  if (!el) return;
+  if (!el || crew()) return;
   const feat = heroIsPair ? featuredSingles() : null;
   if (feat) {
     const [x, y] = feat;

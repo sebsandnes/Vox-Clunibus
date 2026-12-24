@@ -51,8 +51,9 @@ export default {
 
     if (url.pathname === '/api/prices') {
       // Kept for half an hour for each country, so Fourthwall is not asked on every visit.
-      const asked = (url.searchParams.get('country') || (request.cf && request.cf.country) || '').toUpperCase().slice(0, 2);
-      const key = new Request(`${url.origin}/api/prices?kept=${asked}`);
+      // Both what was chosen and where the visitor is: the answer depends on both.
+      const two = v => String(v || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2);
+      const key = new Request(`${url.origin}/api/prices?kept=${two(url.searchParams.get('country'))}-${two(request.cf && request.cf.country)}`);
       const kept = await caches.default.match(key);
       if (kept) return withHeaders(kept);
       const res = await run(prices, request, url);

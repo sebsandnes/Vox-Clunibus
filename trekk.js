@@ -32,6 +32,7 @@ const DRAW_MAX = 12;
 const drawEl = id => document.getElementById(id);
 let drawn = []; // one entry for each person: { name, shirt, pair, turned }
 let fromFriend = false; // true when the draw came in a link from someone else
+let inBag = []; // what this page has put in the bag: { id, size }
 
 // A fair shuffle.
 function shuffled(list) {
@@ -210,7 +211,11 @@ function showMatches() {
     list.append(li);
   });
 
-  const note = document.createElement('p'); note.textContent = t("Pick your sizes and you're set.");
+  const note = document.createElement('p'); note.textContent = t("Pick your sizes and you're set.") + ' ';
+  // Opens beside this page, because the draw is gone if the page is left.
+  const guide = document.createElement('a'); guide.href = 'faq.html#sizing'; guide.target = '_blank'; guide.rel = 'noopener';
+  guide.textContent = t('Size guide'); guide.style.textDecoration = 'underline';
+  note.append(guide);
   note.style.margin = '0 0 14px';
   const sizes = document.createElement('div'); sizes.className = 'draw-sizes';
   drawn.forEach(d => {
@@ -219,7 +224,7 @@ function showMatches() {
     sel.append(new Option(t('Size'), ''));
     Object.keys(d.shirt.variants[d.shirt.defaultColor]).forEach(s => sel.append(new Option(s, s)));
     sel.value = d.size || '';
-    sel.addEventListener('change', () => { d.size = sel.value; sel.classList.remove('missing'); });
+    sel.addEventListener('change', () => { d.size = sel.value; sel.classList.remove('missing'); showTotal(); });
     d.select = sel;
     label.append(d.name, sel);
     sizes.append(label);
@@ -227,8 +232,12 @@ function showMatches() {
 
   const buttons = document.createElement('div'); buttons.className = 'draw-buttons';
   const button = (cls, text, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', fn); buttons.append(b); return b; };
-  const total = drawn.reduce((sum, d) => sum + shown(d.shirt.price), 0);
-  if (canBuy) button('btn-red', t('Put all in the bag · {price}', { price: fmtLocal(total) }), allInBag);
+  // The largest sizes cost a little more, so the sum follows what is chosen and matches the bag.
+  const buy = canBuy && button('btn-red', '', allInBag);
+  function showTotal() {
+    if (buy) buy.textContent = t('Put all in the bag · {price}', { price: fmt(drawn.reduce((sum, d) => sum + ((d.shirt.priceBySize || {})[d.size] || d.shirt.price), 0)) });
+  }
+  showTotal();
   if (fromFriend) {
     button('btn', t('Do it with your own friends'), () => { backToNames(); drawEl('drawForm').scrollIntoView({ block: 'center' }); });
   } else {
@@ -248,7 +257,14 @@ function allInBag() {
     missing.select.focus();
     return;
   }
-  drawn.forEach((d, i) => addToCart(d.shirt, d.size, i > 0));
+  // Pressed twice, after a new size or after a new deal: the bag gets this draw, not one more on top.
+  const again = inBag.length > 0;
+  inBag.forEach(old => {
+    const i = cart.findIndex(x => x.id === old.id && x.size === old.size);
+    if (i >= 0 && --cart[i].qty < 1) cart.splice(i, 1);
+  });
+  inBag = drawn.map(d => ({ id: d.shirt.id, size: d.size }));
+  drawn.forEach((d, i) => addToCart(d.shirt, d.size, again || i > 0));
   openCart();
 }
 

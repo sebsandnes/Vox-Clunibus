@@ -502,6 +502,15 @@ async function run() {
         if (!text.includes(one) && !text.includes(pair)) fail(`${country} product page`, `neither ${one} nor ${pair} is shown`);
         if (/plus tax/i.test(text)) fail(`${country} product page`, 'says that tax comes on top');
         await north.close();
+      // Americans get the size table in inches, the rest of the world in centimetres.
+      await page.goto(base + 'faq.html', { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      const faqSizes = await page.locator('.size-table').first().textContent();
+      await page.goto(base + 'product.html?id=par_tap_a', { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      const shirtSizes = await page.locator('.size-table').first().textContent();
+      for (const [where, table] of [['FAQ', faqSizes], ['product page', shirtSizes]]) {
+        if (!/\(in\)/.test(table) || !table.includes('34–36') || !table.includes('54–56') || /\(cm\)/.test(table)) fail(`sizes for the US, ${where}`, table.replace(/\s+/g, ' '));
       }
     }
 

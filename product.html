@@ -606,7 +606,7 @@
           <div class="size-guide">
             <h3 onclick="toggleSizeGuide(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSizeGuide(this)}" tabindex="0" role="button" aria-expanded="false">${tr('Size guide')}</h3>
             <div class="size-guide-table">
-              <table>
+              <table class="size-table">
                 <tr><th>${tr('Size')}</th><th>${tr('Fits chest (cm)')}</th><th>${tr('Shirt width (cm)')}</th><th>${tr('Length (cm)')}</th></tr>
                 <tr><td>S</td><td>86–91</td><td>46</td><td>71</td></tr>
                 <tr><td>M</td><td>97–102</td><td>51</td><td>74</td></tr>
@@ -620,6 +620,7 @@
           </div>
         </div>
       `;
+      sizesForVisitor();
     }
 
     // Points at the size row that is missing, so the message at the top has a place to look.

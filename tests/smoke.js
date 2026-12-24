@@ -499,6 +499,26 @@ async function run() {
       if (!/14 days to change/i.test(await ep.locator('body').innerText())) fail('EU visitor in dollars', 'the 14 days are not mentioned');
       await eu.close();
 
+      // Europe outside Norway. TikTok shows us to all of the Nordics, so the price must be the one the checkout ends on.
+      const { COUNTRIES } = require('../api/prices.js');
+      for (const [country, currency, rate, pair, one] of [['SE', 'SEK', 10.714, '669 kr', '335 kr'], ['DK', 'DKK', 7.142, '446 kr', '223 kr'], ['FI', 'EUR', 0.9556, '€59.95', '€29.97'], ['DE', 'EUR', 0.9556, '€56.85', '€28.42'], ['GB', 'GBP', 0.79, '£47.39', '£23.69']]) {
+        const { vat = null, shippingUsd = null } = COUNTRIES[country];
+        const north = await browser.newContext({ viewport: { width: 390, height: 800 } });
+        await north.addInitScript(() => { try { localStorage.setItem('cookies_accepted', '1'); } catch (e) {} });
+        const np = await north.newPage();
+        await np.route('**/api/prices**', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ country, currency, rate, vat, shippingUsd, mind14: true }) }));
+        await np.goto(base + 'index.html', { waitUntil: 'load' });
+        await np.waitForTimeout(1500);
+        const hero = await np.locator('.duo-price').first().innerText();
+        if (!hero.includes(pair) || !/incl\. VAT/.test(hero)) fail(`${country} front page`, `price line reads "${hero.replace(/\s+/g, ' ')}"`);
+        await np.goto(base + 'product.html?id=par_tap_a', { waitUntil: 'load' });
+        await np.waitForTimeout(1500);
+        const text = await np.locator('body').innerText();
+        if (!text.includes(one) && !text.includes(pair)) fail(`${country} product page`, `neither ${one} nor ${pair} is shown`);
+        if (/plus tax/i.test(text)) fail(`${country} product page`, 'says that tax comes on top');
+        await north.close();
+      }
+
       // Americans get the size table in inches, the rest of the world in centimetres.
       await page.goto(base + 'faq.html', { waitUntil: 'load' });
       await page.waitForTimeout(1500);

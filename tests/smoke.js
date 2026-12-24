@@ -148,6 +148,21 @@ async function run() {
     const hero = await page.locator('.duo-price').innerText().catch(() => '');
     if (!(code === 'NO' ? /kr/.test(hero) && /mva/.test(hero) : /\$/.test(hero))) fail(`${code} front page`, `price line reads "${hero.replace(/\s+/g, ' ')}"`);
 
+    // The group picture: a wrong couple is turned down, a right one can be bought, and all three can be found.
+    if (await page.locator('#crew').count()) {
+      const tap = id => page.locator(`.crew-shirt[data-id="${id}"]`).click({ position: { x: 20, y: 20 } });
+      const said = () => page.locator('#crewSay').innerText();
+      const buys = () => page.locator('#crewBuy a').getAttribute('href');
+      await tap('par_tap_a'); await tap('par_blow_b');
+      if (!/Not those two|Ikke de to/.test(await said()) || /product/.test(await buys())) fail(`${code} group picture`, 'a wrong couple was not turned down');
+      await tap('par_tap_b'); await tap('par_tap_a');
+      if (!/id=par_tap_a#pair$/.test(await buys())) fail(`${code} group picture`, `the right couple leads to ${await buys()}`);
+      await tap('par_blow_a'); await tap('par_blow_b'); await tap('par_screw_a'); await tap('par_screw_b');
+      if (!/three|tre par/i.test(await said()) || !await page.locator('.crew-send').isVisible()) fail(`${code} group picture`, `after all three it says "${await said()}"`);
+      await tap('par_tap_b');
+      if (!/id=par_tap_a#pair$/.test(await buys())) fail(`${code} group picture`, 'a couple that is found cannot be picked again to buy it');
+    }
+
     // A link from a video (voxclunibus.com/tt3?p=tap) opens the front page with that pair.
     await page.goto(base + 'tt3?p=tap', { waitUntil: 'load' });
     await page.waitForTimeout(2500);

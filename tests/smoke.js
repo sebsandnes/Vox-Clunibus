@@ -483,6 +483,17 @@ async function run() {
       await ep.waitForTimeout(1500);
       if (!/14 days to change/i.test(await ep.locator('body').innerText())) fail('EU visitor in dollars', 'the 14 days are not mentioned');
       await eu.close();
+
+      // Americans get the size table in inches, the rest of the world in centimetres.
+      await page.goto(base + 'faq.html', { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      const faqSizes = await page.locator('.size-table').first().textContent();
+      await page.goto(base + 'product.html?id=par_tap_a', { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      const shirtSizes = await page.locator('.size-table').first().textContent();
+      for (const [where, table] of [['FAQ', faqSizes], ['product page', shirtSizes]]) {
+        if (!/\(in\)/.test(table) || !table.includes('34–36') || !table.includes('54–56') || /\(cm\)/.test(table)) fail(`sizes for the US, ${where}`, table.replace(/\s+/g, ' '));
+      }
     }
 
     for (const e of errors) fail(`${code} errors`, e);

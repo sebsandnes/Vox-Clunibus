@@ -96,6 +96,9 @@ export default {
       return withHeaders(await page('/product.html'));
     }
     if (url.pathname === '/') return withHeaders(await page('/index.html'));
+    // A page that exists is shown before any rule is read, as on Vercel. Otherwise /faq.html would send people to itself.
+    const file = await env.ASSETS.fetch(request);
+    if (file.status !== 404) return withHeaders(file);
     const moved = MOVED.find(([src]) => src.test(url.pathname));
     if (moved) {
       const to = url.pathname.replace(moved[0], moved[1]);
@@ -103,8 +106,6 @@ export default {
     }
     const short = SHORT.find(([src]) => src.test(url.pathname));
     if (short) return withHeaders(await page(short[1]));
-    const file = await env.ASSETS.fetch(request);
-    if (file.status !== 404) return withHeaders(file);
     return withHeaders(new Response((await page('/404.html')).body, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
   },
 };

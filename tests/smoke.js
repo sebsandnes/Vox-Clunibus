@@ -84,6 +84,13 @@ async function a11y(page, where) {
 
 async function run() {
   const shown = checkData();
+  // Who is promised 14 days: everyone in the EU, the EEA and the UK, also those who are shown dollars.
+  for (const [seen, asked, want] of [['NL', '', true], ['ES', 'US', true], ['NO', '', true], ['US', '', false], ['BR', '', false], ['US', 'NO', true]]) {
+    let got;
+    const res = { setHeader() {}, status() { return res; }, json(o) { got = o; } };
+    await require('../api/prices.js')({ query: { country: asked }, headers: { 'x-vercel-ip-country': seen } }, res);
+    if (!got || got.mind14 !== want) fail('price lookup', `a visitor from ${seen} ${want ? 'is not promised' : 'is promised'} 14 days`);
+  }
   for (const name of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !['product.html', '404.html'].includes(f))) {
     const html = fs.readFileSync(path.join(ROOT, name), 'utf8');
     if (!/<meta name="description" content="[^"]{40,}"/.test(html)) fail(name, 'no description for search engines');
@@ -438,6 +445,17 @@ async function run() {
       if (kept) fail('NO failed lookup', 'the fallback in dollars was saved in the browser');
       if (!/\$/.test(await dp.locator('.duo-price').innerText().catch(() => ''))) fail('NO failed lookup', 'the page shows no price when the lookup fails');
       await down.close();
+    }
+
+    // A visitor from an EU country the shop has no currency for sees dollars, and still the 14 days.
+    if (code === 'US') {
+      const eu = await browser.newContext({ viewport: { width: 390, height: 800 } });
+      const ep = await eu.newPage();
+      await ep.route('**/api/prices**', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ country: 'US', currency: 'USD', rate: 1, vat: null, shippingUsd: null, mind14: true }) }));
+      await ep.goto(base + 'index.html', { waitUntil: 'load' });
+      await ep.waitForTimeout(1500);
+      if (!/14 days to change/i.test(await ep.locator('body').innerText())) fail('EU visitor in dollars', 'the 14 days are not mentioned');
+      await eu.close();
     }
 
     for (const e of errors) fail(`${code} errors`, e);

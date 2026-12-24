@@ -484,16 +484,14 @@ async function run() {
       if (!/14 days to change/i.test(await ep.locator('body').innerText())) fail('EU visitor in dollars', 'the 14 days are not mentioned');
       await eu.close();
 
-      // Sweden, Denmark and Finland: most of the visitors from TikTok. The price must be the one the checkout ends on.
-      const asked = {};
-      const res = { setHeader() {}, status() { return res; }, json(o) { asked.now = o; } };
-      for (const [country, currency, rate, pair, one] of [['SE', 'SEK', 10.714, '669 kr', '335 kr'], ['DK', 'DKK', 7.142, '446 kr', '223 kr'], ['FI', 'EUR', 0.9556, '€59.95', '€29.97']]) {
-        await require('../api/prices.js')({ query: { country }, headers: {} }, res);
-        const vat = asked.now.vat ?? { SE: 0.25, DK: 0.25, FI: 0.255 }[country];
+      // Europe outside Norway. TikTok shows us to all of the Nordics, so the price must be the one the checkout ends on.
+      const { COUNTRIES } = require('../api/prices.js');
+      for (const [country, currency, rate, pair, one] of [['SE', 'SEK', 10.714, '669 kr', '335 kr'], ['DK', 'DKK', 7.142, '446 kr', '223 kr'], ['FI', 'EUR', 0.9556, '€59.95', '€29.97'], ['DE', 'EUR', 0.9556, '€56.85', '€28.42'], ['GB', 'GBP', 0.79, '£47.39', '£23.69']]) {
+        const { vat = null, shippingUsd = null } = COUNTRIES[country];
         const north = await browser.newContext({ viewport: { width: 390, height: 800 } });
         await north.addInitScript(() => { try { localStorage.setItem('cookies_accepted', '1'); } catch (e) {} });
         const np = await north.newPage();
-        await np.route('**/api/prices**', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ country, currency, rate, vat, shippingUsd: country === 'FI' ? null : 4.59, mind14: true }) }));
+        await np.route('**/api/prices**', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ country, currency, rate, vat, shippingUsd, mind14: true }) }));
         await np.goto(base + 'index.html', { waitUntil: 'load' });
         await np.waitForTimeout(1500);
         const hero = await np.locator('.duo-price').first().innerText();

@@ -31,16 +31,16 @@ Menyene er skrevet etter Cloudflares hjelpesider og kan hete litt annet.
 
 Vercels telling stopper. I stedet teller butikken selv: `_vercel/insights/script.js` ligger på samme adresse som Vercels, så ingen sider må endres, og `count` i `worker.js` skriver én linje per besøk og per steg mot kassen. Side, land, mobil eller datamaskin, og hvilket nettsted de kom fra. Ingen informasjonskapsler, og IP adressen skrives aldri ned.
 
-Tallene leses under **Workers**, **voxclunibus**, **Logs**. Gratisplanen tar vare på dem i tre dager, så de må leses jevnlig. Stegene heter `/steg/lagt-i-handlekurv` og `/steg/til-kassen`.
+Tallene leses under **Workers**, **voxclunibus**, **Logs**. Gratisplanen tar vare på dem i syv dager (regel fra 1. desember 2026), så de må leses minst én gang i uken. Stegene heter `/steg/lagt-i-handlekurv` og `/steg/til-kassen`.
 
 ## Personvernsiden (trenger ja fra Sebastian)
 
 | Der det står | Skal det stå |
 |---|---|
 | Vercel: drift av nettsiden og besøkstelling | Cloudflare: drift av nettsiden og besøkstelling |
-| Vi teller besøk med Vercel Web Analytics, som ikke bruker informasjonskapsler ... | Vi teller besøk selv, uten informasjonskapsler: siden, landet, om det er mobil eller datamaskin, og hvilket nettsted du kom fra. IP adressen din lagres ikke i tellingen. Tallene slettes etter få dager. |
+| Vi teller besøk med Vercel Web Analytics, som ikke bruker informasjonskapsler ... | Vi teller besøk selv, uten informasjonskapsler: siden, landet, om det er mobil eller datamaskin, og hvilket nettsted du kom fra. IP adressen din lagres ikke i tellingen. Tallene slettes etter syv dager. |
 | Vercel: hosting of the website and counting of visits | Cloudflare: hosting of the website and counting of visits |
-| We count visits with Vercel Web Analytics, which uses no cookies ... | We count visits ourselves, without cookies: the page, the country, phone or computer, and the website you came from. Your IP address is not stored with it. The numbers are deleted after a few days. |
+| We count visits with Vercel Web Analytics, which uses no cookies ... | We count visits ourselves, without cookies: the page, the country, phone or computer, and the website you came from. Your IP address is not stored with it. The numbers are deleted after seven days. |
 
 ## Det som ikke er prøvd
 

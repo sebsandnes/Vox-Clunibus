@@ -6,7 +6,7 @@ Hvorfor Cloudflare: domenet ligger der allerede, gratisplanen kan brukes av bedr
 
 ## Slik flyttes butikken
 
-Trinn 1 gjør Claude. Resten er omtrent tjue minutter for Sebastian. Butikken er oppe hele tiden.
+Trinn 1 gjør Claude. Resten er anslått til tjue minutter for Sebastian. Butikken på Vercel går til adressen byttes i trinn 5. Selve byttet kan gi noen minutter uten side, så gjør det på en rolig tid.
 
 1. Hent siste versjon inn i denne grenen (`git merge main`), kjør testen, og push.
 2. Cloudflare: **Workers & Pages**, **Create**, **Import a repository**. Velg Vox-Clunibus og grenen `reserve-cloudflare`.

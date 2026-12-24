@@ -101,16 +101,17 @@ async function run() {
   const routes = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).routes.filter(r => r.src && !r.has && !r.continue);
   const opens = (address, hops = 0) => {
     if (hops > 2) return 'a loop';
-    if (fs.existsSync(path.join(ROOT, address.toLowerCase())) && address !== '/') return address.toLowerCase();
+    // The rules do not care about capital letters, but the files do: /Pairs.html is not a page.
+    if (fs.existsSync(path.join(ROOT, address)) && address !== '/') return address;
     for (const r of routes) {
       const m = address.match(new RegExp(`^${r.src}$`, 'i'));
       if (!m) continue;
       const to = t => t.replace('$1', m[1]);
-      return r.headers && r.headers.Location ? opens(to(r.headers.Location), hops + 1) : to(r.dest).toLowerCase();
+      return r.headers && r.headers.Location ? opens(to(r.headers.Location), hops + 1) : to(r.dest);
     }
   };
-  for (const [address, want] of [['/pairs', '/pairs.html'], ['/Pairs/', '/pairs.html'], ['/singles', '/singles.html'], ['/faq', '/faq.html'], ['/returns/', '/returns.html'], ['/contact', '/contact.html'],
-    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/deal/', '/trekk.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/wp-admin', '/404.html']]) {
+  for (const [address, want] of [['/pairs', '/pairs.html'], ['/Pairs/', '/pairs.html'], ['/Pairs.html', '/pairs.html'], ['/singles', '/singles.html'], ['/faq', '/faq.html'], ['/returns/', '/returns.html'], ['/contact', '/contact.html'],
+    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/deal/', '/trekk.html'], ['/gift', '/gift.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/wp-admin', '/404.html']]) {
     const got = opens(address);
     if (got !== want) fail('addresses', `${address} opens ${got}, not ${want}`);
     else if (!fs.existsSync(path.join(ROOT, got))) fail('addresses', `${address} opens ${got}, which does not exist`);

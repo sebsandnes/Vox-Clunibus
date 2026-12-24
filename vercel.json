@@ -44,10 +44,73 @@
       }
     },
     {
-      "src": "/(pairs|singles|product|faq|returns|contact|about|privacy|terms)/?",
+      "src": "/pairs(\\.html)?/?",
       "status": 308,
       "headers": {
-        "Location": "/$1.html"
+        "Location": "/pairs.html"
+      }
+    },
+    {
+      "src": "/singles(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/singles.html"
+      }
+    },
+    {
+      "src": "/product(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/product.html"
+      }
+    },
+    {
+      "src": "/faq(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/faq.html"
+      }
+    },
+    {
+      "src": "/returns(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/returns.html"
+      }
+    },
+    {
+      "src": "/contact(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/contact.html"
+      }
+    },
+    {
+      "src": "/about(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/about.html"
+      }
+    },
+    {
+      "src": "/privacy(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/privacy.html"
+      }
+    },
+    {
+      "src": "/terms(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/terms.html"
+      }
+    },
+    {
+      "src": "/gift(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/gift.html"
       }
     },
     {

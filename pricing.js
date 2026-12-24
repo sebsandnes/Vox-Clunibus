@@ -1,5 +1,5 @@
 // Shows prices the way the customer will pay them: local currency, and for
-// countries where it has been checked (Norway so far) including VAT.
+// the Nordic countries including VAT, because that is where the visitors come from.
 // The rate comes from Fourthwall through /api/prices. The checkout is always
 // the final word, so every other country is told that tax is added there.
 const FREE_SHIPPING_FROM_USD = 45; // the automatic promotion set up in Fourthwall

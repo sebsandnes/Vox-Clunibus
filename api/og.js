@@ -42,7 +42,7 @@ module.exports = async (req, res) => {
   const id = (req.query && req.query.id) || '';
   const v = preview(id) || {
     title: 'Voxclunibus', text: 'Matching pair t-shirts. Two shirts, one joke.',
-    image: `${SITE}/images/og.jpg`, url: SITE + '/',
+    image: `${SITE}/images/og-par.jpg`, url: SITE + '/',
   };
   let html = '';
   try {

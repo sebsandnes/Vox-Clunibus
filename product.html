@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
   <meta property="og:site_name" content="Voxclunibus" />
-  <meta property="og:image" content="https://www.voxclunibus.com/images/og.jpg" />
+  <meta property="og:image" content="https://www.voxclunibus.com/images/og-par.jpg" />
   <title>Product | Voxclunibus</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261224i" />
+  <link rel="stylesheet" href="style.css?v=20261224j" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -321,6 +321,7 @@
     <nav id="siteNav">
       <a href="pairs.html">Pairs</a>
       <a href="singles.html">Singles</a>
+      <a href="trekk.html">Who gets who?</a>
       <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -356,7 +357,7 @@
       </div>
       <button class="btn-checkout" onclick="startCheckout()">Checkout →</button>
       <p class="cart-secure">Checkout and payment are handled by Fourthwall</p>
-      <p class="cart-secure">You have 14 days to change your mind. <a href="returns.html" style="text-decoration:underline">Returns</a>, <a href="withdrawal-form.html" style="text-decoration:underline">withdrawal form</a> and <a href="terms.html" style="text-decoration:underline">terms</a>.</p>
+      <p class="cart-secure cart-withdraw">You have 14 days to change your mind. <a href="returns.html" style="text-decoration:underline">Returns</a>, <a href="withdrawal-form.html" style="text-decoration:underline">withdrawal form</a> and <a href="terms.html" style="text-decoration:underline">terms</a>.</p>
     </div>
   </aside>
 
@@ -364,6 +365,7 @@
     <div class="footer-bottom">
       <p>© Voxclunibus. All rights reserved.</p>
       <p><a href="privacy.html" style="text-decoration:underline">Privacy</a> · <a href="terms.html" style="text-decoration:underline">Terms</a> · <a href="returns.html" style="text-decoration:underline">Returns</a> · <a href="contact.html" style="text-decoration:underline">Contact</a></p>
+      <p>Sold and shipped by Fourthwall: <a href="https://fourthwall.com/legal/merchandise-terms-of-service" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">terms of sale</a> · <a href="https://fourthwall.com/legal/merchandise-privacy-policy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">privacy</a></p>
     </div>
   </footer>
 
@@ -373,10 +375,10 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20261224i"></script>
-  <script src="i18n.js?v=20261224i"></script>
-  <script src="cart.js?v=20261224i"></script>
-  <script src="products.js?v=20261224i"></script>
+  <script src="pricing.js?v=20261224j"></script>
+  <script src="i18n.js?v=20261224j"></script>
+  <script src="cart.js?v=20261224j"></script>
+  <script src="products.js?v=20261224j"></script>
   <script>
     let activeImg = 0;
 
@@ -584,7 +586,7 @@
             <li><strong>${tr('Free shipping')}</strong> ${tr('when you buy two shirts or more')}</li>
             <li>${tr('Printed in 2–5 business days, usually delivered within two weeks')}</li>
             ${PRICING.country === 'NO' ? `<li>${tr('Norwegian VAT is paid at checkout.')} <a href="faq.html">${tr('Nothing extra on delivery')}</a></li>` : ''}
-            <li>${tr('14 days to change your mind.')} <a href="returns.html">${tr('Returns')}</a></li>
+            <li>${promiseText()} <a href="returns.html">${tr('Returns')}</a></li>
             <li>${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')} ${tr('Secure checkout, run by Fourthwall')}</li>
           </ul>
 
@@ -793,6 +795,6 @@
       openAtBuyBox();
     });
   </script>
-  <script src="cookie-banner.js?v=20261224i"></script>
+  <script src="cookie-banner.js?v=20261224j"></script>
 </body>
 </html>

@@ -16,6 +16,10 @@ const COUNTRIES = {
   US: { currency: 'USD' },
 };
 
+// Where the law gives 14 days to change your mind and Fourthwall takes the shirt back:
+// the EU, the rest of the EEA and the UK. Most of these see dollars, but not the wrong promise.
+const MIND14 = 'AT BE BG CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MT NL NO PL PT RO SE SI SK'.split(' ');
+
 async function unitPrice(currency) {
   if (!TOKEN) throw new Error('FW_STOREFRONT_TOKEN is not set');
   const r = await fetch(`https://storefront-api.fourthwall.com/v1/products/${PROBE}?storefront_token=${TOKEN}&currency=${currency}`);
@@ -31,11 +35,12 @@ module.exports = async function handler(req, res) {
   const seen = String(req.headers['x-vercel-ip-country'] || '').toUpperCase();
   const country = COUNTRIES[asked] ? asked : (COUNTRIES[seen] ? seen : 'US');
   const c = COUNTRIES[country];
-  let out = { country, currency: 'USD', rate: 1, vat: null, shippingUsd: null };
+  const mind14 = MIND14.includes(asked) || MIND14.includes(seen);
+  let out = { country, currency: 'USD', rate: 1, vat: null, shippingUsd: null, mind14 };
   try {
     if (c.currency !== 'USD') {
       const [usd, local] = await Promise.all([unitPrice('USD'), unitPrice(c.currency)]);
-      out = { country, currency: c.currency, rate: local / usd, vat: c.vat ?? null, shippingUsd: c.shippingUsd ?? null };
+      out = { country, currency: c.currency, rate: local / usd, vat: c.vat ?? null, shippingUsd: c.shippingUsd ?? null, mind14 };
     } else {
       out.country = country;
     }

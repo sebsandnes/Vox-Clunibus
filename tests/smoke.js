@@ -97,6 +97,24 @@ async function run() {
     if (/<meta[^>]*(description|title)"[^>]*(\$|\d ?kr)\d*/.test(html)) fail(name, 'a price is written into the text for search engines, where nobody will remember to change it');
     if (!/<link rel="canonical" href="https:\/\/www\.voxclunibus\.com\//.test(html)) fail(name, 'no address for search engines');
   }
+  // People write the address by hand from TikTok. Every page must open without .html, in any case, with or without a slash.
+  const routes = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).routes.filter(r => r.src && !r.has && !r.continue);
+  const opens = (address, hops = 0) => {
+    if (hops > 2) return 'a loop';
+    if (fs.existsSync(path.join(ROOT, address.toLowerCase())) && address !== '/') return address.toLowerCase();
+    for (const r of routes) {
+      const m = address.match(new RegExp(`^${r.src}$`, 'i'));
+      if (!m) continue;
+      const to = t => t.replace('$1', m[1]);
+      return r.headers && r.headers.Location ? opens(to(r.headers.Location), hops + 1) : to(r.dest).toLowerCase();
+    }
+  };
+  for (const [address, want] of [['/pairs', '/pairs.html'], ['/Pairs/', '/pairs.html'], ['/singles', '/singles.html'], ['/faq', '/faq.html'], ['/returns/', '/returns.html'], ['/contact', '/contact.html'],
+    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/deal/', '/trekk.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/wp-admin', '/404.html']]) {
+    const got = opens(address);
+    if (got !== want) fail('addresses', `${address} opens ${got}, not ${want}`);
+    else if (!fs.existsSync(path.join(ROOT, got))) fail('addresses', `${address} opens ${got}, which does not exist`);
+  }
   // On GitHub the Chrome that is already installed is used, which saves several minutes.
   const browser = await chromium.launch(process.env.SMOKE_CHANNEL ? { channel: process.env.SMOKE_CHANNEL } : {});
   for (const [code, visitor] of Object.entries(VISITORS)) {

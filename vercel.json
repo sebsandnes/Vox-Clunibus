@@ -37,6 +37,20 @@
       "dest": "/api/$1"
     },
     {
+      "src": "/(par|shop|shirts|skjorter)/?",
+      "status": 308,
+      "headers": {
+        "Location": "/pairs.html"
+      }
+    },
+    {
+      "src": "/(pairs|singles|product|faq|returns|contact|about|privacy|terms)/?",
+      "status": 308,
+      "headers": {
+        "Location": "/$1.html"
+      }
+    },
+    {
       "src": "/(trekk|deal|draw)/?",
       "dest": "/trekk.html"
     },

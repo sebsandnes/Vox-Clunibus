@@ -6,13 +6,16 @@ const TOKEN = process.env.FW_STOREFRONT_TOKEN || '';
 // Any product will do; it is only used to read the rate. The address comes from the sync record.
 const PROBE = require('../scripts/fourthwall-state.json').taco_b.slug;
 
-// vat: only set for countries where the checkout has been checked by hand.
-// shippingUsd: shipping for one shirt, read from Fourthwall on 16 Dec 2026.
+// vat: the price on the page includes it, and Fourthwall adds the same share at checkout.
+// Norway was checked in the checkout. The EU countries and the UK follow Fourthwall's own help page
+// (the customer's own country decides the rate) and each country's standard rate in December 2026.
+// The shirts are printed in the EU, so no customs duty is added on the way to an EU customer.
+// shippingUsd: shipping for one shirt, read from Fourthwall on 16 Dec (Norway) and 23 Dec 2026.
 const COUNTRIES = {
   NO: { currency: 'NOK', vat: 0.25, shippingUsd: 10.39 },
-  SE: { currency: 'SEK' }, DK: { currency: 'DKK' }, GB: { currency: 'GBP' },
+  SE: { currency: 'SEK', vat: 0.25, shippingUsd: 4.59 }, DK: { currency: 'DKK', vat: 0.25, shippingUsd: 4.59 }, GB: { currency: 'GBP', vat: 0.20, shippingUsd: 4.39 },
   CA: { currency: 'CAD' }, AU: { currency: 'AUD' }, NZ: { currency: 'NZD' },
-  FI: { currency: 'EUR' }, DE: { currency: 'EUR' }, FR: { currency: 'EUR' },
+  FI: { currency: 'EUR', vat: 0.255 }, DE: { currency: 'EUR', vat: 0.19, shippingUsd: 4.59 }, FR: { currency: 'EUR', vat: 0.20 },
   US: { currency: 'USD' },
 };
 
@@ -53,3 +56,4 @@ module.exports = async function handler(req, res) {
   res.setHeader('Vary', 'x-vercel-ip-country');
   res.status(200).json(out);
 };
+module.exports.COUNTRIES = COUNTRIES; // read by the test

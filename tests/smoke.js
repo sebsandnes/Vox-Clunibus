@@ -101,16 +101,17 @@ async function run() {
   const routes = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).routes.filter(r => r.src && !r.has && !r.continue);
   const opens = (address, hops = 0) => {
     if (hops > 2) return 'a loop';
-    if (fs.existsSync(path.join(ROOT, address.toLowerCase())) && address !== '/') return address.toLowerCase();
+    // The rules do not care about capital letters, but the files do: /Pairs.html is not a page.
+    if (fs.existsSync(path.join(ROOT, address)) && address !== '/') return address;
     for (const r of routes) {
       const m = address.match(new RegExp(`^${r.src}$`, 'i'));
       if (!m) continue;
       const to = t => t.replace('$1', m[1]);
-      return r.headers && r.headers.Location ? opens(to(r.headers.Location), hops + 1) : to(r.dest).toLowerCase();
+      return r.headers && r.headers.Location ? opens(to(r.headers.Location), hops + 1) : to(r.dest);
     }
   };
-  for (const [address, want] of [['/pairs', '/pairs.html'], ['/Pairs/', '/pairs.html'], ['/singles', '/singles.html'], ['/faq', '/faq.html'], ['/returns/', '/returns.html'], ['/contact', '/contact.html'],
-    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/deal/', '/trekk.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/wp-admin', '/404.html']]) {
+  for (const [address, want] of [['/pairs', '/pairs.html'], ['/Pairs/', '/pairs.html'], ['/Pairs.html', '/pairs.html'], ['/singles', '/singles.html'], ['/faq', '/faq.html'], ['/returns/', '/returns.html'], ['/contact', '/contact.html'],
+    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/deal/', '/trekk.html'], ['/gift', '/gift.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/wp-admin', '/404.html']]) {
     const got = opens(address);
     if (got !== want) fail('addresses', `${address} opens ${got}, not ${want}`);
     else if (!fs.existsSync(path.join(ROOT, got))) fail('addresses', `${address} opens ${got}, which does not exist`);
@@ -156,6 +157,20 @@ async function run() {
     await page.goto(base + 'tt/?p=tap', { waitUntil: 'load' });
     await page.waitForTimeout(1500);
     if (!await page.evaluate(() => { const i = document.querySelector('.duo-half img'); return !!i && i.naturalWidth > 0 && /tap_a/.test(i.src); })) fail(`${code} video link with a slash`, 'the front page did not open with its pictures');
+
+    // The largest sizes cost more. The page, the button and the bag must agree before the customer goes to the checkout.
+    await page.goto(base + 'product.html?id=par_tap_a', { waitUntil: 'load' });
+    await page.waitForTimeout(1200);
+    const before = await page.locator('.product-page-price span').innerText();
+    await page.locator('.product-page-sizes .size-btn', { hasText: '3XL' }).click();
+    await page.locator('.pair-sizes .size-btn', { hasText: '2XL' }).click();
+    const bigPrice = await page.locator('.product-page-price span').innerText();
+    const onButton = await page.locator('.product-page-add').innerText();
+    if (await page.locator('.second-cost:visible').count()) fail(`${code} large sizes`, 'the cost of the second shirt is shown for ordinary sizes');
+    await page.evaluate(() => { cart = []; addPairToCart(); });
+    const inBag = await page.locator('#cartTotal').innerText();
+    if (bigPrice === before || !onButton.includes(bigPrice) || inBag !== bigPrice) fail(`${code} large sizes`, `page ${bigPrice}, button "${onButton}", bag ${inBag}, ordinary sizes ${before}`);
+    await page.evaluate(() => { cart = []; saveCart(); });
 
     // An old link to a shirt that is gone says so. It must not show a different shirt.
     await page.goto(base + 'product.html?id=par_finnes_ikke', { waitUntil: 'load' });
@@ -483,6 +498,26 @@ async function run() {
       await ep.waitForTimeout(1500);
       if (!/14 days to change/i.test(await ep.locator('body').innerText())) fail('EU visitor in dollars', 'the 14 days are not mentioned');
       await eu.close();
+
+      // Europe outside Norway. TikTok shows us to all of the Nordics, so the price must be the one the checkout ends on.
+      const { COUNTRIES } = require('../api/prices.js');
+      for (const [country, currency, rate, pair, one] of [['SE', 'SEK', 10.714, '669 kr', '335 kr'], ['DK', 'DKK', 7.142, '446 kr', '223 kr'], ['FI', 'EUR', 0.9556, '€59.95', '€29.97'], ['DE', 'EUR', 0.9556, '€56.85', '€28.42'], ['GB', 'GBP', 0.79, '£47.39', '£23.69']]) {
+        const { vat = null, shippingUsd = null } = COUNTRIES[country];
+        const north = await browser.newContext({ viewport: { width: 390, height: 800 } });
+        await north.addInitScript(() => { try { localStorage.setItem('cookies_accepted', '1'); } catch (e) {} });
+        const np = await north.newPage();
+        await np.route('**/api/prices**', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ country, currency, rate, vat, shippingUsd, mind14: true }) }));
+        await np.goto(base + 'index.html', { waitUntil: 'load' });
+        await np.waitForTimeout(1500);
+        const hero = await np.locator('.duo-price').first().innerText();
+        if (!hero.includes(pair) || !/incl\. VAT/.test(hero)) fail(`${country} front page`, `price line reads "${hero.replace(/\s+/g, ' ')}"`);
+        await np.goto(base + 'product.html?id=par_tap_a', { waitUntil: 'load' });
+        await np.waitForTimeout(1500);
+        const text = await np.locator('body').innerText();
+        if (!text.includes(one) && !text.includes(pair)) fail(`${country} product page`, `neither ${one} nor ${pair} is shown`);
+        if (/plus tax/i.test(text)) fail(`${country} product page`, 'says that tax comes on top');
+        await north.close();
+      }
 
       // Americans get the size table in inches, the rest of the world in centimetres.
       await page.goto(base + 'faq.html', { waitUntil: 'load' });

@@ -19,6 +19,7 @@ const NB = {
   'Write in your friends. Everyone is dealt one shirt, and two and two belong together. Nobody knows who until the cards are turned.': 'Skriv inn gjengen. Alle får én skjorte hver, og to og to hører sammen. Ingen vet hvem før kortene er snudd.',
   'More pairs': 'Flere par', 'Two shirts, one joke.': 'To skjorter, én vits.',
   'Two shirts, one joke. Free shipping on every pair.': 'To skjorter, én vits. Gratis frakt på alle par.',
+  '2XL costs {a} more, 3XL {b} more.': '2XL koster {a} mer, 3XL {b} mer.',
   'Pair': 'Par', 'for both': 'for begge', 'free shipping': 'gratis frakt',
   'Single shirts': 'Enkeltskjorter', 'Printed to order.': 'Trykkes på bestilling.', 'See all single shirts': 'Se alle enkeltskjorter',
   'From joke to doorstep': 'Fra vits til dørmatte',

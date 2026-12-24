@@ -97,6 +97,24 @@ async function run() {
     if (/<meta[^>]*(description|title)"[^>]*(\$|\d ?kr)\d*/.test(html)) fail(name, 'a price is written into the text for search engines, where nobody will remember to change it');
     if (!/<link rel="canonical" href="https:\/\/www\.voxclunibus\.com\//.test(html)) fail(name, 'no address for search engines');
   }
+  // People write the address by hand from TikTok. Every page must open without .html, in any case, with or without a slash.
+  const routes = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).routes.filter(r => r.src && !r.has && !r.continue);
+  const opens = (address, hops = 0) => {
+    if (hops > 2) return 'a loop';
+    if (fs.existsSync(path.join(ROOT, address.toLowerCase())) && address !== '/') return address.toLowerCase();
+    for (const r of routes) {
+      const m = address.match(new RegExp(`^${r.src}$`, 'i'));
+      if (!m) continue;
+      const to = t => t.replace('$1', m[1]);
+      return r.headers && r.headers.Location ? opens(to(r.headers.Location), hops + 1) : to(r.dest).toLowerCase();
+    }
+  };
+  for (const [address, want] of [['/pairs', '/pairs.html'], ['/Pairs/', '/pairs.html'], ['/singles', '/singles.html'], ['/faq', '/faq.html'], ['/returns/', '/returns.html'], ['/contact', '/contact.html'],
+    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/deal/', '/trekk.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/wp-admin', '/404.html']]) {
+    const got = opens(address);
+    if (got !== want) fail('addresses', `${address} opens ${got}, not ${want}`);
+    else if (!fs.existsSync(path.join(ROOT, got))) fail('addresses', `${address} opens ${got}, which does not exist`);
+  }
   // On GitHub the Chrome that is already installed is used, which saves several minutes.
   const browser = await chromium.launch(process.env.SMOKE_CHANNEL ? { channel: process.env.SMOKE_CHANNEL } : {});
   for (const [code, visitor] of Object.entries(VISITORS)) {
@@ -465,6 +483,17 @@ async function run() {
       await ep.waitForTimeout(1500);
       if (!/14 days to change/i.test(await ep.locator('body').innerText())) fail('EU visitor in dollars', 'the 14 days are not mentioned');
       await eu.close();
+
+      // Americans get the size table in inches, the rest of the world in centimetres.
+      await page.goto(base + 'faq.html', { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      const faqSizes = await page.locator('.size-table').first().textContent();
+      await page.goto(base + 'product.html?id=par_tap_a', { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      const shirtSizes = await page.locator('.size-table').first().textContent();
+      for (const [where, table] of [['FAQ', faqSizes], ['product page', shirtSizes]]) {
+        if (!/\(in\)/.test(table) || !table.includes('34–36') || !table.includes('54–56') || /\(cm\)/.test(table)) fail(`sizes for the US, ${where}`, table.replace(/\s+/g, ' '));
+      }
     }
 
     for (const e of errors) fail(`${code} errors`, e);

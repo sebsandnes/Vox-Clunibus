@@ -99,6 +99,17 @@ whenPricing(() => {
   });
 });
 
+// Size tables are written in centimetres. People in the US, Canada and the UK know their chest in inches.
+function sizesForVisitor() {
+  if (!['US', 'CA', 'GB'].includes(PRICING.country)) return;
+  document.querySelectorAll('.size-table').forEach(table => {
+    if (!/\(cm\)/.test(table.textContent)) return;
+    table.querySelectorAll('th').forEach(th => { th.textContent = th.textContent.replace('(cm)', '(in)'); });
+    table.querySelectorAll('td:not(:first-child)').forEach(td => { td.textContent = td.textContent.replace(/\d+/g, cm => Math.round(cm / 2.54)); });
+  });
+}
+whenPricing(sizesForVisitor);
+
 function setCountry(code) {
   if (!COUNTRY_CODES.includes(code)) return;
   try { localStorage.setItem('vox_country', code); localStorage.removeItem('vox_pricing'); } catch (e) {}

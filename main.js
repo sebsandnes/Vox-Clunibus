@@ -66,7 +66,7 @@ function renderFeature() {
           <a class="btn-red" href="product.html?id=${x.id}">${FEATURED.buttons[0]}</a>
           <a class="btn-red" href="product.html?id=${y.id}">${FEATURED.buttons[1]}</a>
         </div>
-        <p class="duo-trust">${tr('14 days to change your mind.')} ${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')}</p>
+        <p class="duo-trust">${promiseText()} ${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')}</p>
       </div>
     </div>`;
     el.hidden = false;
@@ -96,7 +96,7 @@ function renderPairHero() {
       <div class="duo-cta">
         <div class="duo-price"><strong>${money(a.price + b.price)}</strong>${tr('for both')}, ${taxNote()}, ${tr('free shipping')}</div>
         <a class="btn-red" href="product.html?id=${a.id}#pair">${tr('Get the pair')}</a>
-        <p class="duo-trust">${tr('14 days to change your mind.')} ${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')}</p>
+        <p class="duo-trust">${promiseText()} ${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')}</p>
       </div>
     </div>`;
   el.hidden = false;

@@ -84,11 +84,36 @@ async function a11y(page, where) {
 
 async function run() {
   const shown = checkData();
+  // Who is promised 14 days: everyone in the EU, the EEA and the UK, also those who are shown dollars.
+  for (const [seen, asked, want] of [['NL', '', true], ['ES', 'US', true], ['NO', '', true], ['US', '', false], ['BR', '', false], ['US', 'NO', true]]) {
+    let got;
+    const res = { setHeader() {}, status() { return res; }, json(o) { got = o; } };
+    await require('../api/prices.js')({ query: { country: asked }, headers: { 'x-vercel-ip-country': seen } }, res);
+    if (!got || got.mind14 !== want) fail('price lookup', `a visitor from ${seen} ${want ? 'is not promised' : 'is promised'} 14 days`);
+  }
   for (const name of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !['product.html', '404.html'].includes(f))) {
     const html = fs.readFileSync(path.join(ROOT, name), 'utf8');
     if (!/<meta name="description" content="[^"]{40,}"/.test(html)) fail(name, 'no description for search engines');
     if (/<meta[^>]*(description|title)"[^>]*(\$|\d ?kr)\d*/.test(html)) fail(name, 'a price is written into the text for search engines, where nobody will remember to change it');
     if (!/<link rel="canonical" href="https:\/\/www\.voxclunibus\.com\//.test(html)) fail(name, 'no address for search engines');
+  }
+  // People write the address by hand from TikTok. Every page must open without .html, in any case, with or without a slash.
+  const routes = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).routes.filter(r => r.src && !r.has && !r.continue);
+  const opens = (address, hops = 0) => {
+    if (hops > 2) return 'a loop';
+    if (fs.existsSync(path.join(ROOT, address.toLowerCase())) && address !== '/') return address.toLowerCase();
+    for (const r of routes) {
+      const m = address.match(new RegExp(`^${r.src}$`, 'i'));
+      if (!m) continue;
+      const to = t => t.replace('$1', m[1]);
+      return r.headers && r.headers.Location ? opens(to(r.headers.Location), hops + 1) : to(r.dest).toLowerCase();
+    }
+  };
+  for (const [address, want] of [['/pairs', '/pairs.html'], ['/Pairs/', '/pairs.html'], ['/singles', '/singles.html'], ['/faq', '/faq.html'], ['/returns/', '/returns.html'], ['/contact', '/contact.html'],
+    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/deal/', '/trekk.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/wp-admin', '/404.html']]) {
+    const got = opens(address);
+    if (got !== want) fail('addresses', `${address} opens ${got}, not ${want}`);
+    else if (!fs.existsSync(path.join(ROOT, got))) fail('addresses', `${address} opens ${got}, which does not exist`);
   }
   // On GitHub the Chrome that is already installed is used, which saves several minutes.
   const browser = await chromium.launch(process.env.SMOKE_CHANNEL ? { channel: process.env.SMOKE_CHANNEL } : {});
@@ -192,8 +217,16 @@ async function run() {
       const askedFor = await page.locator('#feature').innerText().catch(() => '');
       if (!/Bedøk/.test(askedFor)) fail('NO front page', 'a link with ?p=bedok does not open with the Bedøk shirts');
     }
+    // Fourthwall takes back a shirt nobody wanted only where the law says so. The shop must not promise more.
+    {
+      const said = await page.locator('body').innerText(), days = /14 days to change|14 dagers angrerett/i;
+      if (code === 'NO' && !days.test(said)) fail(`${code} front page`, 'the 14 days are not mentioned');
+      if (code === 'US' && days.test(said)) fail(`${code} front page`, 'promises 14 days to a visitor who does not get them');
+    }
     // «Trekk en skjorte»: everyone gets one shirt, two and two belong together, and all go in the bag.
+    if (await page.locator('#siteNav a[href="trekk.html"], .group-band a[href="trekk.html"]').count() !== 2) fail(`${code} front page`, 'the draw is missing from the menu or the page');
     await page.goto(base + 'trekk.html', { waitUntil: 'load' });
+    if (await page.locator('meta[name="robots"]').count()) fail(`${code} draw`, 'hidden from search engines while it is in the menu');
     await page.waitForTimeout(900);
     await page.evaluate(() => { cart.length = 0; saveCart(); });
     const gang = ['Kari', '<img src=x onerror=window.hacked=1>'.slice(0, 20), 'Mia', 'Ola', 'Thea'];
@@ -230,6 +263,15 @@ async function run() {
     await page.locator('.draw-buttons .btn-red').click();
     await page.waitForTimeout(400);
     if (await page.evaluate(() => cart.length) !== 5) fail(`${code} draw`, 'not all shirts are in the bag');
+    // Pressed once more with a larger size: still one shirt each, and the button says the same sum as the bag.
+    await page.evaluate(() => closeCart());
+    await page.locator('.draw-sizes select').first().selectOption('3XL');
+    const said = await page.locator('.draw-buttons .btn-red').innerText();
+    await page.locator('.draw-buttons .btn-red').click();
+    await page.waitForTimeout(300);
+    const bag = await page.evaluate(() => ({ n: getCartCount(), big: cart.filter(i => i.size === '3XL').length, sum: fmt(getCartTotal()) }));
+    if (bag.n !== 5 || bag.big !== 1) fail(`${code} draw`, `pressed twice, the bag has ${bag.n} shirts for five people`);
+    if (!said.includes(bag.sum)) fail(`${code} draw`, `the button says «${said}», the bag ${bag.sum}`);
     await page.evaluate(() => { cart.length = 0; saveCart(); closeCart(); });
 
     // Asking to buy without a size points at the size row.
@@ -430,6 +472,28 @@ async function run() {
       if (kept) fail('NO failed lookup', 'the fallback in dollars was saved in the browser');
       if (!/\$/.test(await dp.locator('.duo-price').innerText().catch(() => ''))) fail('NO failed lookup', 'the page shows no price when the lookup fails');
       await down.close();
+    }
+
+    // A visitor from an EU country the shop has no currency for sees dollars, and still the 14 days.
+    if (code === 'US') {
+      const eu = await browser.newContext({ viewport: { width: 390, height: 800 } });
+      const ep = await eu.newPage();
+      await ep.route('**/api/prices**', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ country: 'US', currency: 'USD', rate: 1, vat: null, shippingUsd: null, mind14: true }) }));
+      await ep.goto(base + 'index.html', { waitUntil: 'load' });
+      await ep.waitForTimeout(1500);
+      if (!/14 days to change/i.test(await ep.locator('body').innerText())) fail('EU visitor in dollars', 'the 14 days are not mentioned');
+      await eu.close();
+
+      // Americans get the size table in inches, the rest of the world in centimetres.
+      await page.goto(base + 'faq.html', { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      const faqSizes = await page.locator('.size-table').first().textContent();
+      await page.goto(base + 'product.html?id=par_tap_a', { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      const shirtSizes = await page.locator('.size-table').first().textContent();
+      for (const [where, table] of [['FAQ', faqSizes], ['product page', shirtSizes]]) {
+        if (!/\(in\)/.test(table) || !table.includes('34–36') || !table.includes('54–56') || /\(cm\)/.test(table)) fail(`sizes for the US, ${where}`, table.replace(/\s+/g, ' '));
+      }
     }
 
     for (const e of errors) fail(`${code} errors`, e);

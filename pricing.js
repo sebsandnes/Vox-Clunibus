@@ -17,7 +17,7 @@ function cleanPricing(p) {
   if (!(rate > 0 && rate < 100000)) return null;
   if (vat != null && !(vat >= 0 && vat < 1)) return null;
   if (ship != null && !(ship >= 0 && ship < 500)) return null;
-  return { country: p.country, currency: p.currency, rate, vat, shippingUsd: ship, at: Number(p.at) || 0 };
+  return { country: p.country, currency: p.currency, rate, vat, shippingUsd: ship, mind14: p.mind14 === true, at: Number(p.at) || 0 };
 }
 try {
   const saved = cleanPricing(JSON.parse(localStorage.getItem('vox_pricing') || 'null'));
@@ -70,7 +70,7 @@ const pricingReady = new Promise(resolve => {
       // so the next page asks again instead of showing dollars for half an hour.
       if (p && raw.error) { if (!PRICING.at) PRICING = { ...p, at: 0 }; return; }
       if (p) {
-        const changed = p.currency !== PRICING.currency || p.country !== PRICING.country;
+        const changed = p.currency !== PRICING.currency || p.country !== PRICING.country || p.mind14 !== !!PRICING.mind14;
         const hadOld = !!PRICING.at;
         PRICING = { ...p, at: Date.now() };
         try { localStorage.setItem('vox_pricing', JSON.stringify(PRICING)); } catch (e) {}
@@ -84,6 +84,31 @@ const pricingReady = new Promise(resolve => {
     .finally(() => { clearTimeout(timer); resolve(); });
 });
 function whenPricing(fn) { pricingReady.then(fn); }
+
+// The right to change your mind for 14 days follows from the law in the EU, the EEA and the UK,
+// and Fourthwall honours it there. Elsewhere Fourthwall takes back faulty shirts only, so the
+// shop must not promise more than the customer will get. mind14 comes from the server, because
+// a visitor from Spain or the Netherlands is shown dollars and would otherwise look American.
+const canChangeMind = () => PRICING.mind14 || ['NO', 'SE', 'DK', 'FI', 'DE', 'FR', 'GB'].includes(PRICING.country);
+const promiseText = () => tr(canChangeMind() ? '14 days to change your mind.' : 'Misprint or damage? New shirt or your money back.');
+whenPricing(() => {
+  if (canChangeMind()) return;
+  document.querySelectorAll('.trust-withdraw').forEach(el => { el.textContent = 'Misprint? New shirt or your money back'; });
+  document.querySelectorAll('.cart-withdraw').forEach(el => {
+    el.innerHTML = 'Misprint or damage? New shirt or your money back. <a href="returns.html" style="text-decoration:underline">Returns</a> and <a href="terms.html" style="text-decoration:underline">terms</a>.';
+  });
+});
+
+// Size tables are written in centimetres. People in the US, Canada and the UK know their chest in inches.
+function sizesForVisitor() {
+  if (!['US', 'CA', 'GB'].includes(PRICING.country)) return;
+  document.querySelectorAll('.size-table').forEach(table => {
+    if (!/\(cm\)/.test(table.textContent)) return;
+    table.querySelectorAll('th').forEach(th => { th.textContent = th.textContent.replace('(cm)', '(in)'); });
+    table.querySelectorAll('td:not(:first-child)').forEach(td => { td.textContent = td.textContent.replace(/\d+/g, cm => Math.round(cm / 2.54)); });
+  });
+}
+whenPricing(sizesForVisitor);
 
 function setCountry(code) {
   if (!COUNTRY_CODES.includes(code)) return;

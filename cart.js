@@ -243,7 +243,13 @@ function startCheckout() {
 loadCart();
 
 // The bag icon on the text pages (FAQ, returns and so on) leads here.
+// Someone who has been here before has the prices saved, and then this runs before the list of
+// shirts is loaded. So it waits for the whole page, or the bag would show no names and no prices.
 if (location.hash === '#bag') whenPricing(() => {
-  history.replaceState(null, '', location.pathname + location.search);
-  openCart();
+  const open = () => {
+    history.replaceState(null, '', location.pathname + location.search);
+    openCart();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open, { once: true });
+  else open();
 });

@@ -49,7 +49,11 @@
       .gift-names input, .gift-date input { outline: none !important; }
     }
   </style>
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    // A device that has opened /meg is left out of the count.
+    window.va('beforeSend', function (e) { return /(^|; )ikketell=1/.test(document.cookie) ? null : e; });
+  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>

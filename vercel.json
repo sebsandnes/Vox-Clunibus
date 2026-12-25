@@ -37,6 +37,24 @@
       "dest": "/api/$1"
     },
     {
+      "src": "/meg/?",
+      "status": 302,
+      "headers": {
+        "Set-Cookie": "ikketell=1; Path=/; Max-Age=31536000; Secure; SameSite=Lax",
+        "Cache-Control": "no-store",
+        "Location": "/meg.html"
+      }
+    },
+    {
+      "src": "/meg/av/?",
+      "status": 302,
+      "headers": {
+        "Set-Cookie": "ikketell=; Path=/; Max-Age=0; Secure; SameSite=Lax",
+        "Cache-Control": "no-store",
+        "Location": "/meg.html"
+      }
+    },
+    {
       "src": "/(par|shop|shirts|skjorter)/?",
       "status": 308,
       "headers": {

@@ -309,6 +309,34 @@
         3,
         4
       ]
+    },
+    {
+      "key": "dishes_a",
+      "name": "I Need to Do the Dishes (A)",
+      "design": "designs/dishes_a.png",
+      "price": 27.59,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I NEED TO|DO THE DISHES",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "dishes_b",
+      "name": "I'm the Dishes (B)",
+      "design": "designs/dishes_b.png",
+      "price": 27.59,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M THE DISHES",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
     }
   ],
   "placement": "FULL_REGION",

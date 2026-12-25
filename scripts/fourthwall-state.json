@@ -1022,5 +1022,83 @@
       "name": "Jeg er Målet (B)",
       "at": "2026-12-23T19:34:47.409Z"
     }
+  },
+  "dishes_a": {
+    "design": "designs/dishes_a.png",
+    "productId": "a0615817-7c35-4931-a0e9-965d211429dc",
+    "name": "I Need to Do the Dishes (A)",
+    "price": 27.59,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/d0f9df8f-e086-4a58-8cb0-de6967530778.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/8ebb738e-8a09-4ca3-9ee7-5417ee136253.webp"
+    ],
+    "variants": {
+      "S": "989ebe6b-bf1b-43cd-bebc-5328405c5546",
+      "M": "da4d00f9-c7a0-4c00-900c-d4aae1dd85ea",
+      "L": "8d951758-e3f8-405d-890b-7b6d9aff9f47",
+      "XL": "3049c715-301b-4fba-9b98-d7180cad8dcd",
+      "2XL": "52922265-aa3a-432d-84e1-66dc594a32b1",
+      "3XL": "d96b439a-0aff-4bb2-bd95-70648902f08d",
+      "4XL": "2f7d2962-f74d-46e7-9b67-076398c47b7a",
+      "5XL": "96c61fe1-1adc-4f41-b0a0-0c70230caa1a"
+    },
+    "prices": {
+      "S": 27.59,
+      "M": 27.59,
+      "L": 27.59,
+      "XL": 27.59,
+      "2XL": 29.59,
+      "3XL": 31.59,
+      "4XL": 33.59,
+      "5XL": 35.59
+    },
+    "slug": "i-need-to-do-the-dishes-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "dishes_b": {
+    "design": "designs/dishes_b.png",
+    "productId": "c6deb981-995b-4eb3-aa39-0a2e150f9712",
+    "name": "I'm the Dishes (B)",
+    "price": 27.59,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f6885a77-30a4-43c0-8f04-2bf720f18893.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/6fb43211-434d-4a01-83d7-672e24315798.webp"
+    ],
+    "variants": {
+      "S": "dbf448ee-de77-4618-a924-cf601d671982",
+      "M": "43657da5-c711-42aa-a938-f4887fe89ed1",
+      "L": "5b324ded-267b-4f4f-b82a-a38781444f48",
+      "XL": "19fc7de2-3440-4967-9887-17ce278a1b50",
+      "2XL": "49b57301-3ec8-4619-af6b-23eb16515da4",
+      "3XL": "d99e1b99-ef95-4e54-8063-a8d93e738e10",
+      "4XL": "a366fd7c-fff7-413f-a3a4-76746afd0821",
+      "5XL": "9360550e-ccac-4bd3-abc4-884655b28e5d"
+    },
+    "prices": {
+      "S": 27.59,
+      "M": 27.59,
+      "L": 27.59,
+      "XL": 27.59,
+      "2XL": 29.59,
+      "3XL": 31.59,
+      "4XL": 33.59,
+      "5XL": 35.59
+    },
+    "slug": "im-the-dishes-b",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
   }
 }

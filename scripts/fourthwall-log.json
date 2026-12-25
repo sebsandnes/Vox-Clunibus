@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-25T13:47:13.102Z",
+  "ranAt": "2026-12-25T14:37:20.483Z",
   "steps": [
     {
       "step": "templates",
@@ -205,9 +205,21 @@
       "reason": "already created"
     },
     {
+      "step": "created",
+      "key": "dishes_a",
+      "productId": "a0615817-7c35-4931-a0e9-965d211429dc",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "dishes_b",
+      "productId": "c6deb981-995b-4eb3-aa39-0a2e150f9712",
+      "placement": "FULL_REGION"
+    },
+    {
       "step": "count",
-      "atFourthwall": 70,
-      "knownHere": 28,
+      "atFourthwall": 72,
+      "knownHere": 30,
       "unknown": [
         {
           "id": "2c36e125-0499-47ae-8ed9-24bc8b545264",
@@ -310,6 +322,18 @@
           "state": "SOLD_OUT"
         }
       ]
+    },
+    {
+      "step": "photos",
+      "key": "dishes_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "dishes_b",
+      "ok": true,
+      "available": 14
     }
   ]
 }

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Her ser du om besøkene fra denne enheten telles med i besøkstallene våre." />
+  <link rel="canonical" href="https://www.voxclunibus.com/meg.html" />
+  <title>Besøkstelling | Voxclunibus</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20261225e" />
+</head>
+<body>
+  <!-- Opened by hand at /meg. That address sets the mark, /meg/av takes it away. This page only shows which it is, and is never counted. -->
+  <header id="header"><a href="/" class="logo">voxclunibus</a></header>
+  <main class="legal-page">
+    <h1 id="status">Besøkstelling</h1>
+    <p id="text"></p>
+    <p><a id="switch" href="/meg"></a></p>
+    <p><a href="/">Til butikken</a></p>
+  </main>
+  <script>
+    const off = /(^|; )ikketell=1/.test(document.cookie);
+    document.getElementById('status').textContent = off ? 'Denne enheten telles ikke' : 'Denne enheten telles med';
+    document.getElementById('text').textContent = off
+      ? 'Besøk fra denne nettleseren holdes utenfor besøkstallene i ett år. Bruker du en annen nettleser eller mobil, må du åpne voxclunibus.com/meg der også.'
+      : 'Besøk fra denne nettleseren er med i besøkstallene, som for alle andre.';
+    const link = document.getElementById('switch');
+    link.textContent = off ? 'Tell meg med igjen' : 'Ikke tell meg';
+    link.href = off ? '/meg/av' : '/meg';
+  </script>
+</body>
+</html>

@@ -111,7 +111,7 @@ async function run() {
     }
   };
   for (const [address, want] of [['/pairs', '/pairs.html'], ['/Pairs/', '/pairs.html'], ['/Pairs.html', '/pairs.html'], ['/singles', '/singles.html'], ['/faq', '/faq.html'], ['/returns/', '/returns.html'], ['/contact', '/contact.html'],
-    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/deal/', '/trekk.html'], ['/gift', '/gift.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/wp-admin', '/404.html']]) {
+    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/deal/', '/trekk.html'], ['/gift', '/gift.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/meg', '/meg.html'], ['/meg/av', '/meg.html'], ['/wp-admin', '/404.html']]) {
     const got = opens(address);
     if (got !== want) fail('addresses', `${address} opens ${got}, not ${want}`);
     else if (!fs.existsSync(path.join(ROOT, got))) fail('addresses', `${address} opens ${got}, which does not exist`);
@@ -524,6 +524,19 @@ async function run() {
         if (/plus tax/i.test(text)) fail(`${country} product page`, 'says that tax comes on top');
         await north.close();
       }
+
+      // A device that has opened /meg is left out of the visitor count, everyone else is counted.
+      await page.goto(base + 'index.html', { waitUntil: 'load' });
+      const counted = () => page.evaluate(() => { const rule = (window.vaq || []).find(a => a[0] === 'beforeSend'); return rule ? rule[1]({ url: '/' }) !== null : 'no rule'; });
+      if (await counted() !== true) fail('visitor count', 'an ordinary visitor is not counted');
+      await page.evaluate(() => { document.cookie = 'ikketell=1; path=/'; });
+      await page.goto(base + 'pairs.html', { waitUntil: 'load' });
+      if (await counted() !== false) fail('visitor count', 'a device that asked to be left out is counted');
+      await page.goto(base + 'meg.html', { waitUntil: 'load' });
+      if (!/telles ikke/.test(await page.locator('h1').innerText())) fail('meg.html', 'does not say that the device is left out');
+      await page.evaluate(() => { document.cookie = 'ikketell=; path=/; max-age=0'; });
+      await page.reload({ waitUntil: 'load' });
+      if (!/telles med/.test(await page.locator('h1').innerText())) fail('meg.html', 'does not say that the device is counted');
 
       // Americans get the size table in inches, the rest of the world in centimetres.
       await page.goto(base + 'faq.html', { waitUntil: 'load' });

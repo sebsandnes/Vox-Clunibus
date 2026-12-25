@@ -12,7 +12,11 @@
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css?v=20261225e" />
   <!-- Visitor counting without cookies (Vercel Web Analytics). -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    // A device that has opened /meg is left out of the count.
+    window.va('beforeSend', function (e) { return /(^|; )ikketell=1/.test(document.cookie) ? null : e; });
+  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>

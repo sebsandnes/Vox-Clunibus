@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-25T14:44:51.483Z",
+  "ranAt": "2026-12-25T21:06:07.343Z",
   "steps": [
     {
       "step": "templates",
@@ -215,28 +215,24 @@
       "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "dessert_a",
-      "productId": "fe04feb4-daf2-42bc-b1e1-bd81f38fd296",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "dessert_b",
-      "productId": "711d2063-fd10-40ed-a20f-e14c5ef11b04",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "dessertmust_a",
-      "productId": "b3f41d9e-1a83-4db8-b954-44e7b6ccf44a",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "dessertroom_a",
-      "productId": "c342bc89-1c6e-4db2-8ef6-067f3ff93e79",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
       "step": "count",
@@ -344,30 +340,6 @@
           "state": "SOLD_OUT"
         }
       ]
-    },
-    {
-      "step": "photos",
-      "key": "dessert_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "dessert_b",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "dessertmust_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "dessertroom_a",
-      "ok": true,
-      "available": 14
     }
   ]
 }

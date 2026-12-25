@@ -84,7 +84,9 @@ function tidyRows() {
 
 // ---- The draw ----
 function drawShirts(names) {
-  const pairs = shuffled(PAIRS);
+  // Several shirts can share the same other half (the desserts). Only one of them is in a draw.
+  const used = new Set();
+  const pairs = shuffled(PAIRS).filter(([, b]) => !used.has(b.id) && used.add(b.id));
   const people = shuffled(names);
   drawn = [];
   while (people.length > 1 && pairs.length) {

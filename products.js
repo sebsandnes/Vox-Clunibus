@@ -242,6 +242,36 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
+    id: "par_dishes_a",
+    pair: "par_dishes_b",
+    name: "I Need to Do the Dishes",
+    pairName: "I need to do the dishes",
+    pairBlurb: "One of you is being really helpful tonight. The other one happens to be the dishes.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 27.59,
+    priceBySize: { "2XL": 29.59, "3XL": 31.59 },
+    image: "images/fw/dishes_a-0.webp",
+    images: ["images/fw/dishes_a-0.webp", "images/fw/dishes_a-m1.webp", "images/fw/dishes_a-m2.webp"],
+    variants: {
+      White: { S: "989ebe6b-bf1b-43cd-bebc-5328405c5546", M: "da4d00f9-c7a0-4c00-900c-d4aae1dd85ea", L: "8d951758-e3f8-405d-890b-7b6d9aff9f47", XL: "3049c715-301b-4fba-9b98-d7180cad8dcd", "2XL": "52922265-aa3a-432d-84e1-66dc594a32b1", "3XL": "d96b439a-0aff-4bb2-bd95-70648902f08d" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_dishes_b",
+    pair: "par_dishes_a",
+    name: "I'm the Dishes",
+    description: "The other half of the pair. Stand next to the person wearing shirt A.",
+    price: 27.59,
+    priceBySize: { "2XL": 29.59, "3XL": 31.59 },
+    image: "images/fw/dishes_b-0.webp",
+    images: ["images/fw/dishes_b-0.webp", "images/fw/dishes_b-m1.webp", "images/fw/dishes_b-m2.webp"],
+    variants: {
+      White: { S: "dbf448ee-de77-4618-a924-cf601d671982", M: "43657da5-c711-42aa-a938-f4887fe89ed1", L: "5b324ded-267b-4f4f-b82a-a38781444f48", XL: "19fc7de2-3440-4967-9887-17ce278a1b50", "2XL": "49b57301-3ec8-4619-af6b-23eb16515da4", "3XL": "d99e1b99-ef95-4e54-8063-a8d93e738e10" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
     id: "par_goals_a",
     pair: "par_goals_b",
     name: "I Smash Goals",
@@ -425,7 +455,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = PRODUCTS
 // The order the pairs are shown in. The first one opens the front page. Pairs left out come last.
 // From 24 December the three pairs in the garden party picture come first: it took off on TikTok,
 // where links cannot be clicked, so people write the address by hand and land on the front page.
-const PAIR_ORDER = ['tap', 'screw', 'blow', 'taco', 'sol', 'goals', 'nailed', 'eat', 'summer'];
+const PAIR_ORDER = ['tap', 'screw', 'blow', 'dishes', 'taco', 'sol', 'goals', 'nailed', 'eat', 'summer'];
 
 // Two single shirts that open the front page for a while, in place of a pair.
 // Only for visitors in the given country, and only until the given date.

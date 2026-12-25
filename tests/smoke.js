@@ -219,6 +219,8 @@ async function run() {
     await page.locator('.bag-link').click();
     await page.waitForTimeout(1500);
     if (!await page.locator('.btn-checkout').isVisible()) fail(`${code} FAQ`, 'the bag icon does not open the bag');
+    const opened = await page.evaluate(() => ({ text: document.getElementById('cart').innerText, name: (document.querySelector('.cart-item-name') || {}).textContent, picture: ((document.querySelector('.cart-item-img img') || {}).naturalWidth || 0) > 0 }));
+    if (/NaN|undefined/.test(opened.text) || !opened.name || !opened.picture) fail(`${code} FAQ`, `the bag opens without names, pictures or prices: "${opened.text.replace(/\s+/g, ' ').slice(0, 120)}"`);
     await page.evaluate(() => { cart.length = 0; saveCart(); closeCart(); });
 
     // The Bedøk shirts open the front page only for a link that asks for them (?p=bedok).

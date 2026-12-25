@@ -1,22 +1,27 @@
 {
-  "ranAt": "2026-12-23T19:34:47.409Z",
+  "ranAt": "2026-12-25T13:47:13.102Z",
   "steps": [
     {
       "step": "templates",
-      "total": 678,
+      "total": 692,
       "matches": [
-        {
-          "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
-          "base": 9.5
-        },
         {
           "id": "pro_e4677535402b4eeb81",
           "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
           "base": 9.5
+        },
+        {
+          "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
+          "base": 9.5
         }
       ],
       "gildanTees": [
+        {
+          "id": "pro_e4677535402b4eeb81",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
+          "base": 9.5
+        },
         {
           "id": "pro_92081b33cf7042aebd",
           "label": "Gildan Unisex Softstyle T-Shirt | Gildan | EMBROIDERY",
@@ -25,11 +30,6 @@
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
           "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
-          "base": 9.5
-        },
-        {
-          "id": "pro_e4677535402b4eeb81",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
           "base": 9.5
         },
         {
@@ -205,96 +205,6 @@
       "reason": "already created"
     },
     {
-      "step": "archive",
-      "productId": "18170b73-854a-44eb-b8ac-fc049bd3b985",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "1dad2b18-e2eb-4e43-8df4-93953d8a40e5",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "4c042df2-89d1-4224-8963-e255b4882139",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "79d77e11-66af-4993-81a8-f6b183bf59a7",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "ec218a30-8eaa-4544-b1c5-c32655685c70",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "64324a43-17a0-4fee-9d7d-e1a43cfc67bd",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "6f9e8d40-282a-4bf9-80c3-159277b28604",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "25437f2c-edfe-4952-b7b1-b938b39fb59b",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "cfae8f77-17ac-4dc5-b062-f7d62927620a",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "0096b2d7-a6dc-481f-b3ae-f8c16dd6df21",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "7a61ea9f-384c-4657-976f-b3925f78a01f",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "cd488115-3bf0-4dc3-a413-d396257eb546",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "bb08fce5-7c47-4424-9bab-56c5e50c6cf9",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "0eefb4b0-29b0-4003-a553-147c84fcf216",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "87164111-df67-47c7-a25f-5c0a2cf88be4",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "44da7f97-2df6-4fdb-a7cf-76ff3e9cb7ff",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "c3562a60-d093-46bc-be9f-8da0b1bbf765",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "b7375505-54d0-453c-ac41-2b215ffd149e",
-      "status": 204
-    },
-    {
       "step": "count",
       "atFourthwall": 70,
       "knownHere": 28,
@@ -365,16 +275,6 @@
           "state": "SOLD_OUT"
         },
         {
-          "id": "1db208ac-d06a-4781-8941-2ea08e6c9de3",
-          "name": "Jeg strøk i Bedøk",
-          "state": "AVAILABLE"
-        },
-        {
-          "id": "93b2227e-501b-40b1-b610-f8476c7f348d",
-          "name": "Jeg fikk A i Bedøk",
-          "state": "AVAILABLE"
-        },
-        {
           "id": "10a8b000-bff8-4e12-88a5-57e90c7f5941",
           "name": "Jeg strøk i Bedøk (A)",
           "state": "SOLD_OUT"
@@ -398,18 +298,18 @@
           "id": "69627c11-8aef-4b02-be8f-ed14321c720d",
           "name": "I'm Not Jealous",
           "state": "SOLD_OUT"
+        },
+        {
+          "id": "849e7055-60f5-4077-8612-2e554e77fd23",
+          "name": "I'm 6'0 on the Apps",
+          "state": "SOLD_OUT"
+        },
+        {
+          "id": "35d859a4-5b54-4c53-ae0b-1c70227e36ad",
+          "name": "I'd Tap That (A, back)",
+          "state": "SOLD_OUT"
         }
       ]
-    },
-    {
-      "step": "archive",
-      "productId": "1db208ac-d06a-4781-8941-2ea08e6c9de3",
-      "status": 204
-    },
-    {
-      "step": "archive",
-      "productId": "93b2227e-501b-40b1-b610-f8476c7f348d",
-      "status": 204
     }
   ]
 }

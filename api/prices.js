@@ -3,8 +3,10 @@
 // Vercel adds the visitor's country to every request.
 // The storefront token is kept as the Vercel setting FW_STOREFRONT_TOKEN.
 const TOKEN = process.env.FW_STOREFRONT_TOKEN || '';
-// Any product will do; it is only used to read the rate. The address comes from the sync record.
-const PROBE = require('../scripts/fourthwall-state.json').taco_b.slug;
+// One shirt is used to read the rate. The address comes from the sync record.
+// It must be a shirt whose price has not just been changed: Fourthwall keeps the price in each currency
+// for a while, so a new dollar price and an old krone price would give a wrong rate (seen 25 Dec 2026).
+const PROBE = require('../scripts/fourthwall-state.json').bedok_b.slug;
 
 // vat: the price on the page includes it, and Fourthwall adds the same share at checkout.
 // Norway was checked in the checkout. The EU countries and the UK follow Fourthwall's own help page

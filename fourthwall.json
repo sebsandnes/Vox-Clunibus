@@ -337,6 +337,64 @@
         3,
         4
       ]
+    },
+    {
+      "key": "dessert_a",
+      "name": "I Only Eat Dessert (A)",
+      "design": "designs/dessert_a.png",
+      "price": 27.59,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I ONLY EAT|DESSERT",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "dessert_b",
+      "name": "I'm Dessert (B)",
+      "design": "designs/dessert_b.png",
+      "price": 27.59,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M DESSERT",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "dessertmust_a",
+      "name": "I Must Eat Dessert (A)",
+      "design": "designs/dessertmust_a.png",
+      "price": 27.59,
+      "description": "One half of a matching pair with I'm Dessert.",
+      "text": "I MUST|EAT DESSERT",
+      "mate": "dessert_b",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "dessertroom_a",
+      "name": "I Saved Room for Dessert (A)",
+      "design": "designs/dessertroom_a.png",
+      "price": 27.59,
+      "description": "One half of a matching pair with I'm Dessert.",
+      "text": "I SAVED ROOM|FOR DESSERT",
+      "mate": "dessert_b",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
     }
   ],
   "placement": "FULL_REGION",

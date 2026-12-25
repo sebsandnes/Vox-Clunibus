@@ -10,6 +10,7 @@ Bruk (fra roten av repoet):
 En skjorte i fourthwall.json kan ha:
   "text":  linjene som skal staa paa brystet, skilt med |   ("I'M HARD|AT WORK")
   "small": en liten linje under (enkeltskjorter med to linjer)
+  "mate":  noekkelen til skjorte B, naar flere skjorter A deler den samme (dessertene)
 Krever Pillow og numpy, og skriften Inter Bold (INTER under). Merkenavnet over teksten
 settes med butikkens egen skrift (fonts/bricolage.woff2, gjort om til TTF med fontTools).
 """
@@ -125,7 +126,7 @@ def main():
         for p in prods:
             k = p['key']
             if not os.path.exists(f'{ROOT}/images/fw-raw/{k}-0.webp') or os.path.exists(f'{ROOT}/images/fw/{k}-0.webp'): continue
-            mate = (k[:-1] + ('b' if k.endswith('a') else 'a')) if k[-2:] in ('_a', '_b') and (k[:-1] + ('b' if k.endswith('a') else 'a')) in keys else None
+            mate = p.get('mate') or ((k[:-1] + ('b' if k.endswith('a') else 'a')) if k[-2:] in ('_a', '_b') and (k[:-1] + ('b' if k.endswith('a') else 'a')) in keys else None)
             if mate and not os.path.exists(f'{ROOT}/images/fw-raw/{mate}-0.webp'): print('venter paa', mate); continue
             make_images(k, mate, single=not mate); print('bilder', k)
     elif cmd == 'modell':   # lag modellbildene paa nytt for skjortene som har "text"

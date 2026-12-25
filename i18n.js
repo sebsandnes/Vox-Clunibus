@@ -72,6 +72,7 @@ const NB = {
   "One of you has a lot on at the moment. The other one happens to be called Pressure.": "Den ene har mye å gjøre om dagen. Den andre heter tilfeldigvis Pressure.",
   "One of you did a great job. The other one happens to be It.": "Den ene gjorde en strålende jobb. Den andre er tilfeldigvis It.",
   "One of you has high standards. The other one happens to be called Better.": "Den ene har høye krav. Den andre heter tilfeldigvis Better.",
+  "One of you is being really helpful tonight. The other one happens to be the dishes.": "Den ene er ordentlig hjelpsom i kveld. Den andre er tilfeldigvis oppvasken.",
   "One of you is having a great season. The other one happens to be called Goals.": "Den ene har en god sesong. Den andre heter tilfeldigvis Goals.",
   "One of you has a simple hobby. The other one happens to be called Bubbles.": "Den ene har en enkel hobby. Den andre heter tilfeldigvis Bubbles.",
   "One of you always calls the front seat. The other one happens to be called Shotgun.": "Den ene tar alltid forsetet. Den andre heter tilfeldigvis Shotgun.",

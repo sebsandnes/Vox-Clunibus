@@ -241,6 +241,69 @@ const PRODUCTS = [
     },
     defaultColor: "White", availableColors: ["White"]
   },
+  // Three shirts want dessert and one is dessert: they all share par_dessert_b.
+  {
+    id: "par_dessert_a",
+    pair: "par_dessert_b",
+    name: "I Only Eat Dessert",
+    pairName: "I only eat dessert",
+    pairBlurb: "One of you is a picky eater. The other one is the only thing on the menu.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 27.59,
+    priceBySize: { "2XL": 29.59, "3XL": 31.59 },
+    image: "images/fw/dessert_a-0.webp",
+    images: ["images/fw/dessert_a-0.webp", "images/fw/dessert_a-m1.webp", "images/fw/dessert_a-m2.webp"],
+    variants: {
+      White: { S: "a02668f2-9236-46e5-8f65-75b33147ee35", M: "2e41b0cc-2ec1-49a2-99ae-adf04509eb5b", L: "85781499-9c36-4c9d-b204-b2736abcda50", XL: "cf827113-0674-4500-9458-84bb78978a13", "2XL": "2408265b-e7ca-4b5a-87ee-9557aa4406c1", "3XL": "66c87f3f-de95-4adf-a5ef-1f2a12577882" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_dessertmust_a",
+    pair: "par_dessert_b",
+    name: "I Must Eat Dessert",
+    pairName: "I must eat dessert",
+    pairBlurb: "One of you has a sweet tooth and no patience. The other one is dessert.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 27.59,
+    priceBySize: { "2XL": 29.59, "3XL": 31.59 },
+    image: "images/fw/dessertmust_a-0.webp",
+    images: ["images/fw/dessertmust_a-0.webp", "images/fw/dessertmust_a-m1.webp", "images/fw/dessertmust_a-m2.webp"],
+    variants: {
+      White: { S: "2baa1651-0037-4515-a44e-cee7d3af357a", M: "e80d9f30-7984-46e5-9bac-49571ddadf86", L: "278fa773-9e0a-4028-acb2-8724dfe30f8c", XL: "2a02334d-31a4-4fb9-87bc-2419b0795c2e", "2XL": "76d03632-43a2-4eb6-a8e3-d0bff0d8e61b", "3XL": "2b4da582-7e17-4578-9270-6c4c49897f2c" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_dessertroom_a",
+    pair: "par_dessert_b",
+    name: "I Saved Room for Dessert",
+    pairName: "I saved room for dessert",
+    pairBlurb: "One of you said no to seconds. The other one knows why.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 27.59,
+    priceBySize: { "2XL": 29.59, "3XL": 31.59 },
+    image: "images/fw/dessertroom_a-0.webp",
+    images: ["images/fw/dessertroom_a-0.webp", "images/fw/dessertroom_a-m1.webp", "images/fw/dessertroom_a-m2.webp"],
+    variants: {
+      White: { S: "89d7305f-e3c4-4a07-9aa7-a3b7149c3b5e", M: "6d318f72-5ed2-44e2-8be3-7c83ee43c14c", L: "eb8c726d-e7fe-4b39-87ef-f8d9db168c11", XL: "ab4049c3-a5a1-4d68-8a28-2e9351bf65a3", "2XL": "f7bd79c4-601e-4883-aa15-acf1887cb5e4", "3XL": "5ad2f6e5-d0c2-4c85-a30d-94dc3d079b25" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_dessert_b",
+    pair: "par_dessert_a",
+    name: "I'm Dessert",
+    description: "The other half of the pair. Stand next to the person wearing shirt A.",
+    price: 27.59,
+    priceBySize: { "2XL": 29.59, "3XL": 31.59 },
+    image: "images/fw/dessert_b-0.webp",
+    images: ["images/fw/dessert_b-0.webp", "images/fw/dessert_b-m1.webp", "images/fw/dessert_b-m2.webp"],
+    variants: {
+      White: { S: "84e5be6a-ebbc-4478-97dc-9852cc275580", M: "f1f0db8a-9e05-4402-805d-228510aca746", L: "f7ade23c-0555-473b-9ac2-5d7532dc0233", XL: "90138bf0-3550-489a-9096-08736dfeccc0", "2XL": "68e4a2aa-d36c-4261-9bda-a2e7a3a6d60e", "3XL": "5d132df6-bd0a-4d94-b9e7-b8f6846e9044" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
   {
     id: "par_dishes_a",
     pair: "par_dishes_b",
@@ -455,7 +518,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = PRODUCTS
 // The order the pairs are shown in. The first one opens the front page. Pairs left out come last.
 // From 24 December the three pairs in the garden party picture come first: it took off on TikTok,
 // where links cannot be clicked, so people write the address by hand and land on the front page.
-const PAIR_ORDER = ['tap', 'screw', 'blow', 'dishes', 'taco', 'sol', 'goals', 'nailed', 'eat', 'summer'];
+const PAIR_ORDER = ['tap', 'screw', 'blow', 'dessert', 'dishes', 'taco', 'sol', 'goals', 'nailed', 'eat', 'summer', 'dessertmust', 'dessertroom'];
 
 // Two single shirts that open the front page for a while, in place of a pair.
 // Only for visitors in the given country, and only until the given date.

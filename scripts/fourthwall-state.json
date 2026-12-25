@@ -1100,5 +1100,161 @@
       3,
       4
     ]
+  },
+  "dessert_a": {
+    "design": "designs/dessert_a.png",
+    "productId": "fe04feb4-daf2-42bc-b1e1-bd81f38fd296",
+    "name": "I Only Eat Dessert (A)",
+    "price": 27.59,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/51e2cb0d-4423-4ef0-a6db-0e20f04de712.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/72fa266e-296a-41c2-8c4b-074457c26cf7.webp"
+    ],
+    "variants": {
+      "S": "a02668f2-9236-46e5-8f65-75b33147ee35",
+      "M": "2e41b0cc-2ec1-49a2-99ae-adf04509eb5b",
+      "L": "85781499-9c36-4c9d-b204-b2736abcda50",
+      "XL": "cf827113-0674-4500-9458-84bb78978a13",
+      "2XL": "2408265b-e7ca-4b5a-87ee-9557aa4406c1",
+      "3XL": "66c87f3f-de95-4adf-a5ef-1f2a12577882",
+      "4XL": "59b36edd-bef2-4ff9-bb1f-7c06e427d190",
+      "5XL": "ba633af7-02a0-49bd-a09e-9ba82372f770"
+    },
+    "prices": {
+      "S": 27.59,
+      "M": 27.59,
+      "L": 27.59,
+      "XL": 27.59,
+      "2XL": 29.59,
+      "3XL": 31.59,
+      "4XL": 33.59,
+      "5XL": 35.59
+    },
+    "slug": "i-only-eat-dessert-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "dessert_b": {
+    "design": "designs/dessert_b.png",
+    "productId": "711d2063-fd10-40ed-a20f-e14c5ef11b04",
+    "name": "I'm Dessert (B)",
+    "price": 27.59,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/719b4e07-7283-4137-9c46-fd77b57d1b1b.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/33f4b237-bf51-4c08-bb01-6356dc5ff21d.webp"
+    ],
+    "variants": {
+      "S": "84e5be6a-ebbc-4478-97dc-9852cc275580",
+      "M": "f1f0db8a-9e05-4402-805d-228510aca746",
+      "L": "f7ade23c-0555-473b-9ac2-5d7532dc0233",
+      "XL": "90138bf0-3550-489a-9096-08736dfeccc0",
+      "2XL": "68e4a2aa-d36c-4261-9bda-a2e7a3a6d60e",
+      "3XL": "5d132df6-bd0a-4d94-b9e7-b8f6846e9044",
+      "4XL": "5852ac81-1ab1-4389-af83-70dd8a5b1e9d",
+      "5XL": "21dd401c-33c6-4813-a3bf-6aed1e28b342"
+    },
+    "prices": {
+      "S": 27.59,
+      "M": 27.59,
+      "L": 27.59,
+      "XL": 27.59,
+      "2XL": 29.59,
+      "3XL": 31.59,
+      "4XL": 33.59,
+      "5XL": 35.59
+    },
+    "slug": "im-dessert-b",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "dessertmust_a": {
+    "design": "designs/dessertmust_a.png",
+    "productId": "b3f41d9e-1a83-4db8-b954-44e7b6ccf44a",
+    "name": "I Must Eat Dessert (A)",
+    "price": 27.59,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/f5d5b4ca-01fd-4e21-8b76-f35cfc9344d6.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/5dc579e9-2836-4b7d-9244-470c944f27f6.webp"
+    ],
+    "variants": {
+      "S": "2baa1651-0037-4515-a44e-cee7d3af357a",
+      "M": "e80d9f30-7984-46e5-9bac-49571ddadf86",
+      "L": "278fa773-9e0a-4028-acb2-8724dfe30f8c",
+      "XL": "2a02334d-31a4-4fb9-87bc-2419b0795c2e",
+      "2XL": "76d03632-43a2-4eb6-a8e3-d0bff0d8e61b",
+      "3XL": "2b4da582-7e17-4578-9270-6c4c49897f2c",
+      "4XL": "4383aade-f9ac-42eb-98b5-06f8cbf38507",
+      "5XL": "e0ffaea2-e10e-413d-8ab4-bd866f21811e"
+    },
+    "prices": {
+      "S": 27.59,
+      "M": 27.59,
+      "L": 27.59,
+      "XL": 27.59,
+      "2XL": 29.59,
+      "3XL": 31.59,
+      "4XL": 33.59,
+      "5XL": 35.59
+    },
+    "slug": "i-must-eat-dessert-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "dessertroom_a": {
+    "design": "designs/dessertroom_a.png",
+    "productId": "c342bc89-1c6e-4db2-8ef6-067f3ff93e79",
+    "name": "I Saved Room for Dessert (A)",
+    "price": 27.59,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/9c8068b7-e3f5-42fe-8893-cc524371873b.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/bfe6a1ea-6f28-435b-8818-c42e4c809dd5.webp"
+    ],
+    "variants": {
+      "S": "89d7305f-e3c4-4a07-9aa7-a3b7149c3b5e",
+      "M": "6d318f72-5ed2-44e2-8be3-7c83ee43c14c",
+      "L": "eb8c726d-e7fe-4b39-87ef-f8d9db168c11",
+      "XL": "ab4049c3-a5a1-4d68-8a28-2e9351bf65a3",
+      "2XL": "f7bd79c4-601e-4883-aa15-acf1887cb5e4",
+      "3XL": "5ad2f6e5-d0c2-4c85-a30d-94dc3d079b25",
+      "4XL": "56327004-2742-4f0b-8d8d-18e2d9b500da",
+      "5XL": "4145e59a-63d5-447e-99c4-058b25150aac"
+    },
+    "prices": {
+      "S": 27.59,
+      "M": 27.59,
+      "L": 27.59,
+      "XL": 27.59,
+      "2XL": 29.59,
+      "3XL": 31.59,
+      "4XL": 33.59,
+      "5XL": 35.59
+    },
+    "slug": "i-saved-room-for-dessert-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
   }
 }

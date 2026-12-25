@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-25T14:37:20.483Z",
+  "ranAt": "2026-12-25T14:44:51.483Z",
   "steps": [
     {
       "step": "templates",
@@ -205,21 +205,43 @@
       "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "dishes_a",
-      "productId": "a0615817-7c35-4931-a0e9-965d211429dc",
+      "reason": "already created"
+    },
+    {
+      "step": "skip",
+      "key": "dishes_b",
+      "reason": "already created"
+    },
+    {
+      "step": "created",
+      "key": "dessert_a",
+      "productId": "fe04feb4-daf2-42bc-b1e1-bd81f38fd296",
       "placement": "FULL_REGION"
     },
     {
       "step": "created",
-      "key": "dishes_b",
-      "productId": "c6deb981-995b-4eb3-aa39-0a2e150f9712",
+      "key": "dessert_b",
+      "productId": "711d2063-fd10-40ed-a20f-e14c5ef11b04",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "dessertmust_a",
+      "productId": "b3f41d9e-1a83-4db8-b954-44e7b6ccf44a",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "dessertroom_a",
+      "productId": "c342bc89-1c6e-4db2-8ef6-067f3ff93e79",
       "placement": "FULL_REGION"
     },
     {
       "step": "count",
-      "atFourthwall": 72,
-      "knownHere": 30,
+      "atFourthwall": 76,
+      "knownHere": 34,
       "unknown": [
         {
           "id": "2c36e125-0499-47ae-8ed9-24bc8b545264",
@@ -325,13 +347,25 @@
     },
     {
       "step": "photos",
-      "key": "dishes_a",
+      "key": "dessert_a",
       "ok": true,
       "available": 14
     },
     {
       "step": "photos",
-      "key": "dishes_b",
+      "key": "dessert_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "dessertmust_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "dessertroom_a",
       "ok": true,
       "available": 14
     }

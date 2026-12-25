@@ -1521,30 +1521,12 @@
   "currency": "USD"
  },
  {
-  "id": "pro_oky8t1iCRJS5CVBJAIrNgA",
-  "name": "Bella+Canvas Unisex Oversized Midweight Hoodie",
-  "brand": "Bella+Canvas",
-  "category": "Apparel/Hoodies",
-  "method": "DTG",
-  "base": 36.5,
-  "currency": "USD"
- },
- {
   "id": "pro_zk5p82pQTtyqRWw6SKbAuA",
   "name": "Bella+Canvas Short Sleeve V-Neck Jersey T-Shirt",
   "brand": "Bella+Canvas",
   "category": "Apparel/T-Shirts",
   "method": "EMBROIDERY",
   "base": 18.09,
-  "currency": "USD"
- },
- {
-  "id": "pro_39opWs4LRzWBM9ISCKzLYQ",
-  "name": "Bella+Canvas Unisex Oversized Midweight Hoodie",
-  "brand": "Bella+Canvas",
-  "category": "Apparel/Hoodies",
-  "method": "EMBROIDERY",
-  "base": 39.5,
   "currency": "USD"
  },
  {
@@ -1671,6 +1653,15 @@
   "category": "Accessories/Hats",
   "method": "EMBROIDERY",
   "base": 16.99,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_oky8t1iCRJS5CVBJAIrNgA",
+  "name": "Bella+Canvas Unisex Oversized Midweight Hoodie",
+  "brand": "Bella+Canvas",
+  "category": "Apparel/Hoodies",
+  "method": "DTG",
+  "base": 36.5,
   "currency": "USD"
  },
  {
@@ -2193,6 +2184,15 @@
   "category": "Accessories/Bags",
   "method": "SUBLIMATION",
   "base": 45,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_39opWs4LRzWBM9ISCKzLYQ",
+  "name": "Bella+Canvas Unisex Oversized Midweight Hoodie",
+  "brand": "Bella+Canvas",
+  "category": "Apparel/Hoodies",
+  "method": "EMBROIDERY",
+  "base": 39.5,
   "currency": "USD"
  },
  {

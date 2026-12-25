@@ -18,84 +18,84 @@
       "key": "taco_a",
       "name": "Jeg elsker taco (A)",
       "design": "designs/taco_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "Norwegian for I love tacos. One half of a matching pair with shirt B."
     },
     {
       "key": "taco_b",
       "name": "Jeg elsker taco (B)",
       "design": "designs/taco_b_v2.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "Two tacos. The other half of the pair with shirt A."
     },
     {
       "key": "summer_a",
       "name": "I Wish Summer Lasted Longer (A)",
       "design": "designs/summer_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B."
     },
     {
       "key": "summer_b",
       "name": "I'm Summer (B)",
       "design": "designs/summer_b.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A."
     },
     {
       "key": "tap_a",
       "name": "I'd Tap That (A)",
       "design": "designs/tap_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B."
     },
     {
       "key": "tap_b",
       "name": "I'm That (B)",
       "design": "designs/tap_b.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A."
     },
     {
       "key": "eat_a",
       "name": "I Love Eating Out (A)",
       "design": "designs/eat_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B."
     },
     {
       "key": "eat_b",
       "name": "I'm Out (B)",
       "design": "designs/eat_b.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A."
     },
     {
       "key": "blow_a",
       "name": "I Blow Money (A)",
       "design": "designs/blow_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B."
     },
     {
       "key": "blow_b",
       "name": "I'm Money (B)",
       "design": "designs/blow_b.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A."
     },
     {
       "key": "screw_a",
       "name": "I Screw Around (A)",
       "design": "designs/screw_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B."
     },
     {
       "key": "screw_b",
       "name": "I'm Around (B)",
       "design": "designs/screw_b.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A."
     },
     {
@@ -116,7 +116,7 @@
       "key": "nailed_a",
       "name": "I Nailed It (A)",
       "design": "designs/nailed_a_2.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B.",
       "text": "I NAILED IT",
       "photos": [
@@ -130,7 +130,7 @@
       "key": "nailed_b",
       "name": "I'm It (B)",
       "design": "designs/nailed_b_2.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A.",
       "text": "I'M IT",
       "photos": [
@@ -144,7 +144,7 @@
       "key": "jealous",
       "name": "I'm Not Jealous",
       "design": "designs/jealous_2.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "A calm and reasonable shirt.",
       "text": "I'M NOT JEALOUS",
       "small": "WHO IS SHE",
@@ -159,7 +159,7 @@
       "key": "sixfoot",
       "name": "I'm 6'0 on the Apps",
       "design": "designs/sixfoot_2.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "Honest about one thing.",
       "text": "I'M 6'0",
       "small": "ON THE APPS",
@@ -174,7 +174,7 @@
       "key": "better_a",
       "name": "I've Had Better (A)",
       "design": "designs/better_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B.",
       "text": "I'VE HAD|BETTER",
       "photos": [
@@ -188,7 +188,7 @@
       "key": "better_b",
       "name": "I'm Better (B)",
       "design": "designs/better_b.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A.",
       "text": "I'M BETTER",
       "photos": [
@@ -202,7 +202,7 @@
       "key": "goals_a",
       "name": "I Smash Goals (A)",
       "design": "designs/goals_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B.",
       "text": "I SMASH|GOALS",
       "photos": [
@@ -216,7 +216,7 @@
       "key": "goals_b",
       "name": "I'm Goals (B)",
       "design": "designs/goals_b.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A.",
       "text": "I'M GOALS",
       "photos": [
@@ -230,7 +230,7 @@
       "key": "bubbles_a",
       "name": "I Blow Bubbles (A)",
       "design": "designs/bubbles_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B.",
       "text": "I BLOW|BUBBLES",
       "photos": [
@@ -244,7 +244,7 @@
       "key": "bubbles_b",
       "name": "I'm Bubbles (B)",
       "design": "designs/bubbles_b.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A.",
       "text": "I'M BUBBLES",
       "photos": [
@@ -258,7 +258,7 @@
       "key": "shotgun_a",
       "name": "I Ride Shotgun (A)",
       "design": "designs/shotgun_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B.",
       "text": "I RIDE|SHOTGUN",
       "photos": [
@@ -272,7 +272,7 @@
       "key": "shotgun_b",
       "name": "I'm Shotgun (B)",
       "design": "designs/shotgun_b.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A.",
       "text": "I'M SHOTGUN",
       "photos": [
@@ -286,7 +286,7 @@
       "key": "sol_a",
       "name": "Jeg slikker sol (A)",
       "design": "designs/sol_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B.",
       "text": "JEG SLIKKER|SOL",
       "photos": [
@@ -300,7 +300,7 @@
       "key": "sol_b",
       "name": "Jeg er Sol (B)",
       "design": "designs/sol_b.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A.",
       "text": "JEG ER SOL",
       "photos": [
@@ -314,7 +314,7 @@
       "key": "dishes_a",
       "name": "I Need to Do the Dishes (A)",
       "design": "designs/dishes_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B.",
       "text": "I NEED TO|DO THE DISHES",
       "photos": [
@@ -328,7 +328,7 @@
       "key": "dishes_b",
       "name": "I'm the Dishes (B)",
       "design": "designs/dishes_b.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A.",
       "text": "I'M THE DISHES",
       "photos": [
@@ -342,7 +342,7 @@
       "key": "dessert_a",
       "name": "I Only Eat Dessert (A)",
       "design": "designs/dessert_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with shirt B.",
       "text": "I ONLY EAT|DESSERT",
       "photos": [
@@ -356,7 +356,7 @@
       "key": "dessert_b",
       "name": "I'm Dessert (B)",
       "design": "designs/dessert_b.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "The other half of the pair with shirt A.",
       "text": "I'M DESSERT",
       "photos": [
@@ -370,7 +370,7 @@
       "key": "dessertmust_a",
       "name": "I Must Eat Dessert (A)",
       "design": "designs/dessertmust_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with I'm Dessert.",
       "text": "I MUST|EAT DESSERT",
       "mate": "dessert_b",
@@ -385,7 +385,7 @@
       "key": "dessertroom_a",
       "name": "I Saved Room for Dessert (A)",
       "design": "designs/dessertroom_a.png",
-      "price": 27.59,
+      "price": 23.64,
       "description": "One half of a matching pair with I'm Dessert.",
       "text": "I SAVED ROOM|FOR DESSERT",
       "mate": "dessert_b",

@@ -26,10 +26,21 @@ try {
 
 // Kroner are shown without decimals, everything else with two.
 const wholeUnits = () => ['NOK', 'SEK', 'DKK'].includes(PRICING.currency);
+// The price tag in Norway: 299 kroner for one shirt and 599 for two. Fourthwall converts from dollars
+// every hour and cannot lock an amount in kroner, so the real price moves a little every day.
+// The tag is shown only while the checkout charges the same or a few kroner less. If the checkout would
+// charge more than the tag, or much less, the page shows the real price instead.
+const PRICE_TAG = { country: 'NO', usd: 23.57, kroner: 299.49, lowest: 295 };
+function shownRate() {
+  const p = PRICING;
+  if (p.country !== PRICE_TAG.country || p.currency !== 'NOK' || p.vat == null) return p.rate;
+  const real = PRICE_TAG.usd * p.rate * (1 + p.vat);
+  return real >= PRICE_TAG.lowest && real <= PRICE_TAG.kroner ? PRICE_TAG.kroner / (PRICE_TAG.usd * (1 + p.vat)) : p.rate;
+}
 // The amount the page shows for a dollar price, as a number in the visitor's
 // currency. Sums on the page are made from these, so they add up for the reader.
 function shown(usd) {
-  const amount = usd * PRICING.rate * (1 + (PRICING.vat || 0));
+  const amount = usd * shownRate() * (1 + (PRICING.vat || 0));
   return wholeUnits() ? Math.round(amount) : Math.round(amount * 100) / 100;
 }
 // Writes an amount that is already in the visitor's currency.

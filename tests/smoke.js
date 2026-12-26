@@ -345,6 +345,31 @@ async function run() {
     });
     const added = sums.lines.reduce((s, n) => s + n, 0);
     if (sums.lines.length !== 6 || added !== sums.total) fail(`${code} bag`, `${sums.lines.length} lines add up to ${added} but the total says ${sums.total}`);
+    // The price tag in Norway: 299 for one shirt and 599 for two, but only while the checkout charges the
+    // same or a little less. The dollar price is written in two places, and they must agree.
+    if (code === 'NO') {
+      const tag = await page.evaluate(() => {
+        const before = [JSON.stringify(cart), JSON.stringify(PRICING)];
+        const usual = PRODUCTS.filter(p => !p.hidden);
+        const read = rate => { Object.assign(PRICING, { country: 'NO', currency: 'NOK', rate, vat: 0.25, shippingUsd: 10.39 }); return [fmt(PRICE_TAG.usd), fmt(PRICE_TAG.usd * 2)].join(' / '); };
+        const out = { usd: PRICE_TAG.usd, other: usual.filter(p => p.price !== PRICE_TAG.usd).map(p => p.id), now: read(10.1358), dear: read(10.2), cheap: read(9.9) };
+        read(10.1358);
+        const two = usual.filter(p => p.pair).slice(0, 2);
+        cart = two.map(p => ({ id: p.id, size: 'M', qty: 1 })); renderCart();
+        const num = s => Number(s.replace(/[^0-9]/g, ''));
+        out.bag = [...document.querySelectorAll('.cart-item-price')].map(e => num(e.textContent)).join(' + ') + ' = ' + num(document.getElementById('cartTotal').textContent);
+        Object.assign(PRICING, { country: 'SE', currency: 'SEK', rate: 10.1358 }); out.sweden = fmt(PRICE_TAG.usd);
+        cart = JSON.parse(before[0]); Object.assign(PRICING, JSON.parse(before[1])); saveCart(); renderCart(); updateBadge();
+        return out;
+      });
+      const real = (rate, n) => Math.round(tag.usd * n * rate * 1.25) + ' kr';
+      if (tag.other.length) fail('NO price tag', `these shirts do not cost ${tag.usd} dollars: ${tag.other.join(', ')}`);
+      if (tag.now !== '299 kr / 599 kr') fail('NO price tag', `shows ${tag.now}`);
+      if (!/^(299 \+ 300|300 \+ 299) = 599$/.test(tag.bag)) fail('NO price tag', `the bag says ${tag.bag}`);
+      if (tag.dear !== `${real(10.2, 1)} / ${real(10.2, 2)}`) fail('NO price tag', `hides that the checkout charges more: ${tag.dear}`);
+      if (tag.cheap !== `${real(9.9, 1)} / ${real(9.9, 2)}`) fail('NO price tag', `shows ${tag.cheap} when the checkout charges much less`);
+      if (tag.sweden !== real(10.1358, 1)) fail('NO price tag', `Sweden is shown ${tag.sweden}`);
+    }
     // The pair page links to a gift note for the pair, and the note names both shirts.
     const giftHref = await page.locator('.gift-link a').first().getAttribute('href').catch(() => null);
     if (giftHref !== `gift.html?id=${a.id}`) fail(`${code} pair page`, `the gift note link is ${giftHref}`);

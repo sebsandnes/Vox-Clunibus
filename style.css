@@ -96,6 +96,8 @@ nav a:hover { border-bottom-color: var(--accent); }
 .product-info { padding: 12px 2px 0; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .product-name { font-size: 17px; font-weight: 700; line-height: 1.25; }
 .product-price { font-size: 16px; color: var(--black); white-space: nowrap; }
+/* The price is per shirt, so the sum for the pair always stands right under it. */
+.pair-total { display: block; font-size: 15px; color: #333; margin-top: 2px; }
 
 /* collection pages and current page in the menu */
 .collection { padding-top: 48px; min-height: 60vh; }

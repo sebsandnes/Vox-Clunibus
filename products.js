@@ -518,7 +518,8 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = PRODUCTS
 // The order the pairs are shown in. The first one opens the front page. Pairs left out come last.
 // From 24 December the three pairs in the garden party picture come first: it took off on TikTok,
 // where links cannot be clicked, so people write the address by hand and land on the front page.
-const PAIR_ORDER = ['tap', 'screw', 'blow', 'dessert', 'dishes', 'taco', 'sol', 'goals', 'nailed', 'eat', 'summer', 'dessertmust', 'dessertroom'];
+// From 26 December the dessert pair is first: the dessert picture gave the first visits from TikTok.
+const PAIR_ORDER = ['dessert', 'tap', 'screw', 'blow', 'dishes', 'taco', 'sol', 'goals', 'nailed', 'eat', 'summer', 'dessertmust', 'dessertroom'];
 
 // Two single shirts that open the front page for a while, in place of a pair.
 // Only for visitors in the given country, and only until the given date.

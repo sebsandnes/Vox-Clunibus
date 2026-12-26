@@ -395,6 +395,38 @@
         3,
         4
       ]
+    },
+    {
+      "key": "cake_a",
+      "name": "I Love Cake (A)",
+      "design": "designs/cake_a.png",
+      "price": 23.57,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I LOVE CAKE",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "cake_b",
+      "name": "Freshly Baked (B, printed on the back)",
+      "design": "designs/cake_b.png",
+      "price": 23.57,
+      "description": "The other half of the pair with shirt A. The print is on the back, and the front is plain.",
+      "text": "FRESHLY|BAKED",
+      "arrow": true,
+      "region": "back",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
     }
   ],
   "placement": "FULL_REGION",

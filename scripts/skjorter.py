@@ -58,7 +58,17 @@ def draw_lines(d, lines, cap, top, pitch):
         d.text(((W - w) / 2, top + i * pitch - asc), l, font=f, fill=RED)
     return top + (len(lines) - 1) * pitch + cap   # underkant av siste linje
 
+def make_arrow_design(p):
+    """Tekst oeverst og en lang pil ned. For trykk paa ryggen ("region": "back", "arrow": true)."""
+    lines = [l.strip().upper() for l in p['text'].split('|')]
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); cap = 380
+    y = draw_lines(d, lines, cap, 760, round(cap * 1.38)) + 330
+    cx, half, wing, head, tip = W / 2, 125, 520, 560, H - 60
+    d.polygon([(cx - half, y), (cx + half, y), (cx + half, tip - head), (cx + wing, tip - head), (cx, tip), (cx - wing, tip - head), (cx - half, tip - head)], fill=RED)
+    im.save(os.path.join(ROOT, p['design']), optimize=False)
+
 def make_design(p):
+    if p.get('arrow'): return make_arrow_design(p)
     lines = [l.strip().upper() for l in p['text'].split('|')]
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     # Ikke noe merkenavn paa brystet. Sebastian 18. desember 2026: det skal ikke ta fokus fra teksten.

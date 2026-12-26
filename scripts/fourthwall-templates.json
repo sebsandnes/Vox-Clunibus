@@ -495,15 +495,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_kRSsoYjwSoyyTEmWko5o0A",
-  "name": "Framed High-Quality Matte Poster",
-  "brand": "Allcolor",
-  "category": "Home & Living/Wall Art",
-  "method": "PRINTED",
-  "base": 20.35,
-  "currency": "USD"
- },
- {
   "id": "pro_fX3MU-6_Ts6XCcjU0BtKWA",
   "name": "Insulated Tumbler with a Straw",
   "brand": "Spoke",
@@ -1332,15 +1323,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_0b1e46cc9bb141569b",
-  "name": "SOL'S Stellar Kids Eco Hoodie",
-  "brand": "SOL'S",
-  "category": "Apparel/Kids Clothing",
-  "method": "DTG",
-  "base": 29.5,
-  "currency": "USD"
- },
- {
   "id": "pro_HoZGRhOJQhONzQ2okZ3BoQ",
   "name": "All-Over Print Recycled Bandeau Bikini Top",
   "brand": "Sublicolor",
@@ -1494,15 +1476,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_FUJmudj0TL-QouKeg92U6A",
-  "name": "SOL'S Unisex Eco Raglan Hoodie",
-  "brand": "SOL'S",
-  "category": "Apparel/Hoodies",
-  "method": "EMBROIDERY",
-  "base": 36.7,
-  "currency": "USD"
- },
- {
   "id": "pro_EIphwG2STWyVtuJmv2be_Q",
   "name": "Hardcover Journal - Ruled Lines",
   "brand": "Spoke",
@@ -1593,12 +1566,30 @@
   "currency": "USD"
  },
  {
+  "id": "pro_0b1e46cc9bb141569b",
+  "name": "SOL'S Stellar Kids Eco Hoodie",
+  "brand": "SOL'S",
+  "category": "Apparel/Kids Clothing",
+  "method": "DTG",
+  "base": 29.5,
+  "currency": "USD"
+ },
+ {
   "id": "pro_1BGgRpFrQCSYM5ErNQXkkA",
   "name": "Bella+Canvas Women's Garment Dye Shorts",
   "brand": "Bella+Canvas",
   "category": "Apparel/Bottoms",
   "method": "DTFX",
   "base": 24.75,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_FUJmudj0TL-QouKeg92U6A",
+  "name": "SOL'S Unisex Eco Raglan Hoodie",
+  "brand": "SOL'S",
+  "category": "Apparel/Hoodies",
+  "method": "EMBROIDERY",
+  "base": 36.7,
   "currency": "USD"
  },
  {
@@ -1662,6 +1653,15 @@
   "category": "Apparel/Kids Clothing",
   "method": "ALL_OVER_PRINT",
   "base": 22.95,
+  "currency": "USD"
+ },
+ {
+  "id": "pro_kRSsoYjwSoyyTEmWko5o0A",
+  "name": "Framed High-Quality Matte Poster",
+  "brand": "Allcolor",
+  "category": "Home & Living/Wall Art",
+  "method": "PRINTED",
+  "base": 20.35,
   "currency": "USD"
  },
  {

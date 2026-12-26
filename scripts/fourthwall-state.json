@@ -1256,5 +1256,85 @@
       3,
       4
     ]
+  },
+  "cake_a": {
+    "design": "designs/cake_a.png",
+    "productId": "4c908417-fe34-4e66-af44-81ea200e47e1",
+    "name": "I Love Cake (A)",
+    "price": 23.57,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/cac85551-b0b9-42cb-98f2-3aa401188140.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/806f2878-5b3a-4309-8d13-5300fb506c2d.webp"
+    ],
+    "variants": {
+      "S": "6d7e9877-ec7d-4865-aadd-043914c04e97",
+      "M": "b5ec09b4-b258-4ff3-8062-1707466914a1",
+      "L": "2debe696-a114-4254-8f62-eb751942bea2",
+      "XL": "f4d5cadb-6ace-4aef-bc70-ff5ecb162a19",
+      "2XL": "79c82b49-c778-4cd8-a692-7f32d30f090d",
+      "3XL": "9876d3ef-4e06-4781-9c5a-0041a0b35cf9",
+      "4XL": "9f4d7576-878a-461f-9653-3a40dd93386e",
+      "5XL": "73f6ff9a-7164-41fc-aad2-4ec4bd07058b"
+    },
+    "prices": {
+      "S": 23.57,
+      "M": 23.57,
+      "L": 23.57,
+      "XL": 23.57,
+      "2XL": 25.57,
+      "3XL": 27.57,
+      "4XL": 29.57,
+      "5XL": 31.57
+    },
+    "slug": "i-love-cake-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "cake_b": {
+    "design": "designs/cake_b.png",
+    "productId": "4c57d22d-7643-41f4-832f-d5acf6579aef",
+    "name": "Freshly Baked (B, printed on the back)",
+    "price": 23.57,
+    "placement": "FULL_REGION",
+    "region": "back",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/d43756f1-8ca8-4258-80c9-a4a2c4dd2bd2.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/52c589bc-5620-4e55-8ac9-2da7263d175e.webp"
+    ],
+    "variants": {
+      "S": "7f83d9c2-9fff-42e5-8c0a-8163df9a0af6",
+      "M": "bdae3056-c462-4fed-928a-94d4be7e542a",
+      "L": "59aeb645-6f7d-45de-93b3-5289dac4d96f",
+      "XL": "2f856539-e363-403d-a980-b81b66312a71",
+      "2XL": "a7dcc83b-5f18-4702-99ba-4ae46c0cbaac",
+      "3XL": "30f3e269-8164-4a67-81aa-a96967bb761f",
+      "4XL": "b5dffaa7-192f-41dc-84df-00d3fffb1029",
+      "5XL": "ea074d57-2af7-4573-8ff2-a7d4767c305e"
+    },
+    "prices": {
+      "S": 23.57,
+      "M": 23.57,
+      "L": 23.57,
+      "XL": 23.57,
+      "2XL": 25.57,
+      "3XL": 27.57,
+      "4XL": 29.57,
+      "5XL": 31.57
+    },
+    "slug": "freshly-baked-b-printed-on-the-back",
+    "photos": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
   }
 }

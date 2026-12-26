@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-26T11:48:29.384Z",
+  "ranAt": "2026-12-26T14:59:59.503Z",
   "steps": [
     {
       "step": "templates",
@@ -235,9 +235,21 @@
       "reason": "already created"
     },
     {
+      "step": "created",
+      "key": "cake_a",
+      "productId": "4c908417-fe34-4e66-af44-81ea200e47e1",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "cake_b",
+      "productId": "4c57d22d-7643-41f4-832f-d5acf6579aef",
+      "placement": "FULL_REGION"
+    },
+    {
       "step": "count",
-      "atFourthwall": 76,
-      "knownHere": 34,
+      "atFourthwall": 78,
+      "knownHere": 36,
       "unknown": [
         {
           "id": "2c36e125-0499-47ae-8ed9-24bc8b545264",
@@ -340,6 +352,18 @@
           "state": "SOLD_OUT"
         }
       ]
+    },
+    {
+      "step": "photos",
+      "key": "cake_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "cake_b",
+      "ok": true,
+      "available": 14
     }
   ]
 }

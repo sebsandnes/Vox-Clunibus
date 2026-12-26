@@ -23,6 +23,8 @@ const NB = {
   'Pair': 'Par', 'for both': 'for begge', 'free shipping': 'gratis frakt',
   'Single shirts': 'Enkeltskjorter', 'Printed to order.': 'Trykkes på bestilling.', 'See all single shirts': 'Se alle enkeltskjorter',
   'From joke to doorstep': 'Fra vits til dørmatte',
+  'Tap a shirt.': 'Trykk på en skjorte.', 'The picture is made with AI.': 'Bildet er laget med AI.', 'Each shirt has its own page with the real fit.': 'Hvordan skjorten sitter, ser du på skjortens egen side.',
+  'Six friends on a sofa, each in a white t-shirt with red text': 'Seks venner i en sofa, alle i hvit t skjorte med rød tekst',
   'You order': 'Du bestiller', 'Pick your shirts and sizes. Pay securely at checkout. No account needed.': 'Velg skjorter og størrelser. Betal trygt i kassen. Du trenger ingen konto.',
   'We print': 'Vi trykker', 'Each shirt is printed for you after you order. 100% cotton.': 'Hver skjorte trykkes til deg etter at du har bestilt. 100 % bomull.',
   'You get it': 'Du får den', 'Usually delivered within two weeks, with a tracking link by email.': 'Leveres vanligvis innen to uker, med sporingslenke på e-post.',

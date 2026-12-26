@@ -146,6 +146,11 @@ async function run() {
     await page.goto(base + 'index.html', { waitUntil: 'load' });
     await page.waitForTimeout(2500);
     const hero = await page.locator('.duo-price').innerText().catch(() => '');
+    // The page opens with a picture of people. Every shirt in it leads to a shirt that is for sale, and
+    // the page says that the picture is made with AI.
+    const crew = await page.evaluate(() => ({ loaded: (document.querySelector('.crew-pic img') || {}).naturalWidth || 0, note: (document.querySelector('.crew-note') || {}).innerText || '',
+      links: [...document.querySelectorAll('.crew-spot')].map(a => new URL(a.href).searchParams.get('id')), wrong: [...document.querySelectorAll('.crew-spot')].filter(a => !SHOWN.some(p => p.id === new URL(a.href).searchParams.get('id') && p.name === a.getAttribute('aria-label'))).length }));
+    if (!crew.loaded || crew.links.length !== 6 || crew.wrong || !/AI/.test(crew.note)) fail(`${code} front page`, `the picture with people: ${JSON.stringify(crew)}`);
     if (!(code === 'NO' ? /kr/.test(hero) && /mva/.test(hero) : /\$/.test(hero))) fail(`${code} front page`, `price line reads "${hero.replace(/\s+/g, ' ')}"`);
 
     // A link from a video (voxclunibus.com/tt3?p=tap) opens the front page with that pair.

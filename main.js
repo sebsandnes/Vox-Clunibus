@@ -74,11 +74,56 @@ function renderFeature() {
   }
   renderPairHero();
 }
+// People come from pictures of friends in the shirts, so the page opens with one. Each shirt in it can be
+// tapped. The places are in percent of the picture: left, top, width, height, and where the plus sign goes.
+// The picture is made with AI, and the page says so. It only shows shirts that are for sale.
+const CREW = {
+  src: 'images/hytta', width: 1080, height: 1015,
+  spots: [
+    ['tap_a', 0, 2, 36.5, 45.5, 41, 86], ['screw_a', 36.7, 9.5, 25.3, 50, 55, 93], ['nailed_b', 62.3, 10, 32.5, 41.5, 27, 85],
+    ['nailed_a', 0, 48, 38, 52, 54, 81], ['dessert_a', 38.2, 60, 31.5, 40, 17, 77], ['tap_b', 70.3, 51.7, 29.7, 48.3, 70, 93],
+  ],
+};
+// Not for links that ask for one pair (?p=tap): they open with that pair, large.
+function crewPicture() {
+  if (new URLSearchParams(location.search).get('p')) return '';
+  const spots = CREW.spots.map(([key, x, y, w, h, dx, dy]) => {
+    const p = SHOWN.find(s => s.id === 'par_' + key);
+    return p ? `<a class="crew-spot" href="product.html?id=${p.id}#pair" aria-label="${p.name}" onclick="countStep('/steg/forside-bilde')" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><span aria-hidden="true" style="left:${dx}%;top:${dy}%">+</span></a>` : '';
+  });
+  return `
+    <div class="crew">
+      <div class="crew-pic">
+        <img src="${CREW.src}-1080.webp" srcset="${CREW.src}-720.webp 720w, ${CREW.src}-1080.webp 1080w" sizes="(max-width: 768px) 100vw, 56vw" width="${CREW.width}" height="${CREW.height}" fetchpriority="high" alt="${tr('Six friends on a sofa, each in a white t-shirt with red text')}">
+        ${spots.join('')}
+      </div>
+      <p class="crew-note"><strong>${tr('Tap a shirt.')}</strong> ${tr('The picture is made with AI.')}</p>
+    </div>`;
+}
 function renderPairHero() {
   const el = document.getElementById('feature');
   heroIsPair = true;
   if (!el || !PAIRS.length) return;
   const [a, b] = PAIRS[0];
+  const crew = crewPicture();
+  el.classList.toggle('has-crew', !!crew);
+  if (crew) {
+    el.innerHTML = `${crew}
+    <div class="duo-buy">
+      <div class="crew-pair">
+        <a class="crew-two" href="product.html?id=${a.id}#pair" tabindex="-1" aria-hidden="true"><img src="${close(a)}" alt="" width="800" height="800"><img src="${close(b)}" alt="" width="800" height="800"></a>
+        <h1>${a.pairName}</h1>
+        <div class="duo-price"><strong>${money(a.price)}</strong>${tr('per shirt')}, ${taxNote()}<span class="pair-total">${money(a.price + b.price)} ${tr('for both')}, ${tr('free shipping')}</span></div>
+      </div>
+      <div class="duo-cta">
+        <a class="btn-red" href="product.html?id=${a.id}#pair">${tr('Get the pair')}</a>
+        <p class="crew-blurb">${tr(a.pairBlurb || '')}</p>
+        <p class="duo-trust">${promiseText()} ${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')} ${tr('Each shirt has its own page with the real fit.')}</p>
+      </div>
+    </div>`;
+    el.hidden = false;
+    return;
+  }
   el.innerHTML = `
     <div class="duo">
       <a class="duo-half duo-a" href="product.html?id=${a.id}#pair">

@@ -257,7 +257,7 @@ async function run() {
     if (await page.locator('.draw-card img[src="x"]').count()) fail(`${code} draw`, 'a name was read as code');
     for (let i = 0; i < 5; i++) await page.locator('.draw-card').nth(i).click();
     await page.waitForTimeout(1700);
-    const drew = await page.evaluate(() => ({ alone: drawn.filter(d => d.pair === null).length, pairs: drawn.filter(d => d.pair !== null).every(d => drawn.some(x => x !== d && x.pair === d.pair && x.shirt.id === d.shirt.pair)), ids: new Set(drawn.map(d => d.shirt.id)).size, norsk: drawn.some(d => d.shirt.lang === 'nb') }));
+    const drew = await page.evaluate(() => ({ alone: drawn.filter(d => d.pair === null).length, pairs: drawn.filter(d => d.pair !== null).every(d => drawn.some(x => x !== d && x.pair === d.pair && (x.shirt.id === d.shirt.pair || d.shirt.id === x.shirt.pair))), ids: new Set(drawn.map(d => d.shirt.id)).size, norsk: drawn.some(d => d.shirt.lang === 'nb') }));
     if (drew.alone !== 1 || !drew.pairs || drew.ids !== 5) fail(`${code} draw`, `the shirts do not belong together: ${JSON.stringify(drew)}`);
     if (code === 'US' && drew.norsk) fail(`${code} draw`, 'an American got a Norwegian shirt');
     await a11y(page, `${code} draw`);

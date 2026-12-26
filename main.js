@@ -171,3 +171,14 @@ document.querySelectorAll('#siteNav a').forEach(a =>
 document.querySelectorAll('#siteNav a').forEach(a => {
   if (a.getAttribute('href') === location.pathname.split('/').pop()) a.setAttribute('aria-current', 'page');
 });
+
+// Do people who land on the front page look at it at all? Two steps are counted, without cookies like the
+// rest: someone touched or scrolled the page, and the page was in view for ten seconds.
+(() => {
+  if (!document.getElementById('feature') || typeof countStep !== 'function') return;
+  let touched = false;
+  const touch = () => { if (touched) return; touched = true; countStep('/steg/forside-rullet'); };
+  ['scroll', 'touchstart', 'pointerdown'].forEach(e => window.addEventListener(e, touch, { once: true, passive: true }));
+  let seen = 0;
+  const clock = setInterval(() => { if (document.visibilityState === 'visible' && ++seen === 10) { clearInterval(clock); countStep('/steg/forside-10-sek'); } }, 1000);
+})();

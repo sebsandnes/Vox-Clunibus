@@ -92,10 +92,14 @@ def on_white(path):
 def scaled(raw, s):
     return raw.resize((round(raw.width * s), round(raw.height * s)), Image.LANCZOS)
 
+def printed_on_back(key):
+    return any(p['key'] == key and p.get('region') == 'back' for p in json.load(open(f'{ROOT}/fourthwall.json'))['products'])
+
 def model_photos(key):
     """Modellbildene: de to forste av plass 3, 4 og 6 som er ekte bilder. Fourthwall blander dem med utklipte skjorter uten bakgrunn."""
     names = iter(('m1', 'm2'))
-    for n in (3, 4, 6):
+    # Med trykk paa ryggen er rekkefolgen en annen: 2 er hele personen bakfra, 1 er naert bakfra.
+    for n in ((2, 1) if printed_on_back(key) else (3, 4, 6)):
         src = f'{ROOT}/images/fw-raw/{key}-{n}.webp'
         if not os.path.exists(src): continue
         ph = Image.open(src)

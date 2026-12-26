@@ -1,27 +1,22 @@
 {
-  "ranAt": "2026-12-25T21:06:07.343Z",
+  "ranAt": "2026-12-26T11:48:29.384Z",
   "steps": [
     {
       "step": "templates",
       "total": 692,
       "matches": [
         {
-          "id": "pro_e4677535402b4eeb81",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
+          "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
           "base": 9.5
         },
         {
-          "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
+          "id": "pro_e4677535402b4eeb81",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
           "base": 9.5
         }
       ],
       "gildanTees": [
-        {
-          "id": "pro_e4677535402b4eeb81",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
-          "base": 9.5
-        },
         {
           "id": "pro_92081b33cf7042aebd",
           "label": "Gildan Unisex Softstyle T-Shirt | Gildan | EMBROIDERY",
@@ -30,6 +25,11 @@
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
           "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
+          "base": 9.5
+        },
+        {
+          "id": "pro_e4677535402b4eeb81",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
           "base": 9.5
         },
         {

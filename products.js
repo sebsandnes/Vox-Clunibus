@@ -241,6 +241,38 @@ const PRODUCTS = [
     },
     defaultColor: "White", availableColors: ["White"]
   },
+  // The second shirt is printed on the back, with an arrow pointing down. backPrint says so on the shirt page.
+  {
+    id: "par_cake_a",
+    pair: "par_cake_b",
+    name: "I Love Cake",
+    pairName: "I love cake",
+    pairBlurb: "One of you loves cake. The other one has to turn around.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 23.57,
+    priceBySize: { "2XL": 25.57, "3XL": 27.57 },
+    image: "images/fw/cake_a-0.webp",
+    images: ["images/fw/cake_a-0.webp", "images/fw/cake_a-m1.webp", "images/fw/cake_a-m2.webp"],
+    variants: {
+      White: { S: "6d7e9877-ec7d-4865-aadd-043914c04e97", M: "b5ec09b4-b258-4ff3-8062-1707466914a1", L: "2debe696-a114-4254-8f62-eb751942bea2", XL: "f4d5cadb-6ace-4aef-bc70-ff5ecb162a19", "2XL": "79c82b49-c778-4cd8-a692-7f32d30f090d", "3XL": "9876d3ef-4e06-4781-9c5a-0041a0b35cf9" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_cake_b",
+    pair: "par_cake_a",
+    name: "Freshly Baked",
+    backPrint: true,
+    description: "The other half of the pair. Walk in front of the person wearing shirt A.",
+    price: 23.57,
+    priceBySize: { "2XL": 25.57, "3XL": 27.57 },
+    image: "images/fw/cake_b-0.webp",
+    images: ["images/fw/cake_b-0.webp", "images/fw/cake_b-m1.webp", "images/fw/cake_b-m2.webp"],
+    variants: {
+      White: { S: "7f83d9c2-9fff-42e5-8c0a-8163df9a0af6", M: "bdae3056-c462-4fed-928a-94d4be7e542a", L: "59aeb645-6f7d-45de-93b3-5289dac4d96f", XL: "2f856539-e363-403d-a980-b81b66312a71", "2XL": "a7dcc83b-5f18-4702-99ba-4ae46c0cbaac", "3XL": "30f3e269-8164-4a67-81aa-a96967bb761f" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
   // Three shirts want dessert and one is dessert: they all share par_dessert_b.
   {
     id: "par_dessert_a",
@@ -519,7 +551,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = PRODUCTS
 // From 24 December the three pairs in the garden party picture come first: it took off on TikTok,
 // where links cannot be clicked, so people write the address by hand and land on the front page.
 // From 26 December the dessert pair is first: the dessert picture gave the first visits from TikTok.
-const PAIR_ORDER = ['dessert', 'tap', 'screw', 'blow', 'dishes', 'taco', 'sol', 'goals', 'nailed', 'eat', 'summer', 'dessertmust', 'dessertroom'];
+const PAIR_ORDER = ['dessert', 'cake', 'tap', 'screw', 'blow', 'dishes', 'taco', 'sol', 'goals', 'nailed', 'eat', 'summer', 'dessertmust', 'dessertroom'];
 
 // Two single shirts that open the front page for a while, in place of a pair.
 // Only for visitors in the given country, and only until the given date.

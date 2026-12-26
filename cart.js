@@ -155,7 +155,7 @@ function renderCart() {
 // that are furthest from a whole amount give way, so the lines always add up to it.
 function lineAmounts() {
   const step = wholeUnits() ? 1 : 0.01;
-  const exact = cart.map(i => i.price * i.qty * PRICING.rate * (1 + (PRICING.vat || 0)) / step);
+  const exact = cart.map(i => i.price * i.qty * shownRate() * (1 + (PRICING.vat || 0)) / step);
   const units = exact.map(a => Math.floor(a + 1e-6));
   let left = Math.round(shown(getCartTotal()) / step) - units.reduce((s, n) => s + n, 0);
   const byRemainder = exact.map((a, i) => [a - units[i], i]).sort((x, y) => y[0] - x[0]);

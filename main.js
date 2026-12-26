@@ -94,7 +94,7 @@ function renderPairHero() {
         <p>${tr(a.pairBlurb || '')}</p>
       </div>
       <div class="duo-cta">
-        <div class="duo-price"><strong>${money(a.price + b.price)}</strong>${tr('for both')}, ${taxNote()}, ${tr('free shipping')}</div>
+        <div class="duo-price"><strong>${money(a.price)}</strong>${tr('per shirt')}, ${taxNote()}<span class="pair-total">${money(a.price + b.price)} ${tr('for both')}, ${tr('free shipping')}</span></div>
         <a class="btn-red" href="product.html?id=${a.id}#pair">${tr('Get the pair')}</a>
         <p class="duo-trust">${promiseText()} ${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')}</p>
       </div>
@@ -120,7 +120,7 @@ function renderPairs() {
       </div>
       <div class="product-info">
         <div class="product-name">${a.pairName}</div>
-        <div class="product-price">${money(a.price + b.price)} ${tr('for both')}</div>
+        <div class="product-price">${money(a.price)} ${tr('per shirt')}<span class="pair-total">${money(a.price + b.price)} ${tr('for both')}, ${tr('free shipping')}</span></div>
       </div>
     </a>`).join('');
   if (sec) sec.hidden = false;

@@ -275,6 +275,97 @@ const PRODUCTS = [
   },
   // Three shirts want dessert and one is dessert: they all share par_dessert_b.
   {
+    id: "par_legday_a",
+    pair: "par_legday_b",
+    name: "I Never Skip Leg Day",
+    pairName: "I never skip leg day",
+    pairBlurb: "One of you takes training seriously. The other one has to turn around.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 23.57,
+    priceBySize: { "2XL": 25.57, "3XL": 27.57 },
+    image: "images/fw/legday_a-0.webp",
+    images: ["images/fw/legday_a-0.webp", "images/fw/legday_a-m1.webp", "images/fw/legday_a-m2.webp"],
+    variants: {
+      White: { S: "275cc288-84d5-4dc9-956e-df3dd8864d6a", M: "beca4b06-b3dc-45c7-b28b-1738dbcf5df8", L: "3e209790-7d17-4cb1-98a8-a15db61398d1", XL: "e9f3663d-f53e-4dd1-84b1-602ebcafdb2d", "2XL": "84e2e1e5-ace3-441a-bb59-9fe515a3d473", "3XL": "5fcd2dec-a958-4b75-818e-b954c5dcd9be" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_legday_b",
+    pair: "par_legday_a",
+    name: "Leg Day",
+    backPrint: true,
+    description: "The other half of the pair. Walk in front of the person wearing shirt A.",
+    price: 23.57,
+    priceBySize: { "2XL": 25.57, "3XL": 27.57 },
+    image: "images/fw/legday_b-0.webp",
+    images: ["images/fw/legday_b-0.webp", "images/fw/legday_b-m1.webp", "images/fw/legday_b-m2.webp"],
+    variants: {
+      White: { S: "c8a1185a-8b74-4b6e-b62f-c3d88a4ed4c8", M: "c04ba603-d9f1-4be9-a136-e6a2a86c9af1", L: "130ee732-1530-4b09-88c5-f0be5d1e9df9", XL: "f0e13343-af47-4c8f-9255-21546cebca92", "2XL": "6ebcf57a-d49d-4e53-ad53-a6841e9a1e85", "3XL": "95ec97de-5203-49a3-9a9b-21d8a83b4ad0" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_favorite_a",
+    pair: "par_favorite_b",
+    name: "I Can't Pick a Favorite",
+    pairName: "I can't pick a favorite",
+    pairBlurb: "One of you has been looking for a while. The other one has both.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 23.57,
+    priceBySize: { "2XL": 25.57, "3XL": 27.57 },
+    image: "images/fw/favorite_a-0.webp",
+    images: ["images/fw/favorite_a-0.webp", "images/fw/favorite_a-m1.webp", "images/fw/favorite_a-m2.webp"],
+    variants: {
+      White: { S: "be017143-cedb-4387-990a-75555f6ba879", M: "fef5c7ad-683f-4abf-bd59-3c6e7c8294ec", L: "81b7a8a5-3094-4325-9f9e-3e21dc9316ff", XL: "54f99453-1469-4498-9f34-1e91021ee58b", "2XL": "4b96a368-37fc-4530-b43b-5016442d10fd", "3XL": "f6e6ca73-ccbc-4e6d-8892-9a2e869e252f" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_favorite_b",
+    pair: "par_favorite_a",
+    name: "Left Right",
+    description: "The other half of the pair. Stand next to the person wearing shirt A.",
+    price: 23.57,
+    priceBySize: { "2XL": 25.57, "3XL": 27.57 },
+    image: "images/fw/favorite_b-0.webp",
+    images: ["images/fw/favorite_b-0.webp", "images/fw/favorite_b-m1.webp", "images/fw/favorite_b-m2.webp"],
+    variants: {
+      White: { S: "ed2a0df0-a436-4748-b937-ba3c63fc9c01", M: "2a78832e-c012-4804-b28a-81dddd2f278e", L: "67870e0b-6a17-414d-806f-1545ef609133", XL: "b6aee982-5d56-4fee-b3d6-3715e9ed0414", "2XL": "5ee979f8-86f4-4e32-8a07-4904c656ed83", "3XL": "7a55fc41-5039-4bdd-9ea0-f13559a0c6b3" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_snow_a",
+    pair: "par_snow_b",
+    name: "I Plow Snow",
+    pairName: "I plow snow",
+    pairBlurb: "One of you clears the driveway. The other one happens to be called Snow.",
+    description: "Said with full confidence. One half of a matching pair, and it only lands next to shirt B.",
+    price: 23.57,
+    priceBySize: { "2XL": 25.57, "3XL": 27.57 },
+    image: "images/fw/snow_a-0.webp",
+    images: ["images/fw/snow_a-0.webp", "images/fw/snow_a-m1.webp", "images/fw/snow_a-m2.webp"],
+    variants: {
+      White: { S: "73c316ec-ba81-41cd-94b2-ec951118000d", M: "9214799d-d44f-4559-bc38-d76ed1aed85a", L: "15d47113-6104-45b7-8a15-5f93f7116a67", XL: "4f6ae212-b888-4a41-94a9-996566f872de", "2XL": "e4588822-165a-4331-b39f-350e917eb7bf", "3XL": "1d3d355b-7177-4768-8550-df03ac5abcc1" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
+    id: "par_snow_b",
+    pair: "par_snow_a",
+    name: "I'm Snow",
+    description: "The other half of the pair. Stand next to the person wearing shirt A.",
+    price: 23.57,
+    priceBySize: { "2XL": 25.57, "3XL": 27.57 },
+    image: "images/fw/snow_b-0.webp",
+    images: ["images/fw/snow_b-0.webp", "images/fw/snow_b-m1.webp", "images/fw/snow_b-m2.webp"],
+    variants: {
+      White: { S: "9efbded4-b8de-41af-a57e-f0e2ad775a3e", M: "939db39c-dbe9-48f9-ac50-d261cb372fac", L: "bb233868-f6e8-4c8a-bab9-ebf83d55d74a", XL: "a6eb87d0-496a-4eda-b58e-28922fcb2e6a", "2XL": "4e9dad17-3636-41f9-8a1c-4123bff74ac8", "3XL": "803a8582-b763-4700-a4cb-616ee6828b40" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
     id: "par_dessert_a",
     pair: "par_dessert_b",
     name: "I Only Eat Dessert",
@@ -551,7 +642,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = PRODUCTS
 // From 24 December the three pairs in the garden party picture come first: it took off on TikTok,
 // where links cannot be clicked, so people write the address by hand and land on the front page.
 // From 26 December the dessert pair is first: the dessert picture gave the first visits from TikTok.
-const PAIR_ORDER = ['dessert', 'cake', 'tap', 'screw', 'blow', 'dishes', 'taco', 'sol', 'goals', 'nailed', 'eat', 'summer', 'dessertmust', 'dessertroom'];
+const PAIR_ORDER = ['dessert', 'cake', 'legday', 'favorite', 'tap', 'screw', 'blow', 'snow', 'dishes', 'taco', 'sol', 'goals', 'nailed', 'eat', 'summer', 'dessertmust', 'dessertroom'];
 
 // Two single shirts that open the front page for a while, in place of a pair.
 // Only for visitors in the given country, and only until the given date.

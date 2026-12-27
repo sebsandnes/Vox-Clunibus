@@ -142,12 +142,32 @@ function renderCart() {
     linesEl.innerHTML = `
       <div><span>${tr('Shirts')}${taxIncluded() ? ', ' + tr('incl. VAT') : ''}</span><span>${fmt(subtotal)}</span></div>
       <div><span>${tr('Shipping')}</span><span>${ship || tr('Shown at checkout')}</span></div>
-      ${free ? '' : (pairOffer() || `<div><span></span><span>${tr('Add a second shirt and shipping is free')}</span></div>`)}
+      ${free ? '' : (pairOffer() || `<div><span></span><span id="cartOneMore">${tr('Add a second shirt and shipping is free')}</span></div>`)}
       ${taxIncluded() ? '' : `<div><span>${tr('Tax')}</span><span>${tr('Added at checkout')}</span></div>`}`;
   }
+  const oneMore = costOfOneMore(subtotal, cart[0].price);
+  const hint = document.getElementById('cartOneMore');
+  if (hint && oneMore) hint.textContent = tr('Add a second shirt for about {x}, and shipping is free', { x: fmtLocal(oneMore) });
   const shipUsd = free ? 0 : (PRICING.shippingUsd || 0);
   // The total is the sum of the two amounts shown above it.
   totalEl.textContent = (free || PRICING.shippingUsd != null ? '' : tr('from') + ' ') + fmtLocal(shown(subtotal) + (shipUsd ? shown(shipUsd) : 0));
+  checkoutNote(free, totalEl.textContent);
+}
+
+// The checkout at Fourthwall is in English only, and shows the price without VAT until the address is
+// written. Without a word about it here, the last step looks like a hidden fee. Seen for Norway on
+// 27 December 2026 (477.80 first, then 597). Other countries are not checked, so they get no such line.
+function checkoutNote(free, total) {
+  const row = document.querySelector('.cart-total');
+  if (!row) return;
+  let note = document.getElementById('checkoutNote');
+  if (!note) { note = document.createElement('p'); note.id = 'checkoutNote'; note.className = 'checkout-note'; row.after(note); }
+  const known = PRICING.country === 'NO' && taxIncluded() && (free || PRICING.shippingUsd != null);
+  note.hidden = !known;
+  if (!known) return;
+  note.textContent = tr(free
+    ? 'The checkout is in English and first shows the price without VAT. With Norwegian VAT it comes to {x}, and nothing extra on delivery.'
+    : 'The checkout is in English and first shows the price without VAT and shipping. With both it comes to about {x}, and nothing extra on delivery.', { x: total });
 }
 
 // What each line in the bag shows. Rounded one by one, three or more lines can add up
@@ -170,9 +190,10 @@ function pairOffer() {
     const p = PRODUCTS.find(x => x.id === item.id);
     const other = p && p.pair && PRODUCTS.find(x => x.id === p.pair && !x.hidden);
     if (other && !cart.some(i => i.id === other.id)) {
+      const extra = costOfOneMore(getCartTotal(), other.price);
       return `<a class="cart-pair" href="product.html?id=${other.id}">
         <img src="${other.image}" alt="">
-        <span><strong>${tr('Complete the pair')}</strong>${tr('Add {name} and shipping is free', { name: other.name })}</span>
+        <span><strong>${tr('Complete the pair')}</strong>${extra ? tr('Add {name} for about {x}, and shipping is free', { name: other.name, x: fmtLocal(extra) }) : tr('Add {name} and shipping is free', { name: other.name })}</span>
       </a>`;
     }
   }

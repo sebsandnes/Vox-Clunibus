@@ -63,6 +63,14 @@ function shippingText(subtotalUsd) {
   return tr('about') + ' ' + fmt(PRICING.shippingUsd);
 }
 
+// What one more shirt adds to the bill when it makes the shipping free: the shirt, minus the shipping that
+// goes away. null when shipping is not known for the country, or when the bag still pays for it.
+function costOfOneMore(bagUsd, shirtUsd) {
+  if (PRICING.shippingUsd == null || bagUsd >= FREE_SHIPPING_FROM_USD || bagUsd + shirtUsd < FREE_SHIPPING_FROM_USD) return null;
+  const extra = shown(bagUsd + shirtUsd) - shown(bagUsd) - shown(PRICING.shippingUsd);
+  return extra > 0 ? extra : null;
+}
+
 // Runs fn once the price setup is known. Waits at most 1.2 seconds on a first
 // visit, so the page never hangs if the lookup is slow.
 const pricingReady = new Promise(resolve => {

@@ -32,6 +32,11 @@ const NB = {
   '14 days to change your mind': '14 dagers angrerett', 'See returns': 'Se retur',
   'Free shipping on two': 'Gratis frakt ved to', 'The price you see is checked again at checkout before you pay.': 'Prisen du ser, kontrolleres på nytt i kassen før du betaler.',
   'A real person answers': 'Et ekte menneske svarer',
+  'So shirt number two costs': 'Skjorte nummer to blir', 'One shirt with shipping': 'Én skjorte med frakt', 'Two shirts with shipping': 'To skjorter med frakt',
+  'Add a second shirt for about {x}, and shipping is free': 'Legg til en skjorte til for rundt {x}, så er frakten gratis',
+  'Add {name} for about {x}, and shipping is free': 'Legg til {name} for rundt {x}, så er frakten gratis',
+  'The checkout is in English and first shows the price without VAT. With Norwegian VAT it comes to {x}, and nothing extra on delivery.': 'Kassen er på engelsk og viser først prisen uten moms. Med norsk moms blir det {x}, og ingenting ekstra ved levering.',
+  'The checkout is in English and first shows the price without VAT and shipping. With both it comes to about {x}, and nothing extra on delivery.': 'Kassen er på engelsk og viser først prisen uten moms og frakt. Med begge blir det rundt {x}, og ingenting ekstra ved levering.',
   // prices
   'incl. VAT': 'inkl. mva', 'plus tax at checkout': 'pluss avgifter i kassen', 'Free': 'Gratis', 'about': 'ca.',
   'Shipping {x} for one shirt. Free on two.': 'Frakt {x} for én skjorte. Gratis ved to.',

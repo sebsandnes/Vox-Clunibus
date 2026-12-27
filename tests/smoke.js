@@ -574,6 +574,12 @@ async function run() {
       await page.reload({ waitUntil: 'load' });
       if (!/telles med/.test(await page.locator('h1').innerText())) fail('meg.html', 'does not say that the device is counted');
 
+      // Which shirt is opened is counted once, also when the link points at the second shirt of a pair.
+      await page.goto(base + 'product.html?id=par_tap_b', { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      const opened = await page.evaluate(() => (window.vaq || []).filter(a => a[0] === 'pageview').map(a => a[1].path).join(','));
+      if (opened !== '/skjorte/par_tap_a') fail('visitor count', `opening a shirt counts "${opened}"`);
+
       // Americans get the size table in inches, the rest of the world in centimetres.
       await page.goto(base + 'faq.html', { waitUntil: 'load' });
       await page.waitForTimeout(1500);

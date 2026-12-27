@@ -830,6 +830,8 @@
     whenPricing(() => {
       if (!getProductFromUrl()) { renderGone(); renderMorePairs(); updateBadge(); return; }
       renderProduct();
+      // Which shirt was opened, counted as a page view (the address itself is counted without the id).
+      countStep('/skjorte/' + currentProduct.id);
       renderMorePairs();
       watchSwipes();
       setupSticky();

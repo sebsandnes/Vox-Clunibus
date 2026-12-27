@@ -118,7 +118,17 @@ function renderPairHero() {
   const crew = crewPicture();
   el.classList.toggle('has-crew', !!crew);
   if (crew) {
-    el.innerHTML = `${crew}
+    // The picture is on the page already (index.html). It is kept, so it does not blink, and gets its places to tap.
+    const there = el.querySelector('.crew'), made = document.createElement('template');
+    made.innerHTML = crew;
+    const fresh = made.content;
+    if (there) {
+      there.querySelector('img').alt = fresh.querySelector('img').alt;
+      there.querySelector('.crew-pic').append(...fresh.querySelectorAll('.crew-spot'));
+      there.querySelector('.crew-note').innerHTML = fresh.querySelector('.crew-note').innerHTML;
+    } else el.append(...fresh.children);
+    el.querySelectorAll('.duo-buy').forEach(old => old.remove());
+    el.insertAdjacentHTML('beforeend', `
     <div class="duo-buy">
       <div class="crew-pair">
         <a class="crew-two" href="product.html?id=${a.id}#pair" tabindex="-1" aria-hidden="true"><img src="${close(a)}" alt="" width="800" height="800"><img src="${close(b)}" alt="" width="800" height="800"></a>
@@ -131,7 +141,7 @@ function renderPairHero() {
         <p class="crew-blurb">${tr(a.pairBlurb || '')}</p>
         <p class="duo-trust">${promiseText()} ${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')} ${tr('Each shirt has its own page with the real fit.')}</p>
       </div>
-    </div>`;
+    </div>`);
     el.hidden = false;
     return;
   }
@@ -228,13 +238,14 @@ document.querySelectorAll('#siteNav a').forEach(a => {
   if (a.getAttribute('href') === location.pathname.split('/').pop()) a.setAttribute('aria-current', 'page');
 });
 
-// Do people who land on the front page look at it at all? Two steps are counted, without cookies like the
-// rest: someone touched or scrolled the page, and the page was in view for ten seconds.
+// Do people who land on the front page look at it at all? Three steps are counted, without cookies like the
+// rest: someone touched or scrolled the page, and the page was in view for two and for ten seconds. A visit that
+// is over before two seconds is most likely a tap by mistake in the app it came from.
 (() => {
   if (!document.getElementById('feature') || typeof countStep !== 'function') return;
   let touched = false;
   const touch = () => { if (touched) return; touched = true; countStep('/steg/forside-rullet'); };
   ['scroll', 'touchstart', 'pointerdown'].forEach(e => window.addEventListener(e, touch, { once: true, passive: true }));
   let seen = 0;
-  const clock = setInterval(() => { if (document.visibilityState === 'visible' && ++seen === 10) { clearInterval(clock); countStep('/steg/forside-10-sek'); } }, 1000);
+  const clock = setInterval(() => { if (document.visibilityState !== 'visible') return; seen++; if (seen === 2) countStep('/steg/forside-2-sek'); if (seen === 10) { clearInterval(clock); countStep('/steg/forside-10-sek'); } }, 1000);
 })();

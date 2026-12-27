@@ -580,6 +580,34 @@ async function run() {
       const opened = await page.evaluate(() => (window.vaq || []).filter(a => a[0] === 'pageview').map(a => a[1].path).join(','));
       if (opened !== '/skjorte/par_tap_a') fail('visitor count', `opening a shirt counts "${opened}"`);
 
+      // A front page visit that lasts more than two seconds is counted as one that was looked at.
+      await page.goto(base + 'index.html', { waitUntil: 'load' });
+      await page.waitForTimeout(3300);
+      const stayed = await page.evaluate(() => (window.vaq || []).filter(a => a[0] === 'pageview').map(a => a[1].path).join(','));
+      if (stayed !== '/steg/forside-2-sek') fail('visitor count', `three seconds on the front page counts "${stayed}"`);
+
+      // While the prices are on their way the picture is already there, and nothing jumps when they come.
+      const waiting = await browser.newContext({ viewport: { width: 390, height: 760 } });
+      const wp = await waiting.newPage();
+      await wp.addInitScript(() => { window.jump = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { window.jump += e.value; })).observe({ type: 'layout-shift', buffered: true }); });
+      let answer; const held = new Promise(r => { answer = r; });
+      await wp.route('**/api/prices*', async r => { await held; await r.fulfill({ json: { country: 'NO', currency: 'NOK', rate: 10.137, vat: 0.25, shippingUsd: 10.39, mind14: true } }); });
+      await wp.goto(base + 'index.html', { waitUntil: 'domcontentloaded' });
+      await wp.waitForTimeout(500);
+      const early = await wp.evaluate(() => { const i = document.querySelector('#feature .crew-pic img'), g = document.querySelector('.group-band'); return { top: i ? i.getBoundingClientRect().top : 9999, wide: i ? i.clientWidth : 0, next: g.getBoundingClientRect().top, price: !!document.querySelector('.duo-price') }; });
+      if (early.top > 200 || early.wide < 380 || early.next < 760) fail('front page before the prices', `the picture is not what people see first: ${JSON.stringify(early)}`);
+      if (early.price) fail('front page before the prices', 'shows a price before the prices are known');
+      answer();
+      await wp.waitForSelector('.duo-price');
+      await wp.waitForTimeout(400);
+      const jumped = await wp.evaluate(() => window.jump);
+      if (jumped > 0.1) fail('front page before the prices', `the page jumps when the prices come (${jumped.toFixed(2)})`);
+      if (await wp.locator('#feature .crew-pic img').count() !== 1 || await wp.locator('.crew-spot').count() !== 6) fail('front page', 'the picture or its places to tap are missing or doubled');
+      await wp.goto(base + 'index.html?p=tap', { waitUntil: 'load' });
+      await wp.waitForTimeout(600);
+      if (await wp.locator('.crew-pic').count() || !/I'd tap that/i.test(await wp.locator('#feature').innerText())) fail('front page ?p=tap', 'does not open with the pair that was asked for');
+      await waiting.close();
+
       // Americans get the size table in inches, the rest of the world in centimetres.
       await page.goto(base + 'faq.html', { waitUntil: 'load' });
       await page.waitForTimeout(1500);

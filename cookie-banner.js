@@ -69,6 +69,8 @@
 
   document.head.appendChild(style);
   document.body.appendChild(banner);
+  // It is added after the page was translated, so on a slow phone it stayed in English until every picture had come.
+  if (typeof whenPricing === 'function' && typeof translatePage === 'function') whenPricing(translatePage);
   // The buy button at the bottom of a product page moves up by the height of the notice.
   const root = document.documentElement;
   const lift = () => root.style.setProperty('--notice-h', banner.isConnected ? banner.offsetHeight + 'px' : '0px');

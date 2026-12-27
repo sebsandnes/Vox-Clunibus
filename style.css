@@ -259,6 +259,8 @@ footer { background: var(--white); color: var(--black); border-top: 2px solid va
 .crew-pic { position: relative; overflow: hidden; background: var(--tile); }
 .crew-pic img { display: block; width: 100%; height: auto; }
 .crew-spot { position: absolute; }
+/* Holds the place of the pair and the prices until they are known, so nothing jumps. */
+@media (max-width: 768px) { .duo-wait { min-height: 430px; } }
 .crew-spot span { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 2px solid var(--black); border-radius: 50%; background: var(--yellow, #FFD23F); color: var(--black); font-size: 18px; font-weight: 700; line-height: 20px; text-align: center; }
 .crew-spot:focus-visible { outline: 3px solid var(--black); outline-offset: -3px; box-shadow: inset 0 0 0 6px #fff; }
 .crew-spot:hover span { background: #fff; }

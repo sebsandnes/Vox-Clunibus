@@ -580,6 +580,20 @@ const PRODUCTS = [
     defaultColor: "White", availableColors: ["White"]
   },
   {
+    id: "par_vors",
+    lang: "nb",
+    name: "Best på vors",
+    price: 23.57,
+    priceBySize: { "2XL": 25.57, "3XL": 27.57 },
+    image: "images/fw/vors-0.webp",
+    images: ["images/fw/vors-0.webp", "images/fw/vors-m1.webp", "images/fw/vors-m2.webp"],
+    description: "Norwegian for 'best at the pre-party'. For everyone who peaks before eleven.",
+    variants: {
+      White: { S: "a29b5603-c585-4bff-8fd8-7b8c6001bc3a", M: "7b5b28cf-1d66-4a1e-9668-f85ef5a19671", L: "1f87f6e7-8459-43f4-96c1-25dd275b2fa0", XL: "c165e449-c82a-4d6a-8a6b-8e20bfe46b5c", "2XL": "55b483f3-f7c8-45f6-83b6-64f54e5bdc4e", "3XL": "c49862e8-7bd8-4a64-addb-4b72b812285d" }
+    },
+    defaultColor: "White", availableColors: ["White"]
+  },
+  {
     id: "par_bedok_a",
     lang: "nb",
     name: "Jeg strøk i Bedøk",

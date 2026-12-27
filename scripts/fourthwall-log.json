@@ -1,22 +1,27 @@
 {
-  "ranAt": "2026-12-26T14:59:59.503Z",
+  "ranAt": "2026-12-27T09:37:50.360Z",
   "steps": [
     {
       "step": "templates",
-      "total": 692,
+      "total": 691,
       "matches": [
-        {
-          "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
-          "base": 9.5
-        },
         {
           "id": "pro_e4677535402b4eeb81",
           "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
           "base": 9.5
+        },
+        {
+          "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
+          "base": 9.5
         }
       ],
       "gildanTees": [
+        {
+          "id": "pro_e4677535402b4eeb81",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
+          "base": 9.5
+        },
         {
           "id": "pro_92081b33cf7042aebd",
           "label": "Gildan Unisex Softstyle T-Shirt | Gildan | EMBROIDERY",
@@ -25,11 +30,6 @@
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
           "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
-          "base": 9.5
-        },
-        {
-          "id": "pro_e4677535402b4eeb81",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
           "base": 9.5
         },
         {
@@ -235,21 +235,55 @@
       "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "cake_a",
-      "productId": "4c908417-fe34-4e66-af44-81ea200e47e1",
+      "reason": "already created"
+    },
+    {
+      "step": "skip",
+      "key": "cake_b",
+      "reason": "already created"
+    },
+    {
+      "step": "created",
+      "key": "favorite_a",
+      "productId": "2f3259ae-0b4a-48c2-863c-1f5e1b5062fa",
       "placement": "FULL_REGION"
     },
     {
       "step": "created",
-      "key": "cake_b",
-      "productId": "4c57d22d-7643-41f4-832f-d5acf6579aef",
+      "key": "favorite_b",
+      "productId": "e93b83d2-f056-4582-895d-3da1ec55be90",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "legday_a",
+      "productId": "1b77007f-aaee-4906-aaaf-71c77d301c27",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "legday_b",
+      "productId": "08ceb71c-2de0-4cbf-a4ee-afb4a636dd9b",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "snow_a",
+      "productId": "5534a53b-d334-4560-b189-b0f41d3272f5",
+      "placement": "FULL_REGION"
+    },
+    {
+      "step": "created",
+      "key": "snow_b",
+      "productId": "ce334d13-4e2f-43ac-a91d-6c406ee283dd",
       "placement": "FULL_REGION"
     },
     {
       "step": "count",
-      "atFourthwall": 78,
-      "knownHere": 36,
+      "atFourthwall": 84,
+      "knownHere": 42,
       "unknown": [
         {
           "id": "2c36e125-0499-47ae-8ed9-24bc8b545264",
@@ -355,13 +389,37 @@
     },
     {
       "step": "photos",
-      "key": "cake_a",
+      "key": "favorite_a",
       "ok": true,
       "available": 14
     },
     {
       "step": "photos",
-      "key": "cake_b",
+      "key": "favorite_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "legday_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "legday_b",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "snow_a",
+      "ok": true,
+      "available": 14
+    },
+    {
+      "step": "photos",
+      "key": "snow_b",
       "ok": true,
       "available": 14
     }

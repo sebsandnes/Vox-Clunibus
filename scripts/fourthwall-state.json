@@ -1336,5 +1336,241 @@
       4,
       5
     ]
+  },
+  "favorite_a": {
+    "design": "designs/favorite_a.png",
+    "productId": "2f3259ae-0b4a-48c2-863c-1f5e1b5062fa",
+    "name": "I Can't Pick a Favorite (A)",
+    "price": 23.57,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/3d86b7ca-632a-4150-97d5-98949efadd05.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/03f48f69-3116-45bf-a34e-f391c73883e3.webp"
+    ],
+    "variants": {
+      "S": "be017143-cedb-4387-990a-75555f6ba879",
+      "M": "fef5c7ad-683f-4abf-bd59-3c6e7c8294ec",
+      "L": "81b7a8a5-3094-4325-9f9e-3e21dc9316ff",
+      "XL": "54f99453-1469-4498-9f34-1e91021ee58b",
+      "2XL": "4b96a368-37fc-4530-b43b-5016442d10fd",
+      "3XL": "f6e6ca73-ccbc-4e6d-8892-9a2e869e252f",
+      "4XL": "da4209b5-827a-494b-8685-0a4d256b6686",
+      "5XL": "9ae9a419-4da9-44c8-9772-d9bfa3917d94"
+    },
+    "prices": {
+      "S": 23.57,
+      "M": 23.57,
+      "L": 23.57,
+      "XL": 23.57,
+      "2XL": 25.57,
+      "3XL": 27.57,
+      "4XL": 29.57,
+      "5XL": 31.57
+    },
+    "slug": "i-cant-pick-a-favorite-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "favorite_b": {
+    "design": "designs/favorite_b.png",
+    "productId": "e93b83d2-f056-4582-895d-3da1ec55be90",
+    "name": "Left Right (B)",
+    "price": 23.57,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/4b1025e2-f4d0-4655-8361-b9330b985ff3.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/8f7bfcd2-1608-4af0-8e37-7c941e33c73b.webp"
+    ],
+    "variants": {
+      "S": "ed2a0df0-a436-4748-b937-ba3c63fc9c01",
+      "M": "2a78832e-c012-4804-b28a-81dddd2f278e",
+      "L": "67870e0b-6a17-414d-806f-1545ef609133",
+      "XL": "b6aee982-5d56-4fee-b3d6-3715e9ed0414",
+      "2XL": "5ee979f8-86f4-4e32-8a07-4904c656ed83",
+      "3XL": "7a55fc41-5039-4bdd-9ea0-f13559a0c6b3",
+      "4XL": "0d31705f-638c-44b9-9eab-d93ae844b725",
+      "5XL": "6513d7b3-fb3e-49bf-83d5-2d0d6d6bc78f"
+    },
+    "prices": {
+      "S": 23.57,
+      "M": 23.57,
+      "L": 23.57,
+      "XL": 23.57,
+      "2XL": 25.57,
+      "3XL": 27.57,
+      "4XL": 29.57,
+      "5XL": 31.57
+    },
+    "slug": "left-right-b",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "legday_a": {
+    "design": "designs/legday_a.png",
+    "productId": "1b77007f-aaee-4906-aaaf-71c77d301c27",
+    "name": "I Never Skip Leg Day (A)",
+    "price": 23.57,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/538b9d3f-0547-4aa6-8c35-936bfe1f8145.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/ee8a4e6e-eeb0-408b-858d-6bc7fe9fac79.webp"
+    ],
+    "variants": {
+      "S": "275cc288-84d5-4dc9-956e-df3dd8864d6a",
+      "M": "beca4b06-b3dc-45c7-b28b-1738dbcf5df8",
+      "L": "3e209790-7d17-4cb1-98a8-a15db61398d1",
+      "XL": "e9f3663d-f53e-4dd1-84b1-602ebcafdb2d",
+      "2XL": "84e2e1e5-ace3-441a-bb59-9fe515a3d473",
+      "3XL": "5fcd2dec-a958-4b75-818e-b954c5dcd9be",
+      "4XL": "98a42026-566b-4721-8dc2-ec1094a233c7",
+      "5XL": "d25cf66a-3804-4747-8f29-e0b1ac4b94ec"
+    },
+    "prices": {
+      "S": 23.57,
+      "M": 23.57,
+      "L": 23.57,
+      "XL": 23.57,
+      "2XL": 25.57,
+      "3XL": 27.57,
+      "4XL": 29.57,
+      "5XL": 31.57
+    },
+    "slug": "i-never-skip-leg-day-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "legday_b": {
+    "design": "designs/legday_b.png",
+    "productId": "08ceb71c-2de0-4cbf-a4ee-afb4a636dd9b",
+    "name": "Leg Day (B, printed on the back)",
+    "price": 23.57,
+    "placement": "FULL_REGION",
+    "region": "back",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/8c3c52e4-5175-4c82-bdb2-ef2eeff00af2.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/5712c0c5-9aad-428c-853d-036e32e54b67.webp"
+    ],
+    "variants": {
+      "S": "c8a1185a-8b74-4b6e-b62f-c3d88a4ed4c8",
+      "M": "c04ba603-d9f1-4be9-a136-e6a2a86c9af1",
+      "L": "130ee732-1530-4b09-88c5-f0be5d1e9df9",
+      "XL": "f0e13343-af47-4c8f-9255-21546cebca92",
+      "2XL": "6ebcf57a-d49d-4e53-ad53-a6841e9a1e85",
+      "3XL": "95ec97de-5203-49a3-9a9b-21d8a83b4ad0",
+      "4XL": "774f45c8-c848-4d61-a26c-d3258062af21",
+      "5XL": "6f54a6d0-d285-4d63-aa22-d2b5584ab6c7"
+    },
+    "prices": {
+      "S": 23.57,
+      "M": 23.57,
+      "L": 23.57,
+      "XL": 23.57,
+      "2XL": 25.57,
+      "3XL": 27.57,
+      "4XL": 29.57,
+      "5XL": 31.57
+    },
+    "slug": "leg-day-b-printed-on-the-back",
+    "photos": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "snow_a": {
+    "design": "designs/snow_a.png",
+    "productId": "5534a53b-d334-4560-b189-b0f41d3272f5",
+    "name": "I Plow Snow (A)",
+    "price": 23.57,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/28b802b2-7f84-42a4-b5a4-259979bf7dd5.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/087eaf89-c0e4-41f1-8859-85e861bae59f.webp"
+    ],
+    "variants": {
+      "S": "73c316ec-ba81-41cd-94b2-ec951118000d",
+      "M": "9214799d-d44f-4559-bc38-d76ed1aed85a",
+      "L": "15d47113-6104-45b7-8a15-5f93f7116a67",
+      "XL": "4f6ae212-b888-4a41-94a9-996566f872de",
+      "2XL": "e4588822-165a-4331-b39f-350e917eb7bf",
+      "3XL": "1d3d355b-7177-4768-8550-df03ac5abcc1",
+      "4XL": "e111ecda-eb6c-46db-86b2-d0fa6c828a0d",
+      "5XL": "74606243-a0b1-432d-9582-fe77ff25f2e8"
+    },
+    "prices": {
+      "S": 23.57,
+      "M": 23.57,
+      "L": 23.57,
+      "XL": 23.57,
+      "2XL": 25.57,
+      "3XL": 27.57,
+      "4XL": 29.57,
+      "5XL": 31.57
+    },
+    "slug": "i-plow-snow-a",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "snow_b": {
+    "design": "designs/snow_b.png",
+    "productId": "ce334d13-4e2f-43ac-a91d-6c406ee283dd",
+    "name": "I'm Snow (B)",
+    "price": 23.57,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/bd7add85-f0d6-4e63-8942-1a84d23871ab.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/fa06ff20-ae2c-4956-a182-bf260be8bb2c.webp"
+    ],
+    "variants": {
+      "S": "9efbded4-b8de-41af-a57e-f0e2ad775a3e",
+      "M": "939db39c-dbe9-48f9-ac50-d261cb372fac",
+      "L": "bb233868-f6e8-4c8a-bab9-ebf83d55d74a",
+      "XL": "a6eb87d0-496a-4eda-b58e-28922fcb2e6a",
+      "2XL": "4e9dad17-3636-41f9-8a1c-4123bff74ac8",
+      "3XL": "803a8582-b763-4700-a4cb-616ee6828b40",
+      "4XL": "ee3e083c-7648-477f-acaf-9370fb35aa60",
+      "5XL": "aa9ec5b2-28e8-4eaf-b09c-b6978e161e0d"
+    },
+    "prices": {
+      "S": 23.57,
+      "M": 23.57,
+      "L": 23.57,
+      "XL": 23.57,
+      "2XL": 25.57,
+      "3XL": 27.57,
+      "4XL": 29.57,
+      "5XL": 31.57
+    },
+    "slug": "im-snow-b",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
   }
 }

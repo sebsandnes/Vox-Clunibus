@@ -100,6 +100,16 @@ function crewPicture() {
       <p class="crew-note"><strong>${tr('Tap a shirt.')}</strong> ${tr('The picture is made with AI.')}</p>
     </div>`;
 }
+// One shirt pays for shipping, two do not. So the second shirt costs much less than the first.
+function secondDeal(a, b) {
+  const extra = costOfOneMore(a.price, b.price);
+  if (!extra) return '';
+  return `<div class="second-deal">
+          <div><span>${tr('One shirt with shipping')}</span><span>${tr('about')} ${fmtLocal(shown(a.price) + shown(PRICING.shippingUsd))}</span></div>
+          <div><span>${tr('Two shirts with shipping')}</span><span>${money(a.price + b.price)}</span></div>
+          <div class="deal-sum"><span>${tr('So shirt number two costs')}</span><span>${tr('about')} ${fmtLocal(extra)}</span></div>
+        </div>`;
+}
 function renderPairHero() {
   const el = document.getElementById('feature');
   heroIsPair = true;
@@ -117,6 +127,7 @@ function renderPairHero() {
       </div>
       <div class="duo-cta">
         <a class="btn-red" href="product.html?id=${a.id}#pair">${tr('Get the pair')}</a>
+        ${secondDeal(a, b)}
         <p class="crew-blurb">${tr(a.pairBlurb || '')}</p>
         <p class="duo-trust">${promiseText()} ${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')} ${tr('Each shirt has its own page with the real fit.')}</p>
       </div>

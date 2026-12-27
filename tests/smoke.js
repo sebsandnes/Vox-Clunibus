@@ -146,6 +146,9 @@ async function run() {
     await page.goto(base + 'index.html', { waitUntil: 'load' });
     await page.waitForTimeout(2500);
     const hero = await page.locator('.duo-price').innerText().catch(() => '');
+    // Under the button: one shirt with shipping, two with shipping, and what the second one adds.
+    const deal = await page.evaluate(() => ({ num: [...document.querySelectorAll('.second-deal div span:last-child')].map(e => Number((e.textContent.match(/\d+(\.\d+)?/) || [])[0])), known: PRICING.shippingUsd != null }));
+    if (deal.known ? deal.num.length !== 3 || Math.abs(deal.num[1] - deal.num[0] - deal.num[2]) > 0.011 : deal.num.length) fail(`${code} front page`, `the cost of the second shirt: ${JSON.stringify(deal)}`);
     // The page opens with a picture of people. Every shirt in it leads to a shirt that is for sale, and
     // the page says that the picture is made with AI.
     const crew = await page.evaluate(() => ({ loaded: (document.querySelector('.crew-pic img') || {}).naturalWidth || 0, note: (document.querySelector('.crew-note') || {}).innerText || '',
@@ -417,6 +420,9 @@ async function run() {
     if (!total.includes(expected)) fail(`${code} bag`, `total "${total}" but expected ${expected}`);
     const lines = await page.locator('#cartLines').innerText();
     if (!/(Free|Gratis)/.test(lines)) fail(`${code} bag`, 'a pair should have free shipping');
+    // The checkout shows the price without VAT first. The bag says so to Norwegians, with the total they will pay.
+    const noted = await page.evaluate(() => { const n = document.getElementById('checkoutNote'); return n && !n.hidden ? n.textContent : ''; });
+    if (code === 'NO' ? !/engelsk/.test(noted) || !noted.includes(total) : noted) fail(`${code} bag`, `the line about the checkout says "${noted}" and the total is ${total}`);
     let target = '';
     await page.route('**/cart/checkout**', route => { target = route.request().url(); route.abort(); });
     await page.locator('.btn-checkout').click();

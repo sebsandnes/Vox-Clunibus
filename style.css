@@ -285,3 +285,12 @@ footer { background: var(--white); color: var(--black); border-top: 2px solid va
   .has-crew .crew-pair { gap: 2px 12px; }
   .has-crew .duo-price strong { font-size: 26px; margin-right: 6px; }
 }
+
+/* What the second shirt costs, under the button on the front page */
+.second-deal { margin-top: 18px; border: 2px solid var(--black); font-size: 15px; max-width: 460px; }
+.second-deal div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #bbb; }
+.second-deal div span:last-child { font-weight: 700; white-space: nowrap; }
+.second-deal .deal-sum { background: var(--yellow); color: var(--black); font-size: 16px; font-weight: 700; border-bottom: 0; }
+/* What the checkout will show, said before the customer gets there */
+.checkout-note { font-size: 13.5px; line-height: 1.45; color: #333; margin: 2px 0 14px; }
+.checkout-note[hidden] { display: none; }

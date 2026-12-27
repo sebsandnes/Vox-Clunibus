@@ -333,15 +333,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_aFuN8XE0Q4WKIhqY1-KbxA",
-  "name": "AS Colour Unisex Premium Relaxed Hoodie",
-  "brand": "AS Colour",
-  "category": "Apparel/Hoodies",
-  "method": "DTFX",
-  "base": 38.46,
-  "currency": "USD"
- },
- {
   "id": "pro_PpTzovAMQWC_bvGw0IHh4w",
   "name": "AS Colour French Terry Hoodie",
   "brand": "AS Colour",
@@ -1917,6 +1908,15 @@
   "currency": "USD"
  },
  {
+  "id": "pro_YT1A19SGSt2ODfVZBqjKlA",
+  "name": "Comfort Colors Rope Cap",
+  "brand": "Comfort Colors",
+  "category": "Accessories/Hats",
+  "method": "EMBROIDERY",
+  "base": 15.99,
+  "currency": "USD"
+ },
+ {
   "id": "pro_Q_e2P21nSZuZ8saaEcy6Hg",
   "name": "Under Armour® Athletic T-Shirt",
   "brand": "Under Armour",
@@ -1941,15 +1941,6 @@
   "category": "Apparel/T-Shirts",
   "method": "EMBROIDERY",
   "base": 17.58,
-  "currency": "USD"
- },
- {
-  "id": "pro_YT1A19SGSt2ODfVZBqjKlA",
-  "name": "Comfort Colors Rope Cap",
-  "brand": "Comfort Colors",
-  "category": "Accessories/Hats",
-  "method": "EMBROIDERY",
-  "base": 15.99,
   "currency": "USD"
  },
  {
@@ -2898,24 +2889,6 @@
   "currency": "USD"
  },
  {
-  "id": "pro_8wqYK-NTSH2lZQQ1PuDODQ",
-  "name": "AS Colour Box Minus Hood",
-  "brand": "AS Colour",
-  "category": "Apparel/Hoodies",
-  "method": "DTFX",
-  "base": 39.95,
-  "currency": "USD"
- },
- {
-  "id": "pro_6-zjqRfMQF-5wR-9AVz2NQ",
-  "name": "Comfort Colors Unisex Garment-Dyed Pocket T-Shirt",
-  "brand": "Comfort Colors",
-  "category": "Apparel/T-Shirts",
-  "method": "EMBROIDERY",
-  "base": 22.37,
-  "currency": "USD"
- },
- {
   "id": "pro_56eb094e138c4d9686",
   "name": "All-Over Print Unisex Athletic Shorts",
   "brand": "Sublicolor",
@@ -3795,24 +3768,6 @@
   "category": "Accessories/Bags",
   "method": "DTG",
   "base": 18.31,
-  "currency": "USD"
- },
- {
-  "id": "pro_sbzBleHhQiCrCg2lhMvt-Q",
-  "name": "Bella+Canvas Youth Short Sleeve T-Shirt",
-  "brand": "Bella+Canvas",
-  "category": "Apparel/Kids Clothing",
-  "method": "EMBROIDERY",
-  "base": 15.07,
-  "currency": "USD"
- },
- {
-  "id": "pro_2HOe2JR0R0STSEs600GLXQ",
-  "name": "Bella+Canvas Women's Relaxed V-Neck T-Shirt",
-  "brand": "Bella+Canvas",
-  "category": "Apparel/T-Shirts",
-  "method": "DTFX",
-  "base": 15.4,
   "currency": "USD"
  },
  {
@@ -5604,15 +5559,6 @@
   "category": "Accessories/Phone Accessories",
   "method": "SUBLIMATION",
   "base": 15.3,
-  "currency": "USD"
- },
- {
-  "id": "pro_606c3460ee07410a83",
-  "name": "Cotton Heritage Men's Premium Tank Top",
-  "brand": "Cotton Heritage",
-  "category": "Apparel/Tank Tops",
-  "method": "DTG",
-  "base": 16.16,
   "currency": "USD"
  },
  {

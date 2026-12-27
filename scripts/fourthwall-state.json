@@ -1572,5 +1572,44 @@
       3,
       4
     ]
+  },
+  "vors": {
+    "design": "designs/vors.png",
+    "productId": "853bb5ea-1182-4295-9f5c-0b8f6720e0c4",
+    "name": "Best på vors",
+    "price": 23.57,
+    "placement": "FULL_REGION",
+    "region": "front",
+    "preview": [
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/5f100eb7-fd8b-49c3-b0e1-545e8124ee69.webp",
+      "https://cdn.fourthwall.com/customizations/sh_c76a5f6a-67e8-428c-a53c-fd6d5696883b/174056bc-7144-4279-a91c-cd284c5ada31.webp"
+    ],
+    "variants": {
+      "S": "a29b5603-c585-4bff-8fd8-7b8c6001bc3a",
+      "M": "7b5b28cf-1d66-4a1e-9668-f85ef5a19671",
+      "L": "1f87f6e7-8459-43f4-96c1-25dd275b2fa0",
+      "XL": "c165e449-c82a-4d6a-8a6b-8e20bfe46b5c",
+      "2XL": "55b483f3-f7c8-45f6-83b6-64f54e5bdc4e",
+      "3XL": "c49862e8-7bd8-4a64-addb-4b72b812285d",
+      "4XL": "e3520682-9969-4a07-9076-ddbbf92c0134",
+      "5XL": "6a9d1719-817e-47fd-8408-715b4bda7b68"
+    },
+    "prices": {
+      "S": 23.57,
+      "M": 23.57,
+      "L": 23.57,
+      "XL": 23.57,
+      "2XL": 25.57,
+      "3XL": 27.57,
+      "4XL": 29.57,
+      "5XL": 31.57
+    },
+    "slug": "best-paa-vors",
+    "photos": [
+      0,
+      1,
+      3,
+      4
+    ]
   }
 }

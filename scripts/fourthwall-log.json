@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-27T09:37:50.360Z",
+  "ranAt": "2026-12-27T09:58:33.984Z",
   "steps": [
     {
       "step": "templates",
-      "total": 691,
+      "total": 685,
       "matches": [
         {
           "id": "pro_e4677535402b4eeb81",
@@ -245,45 +245,45 @@
       "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "favorite_a",
-      "productId": "2f3259ae-0b4a-48c2-863c-1f5e1b5062fa",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "favorite_b",
-      "productId": "e93b83d2-f056-4582-895d-3da1ec55be90",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "legday_a",
-      "productId": "1b77007f-aaee-4906-aaaf-71c77d301c27",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "legday_b",
-      "productId": "08ceb71c-2de0-4cbf-a4ee-afb4a636dd9b",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "snow_a",
-      "productId": "5534a53b-d334-4560-b189-b0f41d3272f5",
-      "placement": "FULL_REGION"
+      "reason": "already created"
+    },
+    {
+      "step": "skip",
+      "key": "snow_b",
+      "reason": "already created"
     },
     {
       "step": "created",
-      "key": "snow_b",
-      "productId": "ce334d13-4e2f-43ac-a91d-6c406ee283dd",
+      "key": "vors",
+      "productId": "853bb5ea-1182-4295-9f5c-0b8f6720e0c4",
       "placement": "FULL_REGION"
     },
     {
       "step": "count",
-      "atFourthwall": 84,
-      "knownHere": 42,
+      "atFourthwall": 85,
+      "knownHere": 43,
       "unknown": [
         {
           "id": "2c36e125-0499-47ae-8ed9-24bc8b545264",
@@ -389,37 +389,7 @@
     },
     {
       "step": "photos",
-      "key": "favorite_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "favorite_b",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "legday_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "legday_b",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "snow_a",
-      "ok": true,
-      "available": 14
-    },
-    {
-      "step": "photos",
-      "key": "snow_b",
+      "key": "vors",
       "ok": true,
       "available": 14
     }

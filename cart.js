@@ -1,5 +1,7 @@
 // Checkout, payment, shipping and VAT are handled by Fourthwall.
-const FW_CHECKOUT = 'https://vox-clunibus-shop.fourthwall.com';
+// shop.voxclunibus.com is the same Fourthwall shop on our own address (connected 27 December 2026).
+// If it ever stops working, https://vox-clunibus-shop.fourthwall.com still leads to the same checkout.
+const FW_CHECKOUT = 'https://shop.voxclunibus.com';
 
 let cart = [];
 if (typeof selectedSize === 'undefined') var selectedSize = null;

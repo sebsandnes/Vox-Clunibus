@@ -67,8 +67,16 @@ def make_arrow_design(p):
     d.polygon([(cx - half, y), (cx + half, y), (cx + half, tip - head), (cx + wing, tip - head), (cx, tip), (cx - wing, tip - head), (cx - half, tip - head)], fill=RED)
     im.save(os.path.join(ROOT, p['design']), optimize=False)
 
+def make_spread_design(p):
+    """To ord paa samme linje, ett over hver side av brystet ("spread": true). Proevd paa modellbildet 27. desember 2026."""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = font_for_cap(CAP2); y = 1480 - f.getbbox('H')[1]
+    for word, cx in zip(p['text'].upper().split('|'), (W / 2 - 960, W / 2 + 960)):
+        d.text((cx - d.textlength(word, font=f) / 2, y), word, font=f, fill=RED)
+    im.save(os.path.join(ROOT, p['design']), optimize=False)
+
 def make_design(p):
     if p.get('arrow'): return make_arrow_design(p)
+    if p.get('spread'): return make_spread_design(p)
     lines = [l.strip().upper() for l in p['text'].split('|')]
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     # Ikke noe merkenavn paa brystet. Sebastian 18. desember 2026: det skal ikke ta fokus fra teksten.

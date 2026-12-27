@@ -427,6 +427,95 @@
         4,
         5
       ]
+    },
+    {
+      "key": "favorite_a",
+      "name": "I Can't Pick a Favorite (A)",
+      "design": "designs/favorite_a.png",
+      "price": 23.57,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I CAN'T PICK|A FAVORITE",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "favorite_b",
+      "name": "Left Right (B)",
+      "design": "designs/favorite_b.png",
+      "price": 23.57,
+      "description": "The other half of the pair with shirt A.",
+      "text": "LEFT|RIGHT",
+      "spread": true,
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "legday_a",
+      "name": "I Never Skip Leg Day (A)",
+      "design": "designs/legday_a.png",
+      "price": 23.57,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I NEVER|SKIP LEG DAY",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "legday_b",
+      "name": "Leg Day (B, printed on the back)",
+      "design": "designs/legday_b.png",
+      "price": 23.57,
+      "description": "The other half of the pair with shirt A. The print is on the back, and the front is plain.",
+      "text": "LEG DAY",
+      "arrow": true,
+      "region": "back",
+      "photos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "key": "snow_a",
+      "name": "I Plow Snow (A)",
+      "design": "designs/snow_a.png",
+      "price": 23.57,
+      "description": "One half of a matching pair with shirt B.",
+      "text": "I PLOW|SNOW",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "snow_b",
+      "name": "I'm Snow (B)",
+      "design": "designs/snow_b.png",
+      "price": 23.57,
+      "description": "The other half of the pair with shirt A.",
+      "text": "I'M SNOW",
+      "photos": [
+        0,
+        1,
+        3,
+        4
+      ]
     }
   ],
   "placement": "FULL_REGION",

@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-27T09:58:33.984Z",
+  "ranAt": "2026-12-28T07:58:04.608Z",
   "steps": [
     {
       "step": "templates",
-      "total": 685,
+      "total": 692,
       "matches": [
         {
           "id": "pro_e4677535402b4eeb81",
@@ -18,14 +18,14 @@
       ],
       "gildanTees": [
         {
-          "id": "pro_e4677535402b4eeb81",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
-          "base": 9.5
-        },
-        {
           "id": "pro_92081b33cf7042aebd",
           "label": "Gildan Unisex Softstyle T-Shirt | Gildan | EMBROIDERY",
           "base": 12.48
+        },
+        {
+          "id": "pro_e4677535402b4eeb81",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
+          "base": 9.5
         },
         {
           "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
@@ -275,10 +275,9 @@
       "reason": "already created"
     },
     {
-      "step": "created",
+      "step": "skip",
       "key": "vors",
-      "productId": "853bb5ea-1182-4295-9f5c-0b8f6720e0c4",
-      "placement": "FULL_REGION"
+      "reason": "already created"
     },
     {
       "step": "count",
@@ -386,12 +385,6 @@
           "state": "SOLD_OUT"
         }
       ]
-    },
-    {
-      "step": "photos",
-      "key": "vors",
-      "ok": true,
-      "available": 14
     }
   ]
 }

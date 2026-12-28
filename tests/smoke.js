@@ -360,7 +360,7 @@ async function run() {
         const before = [JSON.stringify(cart), JSON.stringify(PRICING)];
         const usual = PRODUCTS.filter(p => !p.hidden);
         const read = rate => { Object.assign(PRICING, { country: 'NO', currency: 'NOK', rate, vat: 0.25, shippingUsd: 10.39 }); return [fmt(PRICE_TAG.usd), fmt(PRICE_TAG.usd * 2)].join(' / '); };
-        const out = { usd: PRICE_TAG.usd, other: usual.filter(p => p.price !== PRICE_TAG.usd).map(p => p.id), now: read(10.1358), dear: read(10.2), cheap: read(9.9) };
+        const out = { usd: PRICE_TAG.usd, other: usual.filter(p => p.price !== PRICE_TAG.usd).map(p => p.id), now: read(10.1358), dear: read(10.3), cheap: read(9.9) };
         read(10.1358);
         const two = usual.filter(p => p.pair).slice(0, 2);
         cart = two.map(p => ({ id: p.id, size: 'M', qty: 1 })); renderCart();
@@ -374,7 +374,7 @@ async function run() {
       if (tag.other.length) fail('NO price tag', `these shirts do not cost ${tag.usd} dollars: ${tag.other.join(', ')}`);
       if (tag.now !== '299 kr / 599 kr') fail('NO price tag', `shows ${tag.now}`);
       if (!/^(299 \+ 300|300 \+ 299) = 599$/.test(tag.bag)) fail('NO price tag', `the bag says ${tag.bag}`);
-      if (tag.dear !== `${real(10.2, 1)} / ${real(10.2, 2)}`) fail('NO price tag', `hides that the checkout charges more: ${tag.dear}`);
+      if (tag.dear !== `${real(10.3, 1)} / ${real(10.3, 2)}`) fail('NO price tag', `hides that the checkout charges more: ${tag.dear}`);
       if (tag.cheap !== `${real(9.9, 1)} / ${real(9.9, 2)}`) fail('NO price tag', `shows ${tag.cheap} when the checkout charges much less`);
       if (tag.sweden !== real(10.1358, 1)) fail('NO price tag', `Sweden is shown ${tag.sweden}`);
     }

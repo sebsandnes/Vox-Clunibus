@@ -6,7 +6,8 @@ const TOKEN = process.env.FW_STOREFRONT_TOKEN || '';
 // One shirt is used to read the rate. The address comes from the sync record.
 // It must be a shirt whose price has not just been changed: Fourthwall keeps the price in each currency
 // for a while, so a new dollar price and an old krone price would give a wrong rate (seen 25 Dec 2026).
-const PROBE = require('../scripts/fourthwall-state.json').bedok_b.slug;
+// better_a is not shown in the shop, so its price can stay as it is when the others change.
+const PROBE = require('../scripts/fourthwall-state.json').better_a.slug;
 
 // vat: the price on the page includes it, and Fourthwall adds the same share at checkout.
 // Norway was checked in the checkout. The EU countries and the UK follow Fourthwall's own help page

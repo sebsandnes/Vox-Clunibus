@@ -139,7 +139,6 @@ function renderPairHero() {
         <a class="btn-red" href="product.html?id=${a.id}#pair">${tr('Get the pair')}</a>
         ${secondDeal(a, b)}
         <p class="crew-blurb">${tr(a.pairBlurb || '')}</p>
-        <p class="duo-trust">${promiseText()} ${tr('Pay with Visa, Mastercard, Apple Pay or Google Pay.')} ${tr('Each shirt has its own page with the real fit.')}</p>
       </div>
     </div>`);
     el.hidden = false;

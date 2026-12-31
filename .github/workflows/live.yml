@@ -1,6 +1,6 @@
 name: Look at the live shop
 
-# Opens the published site and the checkout in a real browser, for the daily watch.
+# Opens the published site in a real browser, for the daily watch.
 # Reads only. Started by hand or by the watch, and when the check itself is changed.
 on:
   workflow_dispatch:

@@ -1,6 +1,6 @@
-// Looks at the published shop and the real checkout the way a customer in Norway sees them.
+// Looks at the published shop the way a customer in Norway sees it, up to the link to the checkout.
 // The daily watch starts it (see .github/workflows/live.yml), because the watch has no browser itself.
-// It only reads: it never fills in the checkout and never presses Pay or Place order.
+// It only reads: it never opens the checkout.
 // The visitor counter is blocked, so these visits do not end up in the numbers.
 // Findings are written as notices on the run. A fault is a warning and not a failed run, so no email is sent.
 const fs = require('fs');
@@ -53,13 +53,16 @@ const kroner = text => Number(String(text).replace(/[^\d.,]/g, '').replace(',', 
         const bag = await page.locator('#cartTotal').innerText();
         say(kroner(bag) === 599 ? 'notice' : 'warning', `bag: ${bag}`);
         await shot('bag');
+        // Fourthwall turns automatic visitors away from the checkout (403, seen 31 Dec 2026), so it is not opened.
+        // The request is stopped here, and only the address the customer would be sent to is checked.
+        let sentTo = '';
+        await page.route(/\/cart\/checkout/, r => { sentTo = r.request().url(); return r.abort(); });
         await page.locator('.btn-checkout').click();
-        await page.waitForURL(/fourthwall|shop\.voxclunibus/, { timeout: 45000 });
-        await page.waitForTimeout(12000);
-        const text = await page.locator('body').innerText();
-        const amounts = [...new Set(text.match(/(?:NOK|kr)\s?\d[\d\s.,]*\d|\d[\d.,]*\d\s?(?:NOK|kr)/g) || [])].slice(0, 12);
-        say(amounts.length ? 'notice' : 'warning', `checkout at ${new URL(page.url()).host}: amounts ${amounts.join(' / ') || 'none found'}. Page starts: ${text.slice(0, 160)}`);
-        await shot('checkout');
+        await page.waitForTimeout(2000);
+        const u = sentTo && new URL(sentTo);
+        const items = u ? (u.searchParams.get('products') || '').split(',') : [];
+        const good = u && u.host === 'shop.voxclunibus.com' && u.searchParams.get('currency') === 'NOK' && items.length === 2 && items.every(i => /^[0-9a-f-]{36}:1$/.test(i));
+        say(good ? 'notice' : 'warning', good ? 'checkout link: two shirts, NOK, shop.voxclunibus.com. The checkout itself is not opened.' : `checkout link is wrong: ${sentTo || 'none'}`);
       }
       await context.close();
     }

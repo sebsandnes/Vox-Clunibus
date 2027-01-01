@@ -146,6 +146,13 @@
       }
     },
     {
+      "src": "/(lek|leken|makker|finnmakkeren)(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/lek.html"
+      }
+    },
+    {
       "src": "/(trekk|deal|draw)/?",
       "dest": "/trekk.html"
     },

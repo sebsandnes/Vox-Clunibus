@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="nb" data-only="nb">
+<head>
+  <meta charset="UTF-8" />
+  <base href="/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="En enkel bli kjent-lek for voksne: alle får en lapp, og to og to lapper hører sammen. Skriv ut lappene gratis, for 4 til 24 personer." />
+  <title>Finn makkeren: bli kjent-lek for voksne | Voxclunibus</title>
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://www.voxclunibus.com/lek.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Voxclunibus" />
+  <meta property="og:title" content="Finn makkeren" />
+  <meta property="og:description" content="Bli kjent-lek for voksne. Alle får en lapp, og to og to hører sammen." />
+  <meta property="og:url" content="https://www.voxclunibus.com/lek.html" />
+  <meta property="og:image" content="https://www.voxclunibus.com/images/og-lek.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20270101d" />
+  <style>
+    .game { max-width: 1100px; margin: 0 auto; padding: 44px 32px 64px; }
+    .game h1 { font-size: clamp(42px, 7vw, 84px); line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .game > p { font-size: 18px; line-height: 1.5; max-width: 56ch; margin-bottom: 24px; }
+    .game a:not(.btn-red), .game-more a { text-decoration: underline; text-underline-offset: 3px; }
+    .slip-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; margin-bottom: 26px; }
+    .slip-tools label { font-size: 15px; font-weight: 600; display: grid; gap: 6px; }
+    .slip-tools select { font: inherit; font-size: 17px; padding: 13px 12px; min-width: 170px; border: 2px solid var(--black); background: var(--white); color: var(--black); border-radius: 0; }
+    .slips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px dashed var(--black); list-style: none; padding: 0; margin: 0; }
+    .slips li { border: 1px dashed var(--black); min-height: 96px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px 8px; font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.05; overflow-wrap: anywhere; }
+    .slip-note { font-size: 15px; color: var(--gray); margin-top: 14px; }
+    .game-more { border-top: 2px solid var(--black); padding: 56px 32px 72px; }
+    .game-more > div { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; }
+    .game-more h2 { font-size: clamp(32px, 3.6vw, 48px); margin-bottom: 14px; }
+    .game-more p { font-size: 16px; line-height: 1.5; max-width: 52ch; margin-bottom: 14px; }
+    .game-more .btn-red { display: inline-block; margin-top: 6px; text-decoration: none; }
+    @media (max-width: 768px) {
+      .game { padding: 24px 16px 44px; }
+      .slip-tools, .slip-tools label { width: 100%; }
+      .slip-tools { flex-direction: column; align-items: stretch; }
+      .slips { grid-template-columns: 1fr 1fr; }
+      .slips li { min-height: 76px; }
+      .game-more { padding: 40px 16px 52px; }
+      .game-more > div { grid-template-columns: 1fr; gap: 40px; }
+      .game-more .btn-red { display: block; }
+    }
+    /* On paper there are only the slips. */
+    @media print {
+      body > *:not(main), main > *:not(.game), .game > *:not(.slips) { display: none !important; }
+      .game { padding: 0; max-width: none; }
+      .slips { grid-template-columns: repeat(3, 1fr); }
+      .slips li { min-height: 30mm; font-size: 24pt; break-inside: avoid; }
+    }
+  </style>
+  <!-- Visitor counting without cookies (Vercel Web Analytics). -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    // A device that has opened /meg is left out of the count.
+    window.va('beforeSend', function (e) { return /(^|; )ikketell=1/.test(document.cookie) ? null : e; });
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <a href="/" class="logo">voxclunibus</a>
+    <nav id="siteNav">
+      <a href="pairs.html">Par</a>
+      <a href="singles.html">Enkeltskjorter</a>
+      <a href="trekk.html">Trekk en skjorte</a>
+      <a href="faq.html">Spørsmål</a>
+      <a href="contact.html">Kontakt</a>
+    </nav>
+    <div class="header-right">
+      <button class="cart-btn" onclick="openCart()" aria-label="Åpne handlekurven">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))" aria-expanded="false" aria-label="Meny" aria-controls="siteNav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="promo-strip"><span><strong>Kjøp to skjorter</strong> og frakten er gratis</span></div>
+
+  <!-- A game that can be played without buying anything.
+       Only in Norwegian, whatever country the visitor is in (data-only on <html>, read by i18n.js). -->
+  <main>
+    <section class="game">
+      <h1>Finn makkeren</h1>
+      <p>En bli kjent-lek for hytteturen, utdrikningslaget eller festen der ikke alle kjenner hverandre. Alle får en lapp, og to og to lapper hører sammen. Det er gratis, og dere trenger bare papir og saks.</p>
+      <div class="slip-tools">
+        <label for="slipCount">Hvor mange er dere?
+          <select id="slipCount"></select>
+        </label>
+        <button type="button" class="btn-red" id="slipPrint">Skriv ut lappene</button>
+      </div>
+      <ul class="slips" id="slips" aria-label="Lappene"></ul>
+      <p class="slip-note" id="slipNote">Ingen skriver? Skriv ordene av på en blokk. Makkerne står ved siden av hverandre her, så bland lappene før dere deler ut.</p>
+    </section>
+
+    <section class="how-section">
+      <div class="how-inner">
+        <h2>Slik spiller dere</h2>
+        <div class="how-grid">
+          <div class="how-step"><span>1</span><strong>Del ut lappene</strong><p>Alle trekker én og holder den skjult. Ingen får si ordet som står på den.</p></div>
+          <div class="how-step"><span>2</span><strong>Spør deg fram</strong><p>Gå rundt og still spørsmål som kan besvares med ja eller nei. «Finner man deg på et kjøkken?»</p></div>
+          <div class="how-step"><span>3</span><strong>Finn én ting til felles</strong><p>Når dere har funnet hverandre, skal dere finne noe dere har til felles som ingen andre vet. Det forteller dere til resten.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-more">
+      <div>
+        <div>
+          <h2>Tre måter å gjøre den bedre på</h2>
+          <p><strong>La makkerne få en jobb.</strong> De lager frokosten sammen, tar oppvasken eller er lag i neste lek. Da varer leken hele helgen.</p>
+          <p><strong>Spill uten ord.</strong> Alle må vise hva de er med kroppen. Utedo er vanskeligere enn det høres ut.</p>
+          <p><strong>Lag egne lapper.</strong> Bruk ting bare gjengen skjønner. Hver lapp må ha nøyaktig én makker.</p>
+          <p>Er dere et oddetall, leder den siste leken og avgjør tvilstilfeller.</p>
+        </div>
+        <div>
+          <h2>Med t-skjorter i stedet for lapper</h2>
+          <p>Vi selger t-skjorter som hører sammen to og to, og da er det teksten på brystet som avslører makkeren. Vitsene er frekke, så dette er for venner og ikke for svigers.</p>
+          <p>Trekningen kan dere prøve gratis på mobilen. Skriv inn navnene, send lenken i chatten, og alle snur sitt eget kort.</p>
+          <a class="btn-red" href="trekk.html">Trekk skjorter til gjengen</a>
+          <p style="margin-top:18px">Se også <a href="gjengen.html">hva det koster for hele gjengen</a>, og <a href="hyttetur.html">når dere må bestille til hytteturen</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART DRAWER -->
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-header">
+      <h3 id="cartTitle">Handlekurven</h3>
+      <button onclick="closeCart()" class="close-btn" aria-label="Lukk handlekurven">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Handlekurven er tom.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-lines" id="cartLines"></div>
+      <div class="cart-total">
+        <span>Totalt</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn-checkout" onclick="startCheckout()">Til kassen →</button>
+      <p class="cart-secure">Kasse og betaling håndteres av Fourthwall</p>
+      <p class="cart-secure cart-withdraw">Du har 14 dagers angrerett. <a href="returns.html" style="text-decoration:underline">Retur</a>, <a href="withdrawal-form.html" style="text-decoration:underline">angreskjema</a> og <a href="terms.html" style="text-decoration:underline">vilkår</a>.</p>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">voxclunibus</span>
+        <div class="footer-social">
+          <a href="https://www.tiktok.com/@voxclunibus" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/voxclunibus" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h4>Butikk</h4>
+        <a href="pairs.html">Par</a>
+        <a href="singles.html">Enkeltskjorter</a>
+        <a href="faq.html#sizing">Størrelsesguide</a>
+      </div>
+      <div class="footer-links-group">
+        <h4>Hjelp</h4>
+        <a href="faq.html">Spørsmål</a>
+        <a href="returns.html">Retur</a>
+        <a href="contact.html">Kontakt</a>
+      </div>
+      <div class="footer-links-group">
+        <h4>Om oss</h4>
+        <a href="about.html">Om oss</a>
+        <a href="mailto:support@voxclunibus.com">support@voxclunibus.com</a>
+      </div>
+      <div class="footer-links-group">
+        <h4>Vilkår</h4>
+        <a href="privacy.html">Personvern</a>
+        <a href="terms.html">Kjøpsvilkår</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© Voxclunibus. Alle rettigheter forbeholdt. Trykkes på bestilling.</p>
+      <p>Solgt og sendt av Fourthwall: <a href="https://fourthwall.com/legal/merchandise-terms-of-service" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">salgsvilkår</a> · <a href="https://fourthwall.com/legal/merchandise-privacy-policy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">personvern</a></p>
+    </div>
+  </footer>
+
+  <script src="pricing.js?v=20270101d"></script>
+  <script src="i18n.js?v=20270101d"></script>
+  <script src="cart.js?v=20270101d"></script>
+  <script src="products.js?v=20270101d"></script>
+  <script src="main.js?v=20270101d"></script>
+  <script>
+    (() => {
+      // Each slip has exactly one partner. The words must not fit more than one other slip.
+      const WORDS = [['Brunost', 'Ostehøvel'], ['Hammer', 'Spiker'], ['Utedo', 'Hodelykt'], ['Regn', 'Paraply'], ['Nøkkel', 'Lås'], ['Pølse', 'Lompe'],
+        ['Bål', 'Fyrstikk'], ['Sokk', 'Den andre sokken'], ['Ski', 'Skismøring'], ['Dyne', 'Pute'], ['Fiskestang', 'Mark'], ['Vaffel', 'Syltetøy']];
+      const count = document.getElementById('slipCount'), list = document.getElementById('slips');
+      for (let n = 2; n <= WORDS.length; n++) count.append(new Option(`${n * 2} eller ${n * 2 + 1} personer`, n));
+      count.value = 4;
+      function show() {
+        list.replaceChildren(...WORDS.slice(0, count.value).flat().map(w => { const li = document.createElement('li'); li.textContent = w; return li; }));
+      }
+      count.addEventListener('change', show);
+      document.getElementById('slipPrint').addEventListener('click', () => { countStep('/steg/lek-skrivut'); window.print(); });
+      show();
+    })();
+  </script>
+  <script src="cookie-banner.js?v=20270101d"></script>
+</body>
+</html>

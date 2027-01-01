@@ -1,18 +1,18 @@
 {
-  "ranAt": "2026-12-28T07:58:04.608Z",
+  "ranAt": "2027-01-01T07:47:17.748Z",
   "steps": [
     {
       "step": "templates",
       "total": 692,
       "matches": [
         {
-          "id": "pro_e4677535402b4eeb81",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
+          "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
           "base": 9.5
         },
         {
-          "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
+          "id": "pro_e4677535402b4eeb81",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
           "base": 9.5
         }
       ],
@@ -23,13 +23,18 @@
           "base": 12.48
         },
         {
-          "id": "pro_e4677535402b4eeb81",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
+          "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
           "base": 9.5
         },
         {
-          "id": "pro_BedPJwZhRvaLnG0x2kfVzA",
-          "label": "Gildan Heavyweight T-Shirt | Gildan | DTFX",
+          "id": "pro_O7Dd4-6JTUuq48NSUd3TMg",
+          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | DTG",
+          "base": 9.5
+        },
+        {
+          "id": "pro_e4677535402b4eeb81",
+          "label": "Gildan Heavyweight T-Shirt | Gildan | DTG",
           "base": 9.5
         },
         {
@@ -41,11 +46,6 @@
           "id": "pro_5786d059adeb42899b",
           "label": "Gildan Lightweight Fashion Short Sleeve T-Shirt | Gildan | DTG",
           "base": 14.95
-        },
-        {
-          "id": "pro_O7Dd4-6JTUuq48NSUd3TMg",
-          "label": "Gildan Unisex Softstyle T-Shirt | Gildan | DTG",
-          "base": 9.5
         },
         {
           "id": "pro_8d6f583046aa433f93",

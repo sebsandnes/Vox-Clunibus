@@ -142,6 +142,14 @@ async function run() {
       await a11y(page, `${code} ${name}`);
     }
 
+    // Shirts written in Norwegian have a Norwegian page for everyone, also for Google in the USA.
+    for (const id of ['par_vors', 'par_sol_a']) {
+      await page.goto(`${base}product.html?id=${id}`, { waitUntil: 'load' });
+      await page.waitForTimeout(900);
+      const own = await page.evaluate(() => ({ text: document.body.innerText, lang: document.documentElement.lang, title: document.title, about: document.querySelector('meta[name="description"]').content }));
+      const odd = (own.text + ' ' + own.title + ' ' + own.about).match(ENGLISH) || own.about.match(/Norwegian for|matching/);
+      if (odd || own.lang !== 'nb' || !/t skjorte/.test(own.title)) fail(`${code} ${id}`, `a Norwegian shirt is described in English: "${odd ? odd[0] : own.title}"`);
+    }
     // The page for a trip to the cabin is in Norwegian for everyone, because Google reads the shop from the USA.
     await page.goto(base + 'hyttetur.html', { waitUntil: 'load' });
     await page.waitForTimeout(900);

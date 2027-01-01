@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20270101b" />
+  <link rel="stylesheet" href="style.css?v=20270101c" />
   <style>
     .product-page {
       min-height: 100vh;
@@ -383,10 +383,10 @@
     <button onclick="stickyAdd()">Add to bag</button>
   </div>
 
-  <script src="pricing.js?v=20270101b"></script>
-  <script src="i18n.js?v=20270101b"></script>
-  <script src="cart.js?v=20270101b"></script>
-  <script src="products.js?v=20270101b"></script>
+  <script src="pricing.js?v=20270101c"></script>
+  <script src="i18n.js?v=20270101c"></script>
+  <script src="cart.js?v=20270101c"></script>
+  <script src="products.js?v=20270101c"></script>
   <script>
     let activeImg = 0;
 
@@ -395,6 +395,13 @@
       const id = params.get('id');
       return PRODUCTS.find(p => p.id === id && !p.hidden) || null;
     }
+    // A shirt written in Norwegian is sold in Norway only, so its page is in Norwegian for everyone. Google reads
+    // the shop from the USA, and would otherwise only see English words around a Norwegian joke.
+    const ownLang = (() => {
+      const p = getProductFromUrl();
+      return p && (p.lang === 'nb' || PRODUCTS.some(x => x.id === p.pair && x.lang === 'nb')) ? 'nb' : '';
+    })();
+    if (ownLang) document.documentElement.dataset.only = ownLang;
 
     // The pictures sit in a row that can be swiped. Arrows and the small
     // pictures move the same row.
@@ -452,13 +459,15 @@
       let mate = p.pair && PRODUCTS.find(x => x.id === p.pair && !x.hidden);
       if (mate && !p.pairName) { const second = p; p = mate; mate = second; }
       currentProduct = p;
-      document.title = `${mate ? p.pairName : p.name} | Voxclunibus`;
+      document.title = `${mate ? p.pairName : p.name}${ownLang ? (mate ? ', to t skjorter' : ', t skjorte') : ''} | Voxclunibus`;
 
       // Product facts for search engines (name, picture, price).
       const ld = document.createElement('script');
       ld.type = 'application/ld+json';
       const pageUrl = 'https://www.voxclunibus.com/product.html?id=' + p.id;
-      const pageText = mate
+      const pageText = ownLang
+        ? (mate ? `${p.pairName}: to t skjorter som hører sammen. ${tr(p.pairBlurb || '')} Gratis frakt på paret.` : `T skjorte med teksten «${p.name}». ${tr(p.description || '')} Trykkes på bestilling.`)
+        : mate
         ? `${p.pairName}: two matching t-shirts, one joke. ${p.pairBlurb || ''}`.trim()
         : `${p.name}. ${p.description || ''}`.trim();
       // Shipping and returns for search engines. Only what the FAQ and the returns page already say:
@@ -477,7 +486,7 @@
         returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility' };
       ld.textContent = JSON.stringify({
         '@context': 'https://schema.org', '@type': 'Product',
-        name: mate ? p.pairName + ' (matching pair of t-shirts)' : p.name, description: pageText,
+        name: mate ? p.pairName + (ownLang ? ' (to t skjorter som hører sammen)' : ' (matching pair of t-shirts)') : p.name, description: pageText,
         image: 'https://www.voxclunibus.com/images/share/' + p.id.replace(/^par_/, '') + '.jpg',
         brand: { '@type': 'Brand', name: 'Voxclunibus' },
         offers: { '@type': 'Offer', price: (p.price + (mate ? mate.price : 0)).toFixed(2), priceCurrency: 'USD',
@@ -839,6 +848,6 @@
       openAtBuyBox();
     });
   </script>
-  <script src="cookie-banner.js?v=20270101b"></script>
+  <script src="cookie-banner.js?v=20270101c"></script>
 </body>
 </html>

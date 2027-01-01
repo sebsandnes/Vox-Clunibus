@@ -132,6 +132,13 @@
       }
     },
     {
+      "src": "/(hyttetur|hytta|hytte)(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/hyttetur.html"
+      }
+    },
+    {
       "src": "/(trekk|deal|draw)/?",
       "dest": "/trekk.html"
     },

@@ -111,7 +111,7 @@ async function run() {
     }
   };
   for (const [address, want] of [['/pairs', '/pairs.html'], ['/Pairs/', '/pairs.html'], ['/Pairs.html', '/pairs.html'], ['/singles', '/singles.html'], ['/faq', '/faq.html'], ['/returns/', '/returns.html'], ['/contact', '/contact.html'],
-    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/deal/', '/trekk.html'], ['/gift', '/gift.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/meg', '/meg.html'], ['/meg/av', '/meg.html'], ['/wp-admin', '/404.html']]) {
+    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/Hyttetur', '/hyttetur.html'], ['/hytta/', '/hyttetur.html'], ['/deal/', '/trekk.html'], ['/gift', '/gift.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/meg', '/meg.html'], ['/meg/av', '/meg.html'], ['/wp-admin', '/404.html']]) {
     const got = opens(address);
     if (got !== want) fail('addresses', `${address} opens ${got}, not ${want}`);
     else if (!fs.existsSync(path.join(ROOT, got))) fail('addresses', `${address} opens ${got}, which does not exist`);
@@ -141,6 +141,24 @@ async function run() {
       if (text.trim().length < 200) fail(`${code} ${name}`, 'page is almost empty');
       await a11y(page, `${code} ${name}`);
     }
+
+    // The page for a trip to the cabin is in Norwegian for everyone, because Google reads the shop from the USA.
+    await page.goto(base + 'hyttetur.html', { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    const trip = await page.evaluate(() => ({
+      text: document.body.innerText, lang: document.documentElement.lang, title: document.title,
+      links: [...document.querySelectorAll('#tripGrid a')].map(a => a.getAttribute('href')),
+      prices: [...document.querySelectorAll('#tripPrices strong')].map(e => e.textContent), want: [2, 4, 6, 8].map(n => money(n * PAIRS[0][0].price)),
+      late: [...document.querySelectorAll('#tripDates li')].filter(li => !li.hidden && li.dataset.until < new Date().toLocaleDateString('sv-SE')).length,
+      wide: document.documentElement.scrollWidth > innerWidth,
+      gone: [...document.querySelectorAll('#tripGrid a')].filter(a => { const p = PRODUCTS.find(x => a.getAttribute('href').includes('id=' + x.id + '#')); return !p || p.hidden || (PRICING.country !== 'NO' && p.lang === 'nb'); }).length,
+    }));
+    if (ENGLISH.test(trip.text) || !/hytteturen/.test(trip.text) || trip.lang !== 'nb') fail(`${code} hyttetur`, `not in Norwegian: "${(trip.text.match(ENGLISH) || [trip.lang])[0]}"`);
+    if (trip.links.length < 4 || trip.gone) fail(`${code} hyttetur`, `${trip.links.length} pairs, ${trip.gone} of them not for sale here`);
+    if (trip.prices.length !== 4 || trip.prices.join() !== trip.want.join()) fail(`${code} hyttetur`, `prices: ${trip.prices.join(', ')}`);
+    if (trip.late) fail(`${code} hyttetur`, 'shows a date that has passed');
+    if (trip.wide) fail(`${code} hyttetur`, 'wider than the screen');
+    await a11y(page, `${code} hyttetur.html`);
 
     // Front page: a pair opens the page, with a price in the visitor's currency.
     await page.goto(base + 'index.html', { waitUntil: 'load' });

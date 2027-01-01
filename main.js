@@ -110,6 +110,26 @@ function secondDeal(a, b) {
           <div class="deal-sum"><span>${tr('So shirt number two costs')}</span><span>${tr('about')} ${fmtLocal(extra)}</span></div>
         </div>`;
 }
+// In Norway the page is for the one who orders for the whole group: what it costs for four, six and eight,
+// and a button to deal the shirts. Two people still see what a pair costs. Written in Norwegian here, because
+// it is only shown to visitors in Norway.
+function gangOffer(a, b) {
+  const extra = costOfOneMore(a.price, b.price);
+  return `
+    <div class="duo-buy gang-buy">
+      <div class="gang-top">
+        <h1>T-skjorter til gjengen</h1>
+        <p>Alle trekker én skjorte. To og to hører sammen, og ingen vet hvem før kortene er snudd.</p>
+        <div class="duo-price"><strong>${money(a.price)}</strong>${tr('per shirt')}, ${taxNote()}</div>
+      </div>
+      <div class="duo-cta">
+        <a class="btn-red" href="trekk.html">Trekk skjorter til gjengen</a>
+        <ul class="gang-prices">${[4, 6, 8].map(n => `<li><span>${n} skjorter, gratis frakt</span><strong>${money(n * a.price)}</strong></li>`).join('')}</ul>
+        <p class="gang-more"><a href="gjengen.html">Slik gjør dere det</a></p>
+        <p class="gang-two"><strong>Bare dere to?</strong> <a href="pairs.html">Velg et par</a> til <span data-sum>${money(a.price + b.price)}</span> med frakt.${extra ? ` Skjorte nummer to koster da rundt <span data-extra>${fmtLocal(extra)}</span>.` : ''}</p>
+      </div>
+    </div>`;
+}
 function renderPairHero() {
   const el = document.getElementById('feature');
   heroIsPair = true;
@@ -128,6 +148,14 @@ function renderPairHero() {
       there.querySelector('.crew-note').innerHTML = fresh.querySelector('.crew-note').innerHTML;
     } else el.append(...fresh.children);
     el.querySelectorAll('.duo-buy').forEach(old => old.remove());
+    if (PRICING.country === 'NO') {
+      el.insertAdjacentHTML('beforeend', gangOffer(a, b));
+      heroIsPair = false; // every pair is then in the list under, also the first
+      const head = document.querySelector('#pairs h2');
+      if (head) head.textContent = 'Parene';
+      el.hidden = false;
+      return;
+    }
     el.insertAdjacentHTML('beforeend', `
     <div class="duo-buy">
       <div class="crew-pair">

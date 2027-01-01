@@ -312,3 +312,14 @@ footer { background: var(--white); color: var(--black); border-top: 2px solid va
 /* What the checkout will show, said before the customer gets there */
 .checkout-note { font-size: 13.5px; line-height: 1.45; color: #333; margin: 2px 0 14px; }
 .checkout-note[hidden] { display: none; }
+
+/* The front page in Norway: shirts for the whole group. */
+.gang-top p { margin: 0 0 14px; }
+.gang-buy .duo-cta { align-items: stretch; max-width: 460px; }
+.gang-buy .btn-red { text-align: center; }
+.gang-prices { list-style: none; margin: 4px 0 0; padding: 0; border-top: 2px solid var(--black); }
+.gang-prices li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #bbb; font-size: 16px; }
+.gang-prices li:last-child { border-bottom: 2px solid var(--black); }
+.gang-prices strong { white-space: nowrap; }
+.duo-buy .gang-more, .duo-buy .gang-two { font-size: 15px; margin: 0; }
+.gang-buy a:not(.btn-red) { text-decoration: underline; text-underline-offset: 3px; }

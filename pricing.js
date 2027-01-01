@@ -30,7 +30,7 @@ const wholeUnits = () => ['NOK', 'SEK', 'DKK'].includes(PRICING.currency);
 // every hour and cannot lock an amount in kroner, so the real price moves a little every day.
 // The tag is shown only while the checkout charges the same or a few kroner less. If the checkout would
 // charge more than the tag, or much less, the page shows the real price instead.
-const PRICE_TAG = { country: 'NO', usd: 23.45, kroner: 299.49, lowest: 295 };
+const PRICE_TAG = { country: 'NO', usd: 23.30, kroner: 299.49, lowest: 295 };
 function shownRate() {
   const p = PRICING;
   if (p.country !== PRICE_TAG.country || p.currency !== 'NOK' || p.vat == null) return p.rate;

@@ -111,7 +111,7 @@ async function run() {
     }
   };
   for (const [address, want] of [['/pairs', '/pairs.html'], ['/Pairs/', '/pairs.html'], ['/Pairs.html', '/pairs.html'], ['/singles', '/singles.html'], ['/faq', '/faq.html'], ['/returns/', '/returns.html'], ['/contact', '/contact.html'],
-    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/Hyttetur', '/hyttetur.html'], ['/hytta/', '/hyttetur.html'], ['/Gjengen', '/gjengen.html'], ['/deal/', '/trekk.html'], ['/gift', '/gift.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/meg', '/meg.html'], ['/meg/av', '/meg.html'], ['/wp-admin', '/404.html']]) {
+    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/Hyttetur', '/hyttetur.html'], ['/hytta/', '/hyttetur.html'], ['/Gjengen', '/gjengen.html'], ['/lek', '/lek.html'], ['/deal/', '/trekk.html'], ['/gift', '/gift.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/meg', '/meg.html'], ['/meg/av', '/meg.html'], ['/wp-admin', '/404.html']]) {
     const got = opens(address);
     if (got !== want) fail('addresses', `${address} opens ${got}, not ${want}`);
     else if (!fs.existsSync(path.join(ROOT, got))) fail('addresses', `${address} opens ${got}, which does not exist`);
@@ -184,6 +184,22 @@ async function run() {
     if (!/AI/.test(gangPage.text)) fail(`${code} gjengen`, 'does not say that the picture is made with AI');
     if (gangPage.wide) fail(`${code} gjengen`, 'wider than the screen');
     await a11y(page, `${code} gjengen.html`);
+
+    // The free game: in Norwegian for everyone, as many slips as people, no word twice, and only the slips on paper.
+    await page.goto(base + 'lek.html', { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    const slips = () => page.evaluate(() => [...document.querySelectorAll('#slips li')].filter(e => e.offsetParent).map(e => e.textContent));
+    const first = await slips();
+    await page.selectOption('#slipCount', '12');
+    const all = await slips();
+    const game = await page.evaluate(() => ({ text: document.body.innerText, lang: document.documentElement.lang, wide: document.documentElement.scrollWidth > innerWidth, draw: document.querySelectorAll('main a[href="trekk.html"]').length }));
+    if (first.length !== 8 || all.length !== 24 || new Set(all).size !== 24) fail(`${code} lek`, `slips: ${first.length} and then ${all.length}`);
+    if (ENGLISH.test(game.text) || game.lang !== 'nb' || game.wide || game.draw !== 1) fail(`${code} lek`, `language ${game.lang}, wide ${game.wide}, ${game.draw} buttons to the draw`);
+    await a11y(page, `${code} lek.html`);
+    await page.emulateMedia({ media: 'print' });
+    const paper = await page.evaluate(() => ({ slips: [...document.querySelectorAll('#slips li')].filter(e => e.offsetParent).length, text: document.body.innerText }));
+    if (paper.slips !== 24 || /Finn makkeren|Handlekurven|Voxclunibus/i.test(paper.text)) fail(`${code} lek`, `on paper: ${paper.slips} slips, ${paper.text.slice(0, 80)}`);
+    await page.emulateMedia({ media: null });
 
     // Front page: a pair opens the page, with a price in the visitor's currency.
     await page.goto(base + 'index.html', { waitUntil: 'load' });

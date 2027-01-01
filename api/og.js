@@ -6,16 +6,23 @@
 // Ordinary visitors never pass through this file.
 const PRODUCTS = require('../products.js');
 const SITE = 'https://www.voxclunibus.com';
+// A link to a Norwegian shirt is sent between Norwegians, so its preview is in Norwegian. Same words as in i18n.js.
+const NB = {
+  par_vors: 'Til deg som er på ditt beste før klokka elleve.',
+  par_bedok_a: 'For deg som gikk ut av eksamenslokalet og visste det.',
+  par_bedok_b: 'For deg som synes eksamen var helt grei.',
+};
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 function preview(id) {
   const p = PRODUCTS.find(x => x.id === id && !x.hidden);
   if (!p) return null;
   const first = p.pair ? (p.pairName ? p : PRODUCTS.find(x => x.id === p.pair)) : p;
-  const title = p.pair ? `${first.pairName} · matching pair` : p.name;
+  const nb = first.lang === 'nb';
+  const title = p.pair ? first.pairName + (nb ? ', to skjorter som hører sammen' : ' · matching pair') : p.name;
   const text = p.pair
-    ? 'Two shirts, one joke. It only works when you stand together.'
-    : p.description;
+    ? (nb ? 'To skjorter, én vits. Den virker bare når dere står sammen.' : 'Two shirts, one joke. It only works when you stand together.')
+    : NB[p.id] || p.description;
   return {
     title: `${title} | Voxclunibus`,
     text,

@@ -1,0 +1,37 @@
+name: Alarm
+run-name: "${{ inputs.message && format('ALARM: {0}', inputs.message) || 'Is the shop open?' }}"
+
+# A failed run is what sends Sebastian an email. So this job fails only when something is really wrong.
+# 1. Every hour it looks at the shop itself. It does not need Claude to be awake.
+# 2. The daily watch can start it with a message, and then it always fails, so the message reaches his inbox.
+#    The message is public. Never write names, addresses, orders or keys in it.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      message:
+        description: 'What is wrong, in one short line (public)'
+        required: false
+        type: string
+  pull_request:
+    paths:
+      - 'tests/alarm.js'
+      - '.github/workflows/alarm.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  alarm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look at the shop, or pass the message on
+        run: node tests/alarm.js
+        env:
+          MESSAGE: ${{ inputs.message }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}

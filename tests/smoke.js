@@ -111,7 +111,7 @@ async function run() {
     }
   };
   for (const [address, want] of [['/pairs', '/pairs.html'], ['/Pairs/', '/pairs.html'], ['/Pairs.html', '/pairs.html'], ['/singles', '/singles.html'], ['/faq', '/faq.html'], ['/returns/', '/returns.html'], ['/contact', '/contact.html'],
-    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/Hyttetur', '/hyttetur.html'], ['/hytta/', '/hyttetur.html'], ['/deal/', '/trekk.html'], ['/gift', '/gift.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/meg', '/meg.html'], ['/meg/av', '/meg.html'], ['/wp-admin', '/404.html']]) {
+    ['/shop', '/pairs.html'], ['/par', '/pairs.html'], ['/product', '/product.html'], ['/Trekk', '/trekk.html'], ['/Hyttetur', '/hyttetur.html'], ['/hytta/', '/hyttetur.html'], ['/Gjengen', '/gjengen.html'], ['/deal/', '/trekk.html'], ['/gift', '/gift.html'], ['/tt3', '/index.html'], ['/ig/', '/index.html'], ['/meg', '/meg.html'], ['/meg/av', '/meg.html'], ['/wp-admin', '/404.html']]) {
     const got = opens(address);
     if (got !== want) fail('addresses', `${address} opens ${got}, not ${want}`);
     else if (!fs.existsSync(path.join(ROOT, got))) fail('addresses', `${address} opens ${got}, which does not exist`);
@@ -148,7 +148,7 @@ async function run() {
       await page.waitForTimeout(900);
       const own = await page.evaluate(() => ({ text: document.body.innerText, lang: document.documentElement.lang, title: document.title, about: document.querySelector('meta[name="description"]').content }));
       const odd = (own.text + ' ' + own.title + ' ' + own.about).match(ENGLISH) || own.about.match(/Norwegian for|matching/);
-      if (odd || own.lang !== 'nb' || !/t skjorte/.test(own.title)) fail(`${code} ${id}`, `a Norwegian shirt is described in English: "${odd ? odd[0] : own.title}"`);
+      if (odd || own.lang !== 'nb' || !/t-skjorte/.test(own.title)) fail(`${code} ${id}`, `a Norwegian shirt is described in English: "${odd ? odd[0] : own.title}"`);
     }
     // The page for a trip to the cabin is in Norwegian for everyone, because Google reads the shop from the USA.
     await page.goto(base + 'hyttetur.html', { waitUntil: 'load' });
@@ -168,13 +168,39 @@ async function run() {
     if (trip.wide) fail(`${code} hyttetur`, 'wider than the screen');
     await a11y(page, `${code} hyttetur.html`);
 
+    // The page for the whole group of friends, sent in group chats, is in Norwegian for everyone too.
+    await page.goto(base + 'gjengen.html', { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    const gangPage = await page.evaluate(() => ({
+      text: document.body.innerText, lang: document.documentElement.lang, draw: document.querySelectorAll('main a[href="trekk.html"]').length,
+      links: [...document.querySelectorAll('#tripGrid a')].map(a => a.getAttribute('href')), picture: (document.querySelector('.crew-pic img') || {}).naturalWidth || 0,
+      prices: [...document.querySelectorAll('#tripPrices strong')].map(e => e.textContent).join(), want: [2, 4, 6, 8].map(n => money(n * PAIRS[0][0].price)).join(),
+      wide: document.documentElement.scrollWidth > innerWidth,
+      gone: [...document.querySelectorAll('#tripGrid a')].filter(a => { const p = PRODUCTS.find(x => a.getAttribute('href').includes('id=' + x.id + '#')); return !p || p.hidden || (PRICING.country !== 'NO' && p.lang === 'nb'); }).length,
+    }));
+    if (ENGLISH.test(gangPage.text) || !/gjengen/.test(gangPage.text) || gangPage.lang !== 'nb') fail(`${code} gjengen`, `not in Norwegian: "${(gangPage.text.match(ENGLISH) || [gangPage.lang])[0]}"`);
+    if (gangPage.links.length < 4 || gangPage.gone || !gangPage.draw || !gangPage.picture) fail(`${code} gjengen`, `${gangPage.links.length} pairs, ${gangPage.gone} not for sale, ${gangPage.draw} buttons to the draw, picture ${gangPage.picture}`);
+    if (gangPage.prices !== gangPage.want) fail(`${code} gjengen`, `prices: ${gangPage.prices}`);
+    if (!/AI/.test(gangPage.text)) fail(`${code} gjengen`, 'does not say that the picture is made with AI');
+    if (gangPage.wide) fail(`${code} gjengen`, 'wider than the screen');
+    await a11y(page, `${code} gjengen.html`);
+
     // Front page: a pair opens the page, with a price in the visitor's currency.
     await page.goto(base + 'index.html', { waitUntil: 'load' });
     await page.waitForTimeout(2500);
     const hero = await page.locator('.duo-price').innerText().catch(() => '');
-    // Under the button: one shirt with shipping, two with shipping, and what the second one adds.
-    const deal = await page.evaluate(() => ({ num: [...document.querySelectorAll('.second-deal div span:last-child')].map(e => Number((e.textContent.match(/\d+(\.\d+)?/) || [])[0])), known: PRICING.shippingUsd != null }));
-    if (deal.known ? deal.num.length !== 3 || Math.abs(deal.num[1] - deal.num[0] - deal.num[2]) > 0.011 : deal.num.length) fail(`${code} front page`, `the cost of the second shirt: ${JSON.stringify(deal)}`);
+    // Under the button. In Norway: what it costs for four, six and eight, what a pair costs, and what the second shirt adds.
+    // Elsewhere: one shirt with shipping, two with shipping, and what the second one adds.
+    if (code === 'NO') {
+      const offer = await page.evaluate(() => { const [a, b] = PAIRS[0], e = q => (document.querySelector(q) || {}).textContent; return {
+        seen: [...document.querySelectorAll('.gang-prices strong')].map(x => x.textContent).join(), want: [4, 6, 8].map(n => money(n * a.price)).join(),
+        sum: e('.gang-two [data-sum]'), both: money(a.price + b.price), extra: e('.gang-two [data-extra]'), more: fmtLocal(costOfOneMore(a.price, b.price)),
+        draw: document.querySelectorAll('.gang-buy a[href="trekk.html"]').length, listed: document.querySelectorAll('#pairsGrid a').length }; });
+      if (offer.seen !== offer.want || offer.sum !== offer.both || offer.extra !== offer.more || offer.draw !== 1 || offer.listed < 4) fail('NO front page', `the offer to the group: ${JSON.stringify(offer)}`);
+    } else {
+      const deal = await page.evaluate(() => ({ num: [...document.querySelectorAll('.second-deal div span:last-child')].map(e => Number((e.textContent.match(/\d+(\.\d+)?/) || [])[0])), known: PRICING.shippingUsd != null }));
+      if (deal.known ? deal.num.length !== 3 || Math.abs(deal.num[1] - deal.num[0] - deal.num[2]) > 0.011 : deal.num.length) fail(`${code} front page`, `the cost of the second shirt: ${JSON.stringify(deal)}`);
+    }
     // The page opens with a picture of people. Every shirt in it leads to a shirt that is for sale, and
     // the page says that the picture is made with AI.
     const crew = await page.evaluate(() => ({ loaded: (document.querySelector('.crew-pic img') || {}).naturalWidth || 0, note: (document.querySelector('.crew-note') || {}).innerText || '',

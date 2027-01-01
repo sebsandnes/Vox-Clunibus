@@ -139,6 +139,13 @@
       }
     },
     {
+      "src": "/(gjengen|gjeng|gang)(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/gjengen.html"
+      }
+    },
+    {
       "src": "/(trekk|deal|draw)/?",
       "dest": "/trekk.html"
     },

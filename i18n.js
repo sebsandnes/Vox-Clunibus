@@ -141,7 +141,8 @@ const NB = {
   'Norway': 'Norge', 'Sweden': 'Sverige', 'Denmark': 'Danmark', 'Germany': 'Tyskland', 'France': 'Frankrike',
   'United Kingdom': 'Storbritannia', 'United States': 'USA',
 };
-const isNorwegian = () => PRICING.country === 'NO';
+// A page that is only written in Norwegian says so on <html>, and stays Norwegian for everyone.
+const isNorwegian = () => PRICING.country === 'NO' || document.documentElement.dataset.only === 'nb';
 function t(text, vars) {
   let out = (isNorwegian() && NB[text]) || text;
   if (vars) for (const k in vars) out = out.split('{' + k + '}').join(vars[k]);

@@ -21,3 +21,5 @@ Bilder til Pinterest lages med `python3 scripts/pin.py <bilde> "<tekst>" <navn>`
 `bil.jpg` er bilde 6 i banken. Skjorta til han under panseret kan ikke leses. Det er poenget: svaret er I'M AROUND.
 
 `venterom.jpg` er bilde 7 i banken.
+
+`bursdag.jpg` er bilde 8 i banken. To av skjortene er uten trykk med vilje, fordi brystet er dekket av et hode og en arm.

@@ -1,0 +1,8 @@
+# Files the shop never serves. Every version on Vercel keeps its own copy, and the free plan has room for 10 GB.
+# They stay in the repository.
+/images/fw-raw
+/innlegg/kilder
+/designs
+/tests
+/scripts
+/.github

@@ -13,3 +13,5 @@ Bilder til Pinterest lages med `python3 scripts/pin.py <bilde> "<tekst>" <navn>`
 `reserve/hylla_2` til `hylla_4` er tre andre forsøk på samme scene, med hvite skjorter. Ikke bruk dem som egne innlegg nær `hylla`.
 
 `middag.jpg` er bilde 2 i banken. Vinglassene i skapet til høyre er malt bort. Ikke hent originalen tilbake. `reserve/middag_2` er et annet forsøk, med en papplapp foran og et stetteglass til høyre som må bort før bruk.
+
+`oppvask.jpg` er bilde 3 i banken. Noen små merker på den hvite bollen er malt bort.

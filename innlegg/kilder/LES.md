@@ -9,3 +9,5 @@ Bilder til Pinterest lages med `python3 scripts/pin.py <bilde> "<tekst>" <navn>`
 `bestemor.jpg` og `badstu.jpg` er også fra ChatGPT, med vårt trykk. `badstu.jpg` er klippet ut av et skjermbilde (674 piksler bredt), og en knapp nede til høyre er malt bort. Kommer originalen, lages den på nytt fra den.
 
 `hylla.jpg` er bilde 1 i bildebanken fra 2. januar 2027, laget av ChatGPT med hvite skjorter. Trykket er vårt.
+
+`reserve/hylla_2` til `hylla_4` er tre andre forsøk på samme scene, med hvite skjorter. Ikke bruk dem som egne innlegg nær `hylla`.

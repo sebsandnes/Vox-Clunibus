@@ -5,7 +5,8 @@ The old red text is painted out, and the right text is drawn with the font, the 
   python3 scripts/trykk.py <picture.jpg> <out.jpg> '<json>'
 
 json: a list with one entry per shirt: {"box": [x0,y0,x1,y1], "lines": ["I SMASH","GOALS"], "at": [x,y], "width": 130, "turn": 3}
-box: where the old text stands. at: the middle of the new text. width: of the widest line. turn: degrees clockwise.
+box: where the old text stands. Leave it out when the shirt is plain white, which is the best way to order pictures.
+at: the middle of the new text. width: of the widest line. turn: degrees clockwise.
 LOOK at the result at full size: no trace of the old letters, and no print on an arm, a hand or hair."""
 import json, sys
 import cv2, numpy as np
@@ -16,6 +17,9 @@ src, out, spec = sys.argv[1:4]
 pic = np.array(Image.open(src).convert('RGB'))
 H, W = pic.shape[:2]
 for s in json.loads(spec):
+    if 'box' not in s:                                    # a plain shirt: nothing to paint out
+        r = int(s['width'] * .8); cx, cy = s['at']
+        s['plain'] = True; s['box'] = [max(0, cx - r), max(0, cy - r), min(W, cx + r), min(H, cy + r)]
     x0, y0, x1, y1 = s['box']
     big = pic.astype(float)
     r, g, b = (pic[..., i].astype(int) for i in range(3))
@@ -42,7 +46,7 @@ for s in json.loads(spec):
     weave = cv2.GaussianBlur(here.clip(-9, 9), (0, 0), .5)
     m = np.clip(cv2.GaussianBlur(cv2.dilate(old, np.ones((3, 3), np.uint8)).astype(float), (0, 0), 1.3), 0, 1)
     m = np.where(cloth | (old > 0), m, 0)[..., None]
-    pic = np.clip(big * (1 - m) + (fill + weave[..., None]) * m, 0, 255).astype(np.uint8)
+    if not s.get('plain'): pic = np.clip(big * (1 - m) + (fill + weave[..., None]) * m, 0, 255).astype(np.uint8)
     k = 4                                                 # the print is drawn four times as large and made smaller
     size = 100
     f = ImageFont.truetype(FONT, size)

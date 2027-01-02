@@ -1,8 +1,7 @@
 # Files the shop never serves. Every version on Vercel keeps its own copy, and the free plan has room for 10 GB.
-# They stay in the repository.
+# They stay in the repository. api/prices.js reads a file in scripts, so that folder must come along.
 /images/fw-raw
 /innlegg/kilder
 /designs
 /tests
-/scripts
 /.github

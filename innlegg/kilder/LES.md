@@ -17,3 +17,5 @@ Bilder til Pinterest lages med `python3 scripts/pin.py <bilde> "<tekst>" <navn>`
 `oppvask.jpg` er bilde 3 i banken. Noen små merker på den hvite bollen er malt bort.
 
 `fotball.jpg` og `sno.jpg` er bilde 4 og 5 i banken. Stripene på skoene i `fotball.jpg` er malt bort fordi de lignet et kjent merke, og trykket er dempet så gjørma synes i det. Ikke hent originalen tilbake.
+
+`bil.jpg` er bilde 6 i banken. Skjorta til han under panseret kan ikke leses. Det er poenget: svaret er I'M AROUND.

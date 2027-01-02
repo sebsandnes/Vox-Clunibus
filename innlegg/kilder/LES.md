@@ -5,3 +5,5 @@ Nye innlegg lages med `python3 scripts/innlegg.py <bilde> "<tekst>" <navn>`.
 Bilder til Pinterest lages med `python3 scripts/pin.py <bilde> "<tekst>" <navn>` og havner i `innlegg/pin`.
 
 `bowling.jpg` er laget av ChatGPT (bestilt gjennom Jetpost). Trykket på skjortene var feil skrift og er byttet med `scripts/trykk.py`, så det viser det vi selger.
+
+`bestemor.jpg` og `badstu.jpg` er også fra ChatGPT, med vårt trykk. `badstu.jpg` er klippet ut av et skjermbilde (674 piksler bredt), og en knapp nede til høyre er malt bort. Kommer originalen, lages den på nytt fra den.

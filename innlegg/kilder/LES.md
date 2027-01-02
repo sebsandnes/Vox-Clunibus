@@ -25,3 +25,5 @@ Bilder til Pinterest lages med `python3 scripts/pin.py <bilde> "<tekst>" <navn>`
 `bursdag.jpg` er bilde 8 i banken. To av skjortene er uten trykk med vilje, fordi brystet er dekket av et hode og en arm.
 
 `kort.jpg` er Sebastians egen idé fra 2. januar. Vin, øl og sjetonger er skåret bort nederst. Ikke hent originalen tilbake. Hun til høyre har ryggen til, så skjorta hennes vises ikke.
+
+`ute.jpg` og `spill.jpg` er Sebastians egne ideer fra 2. januar. Øl, bokser med merke og spillkontrollere er skåret bort nederst. Ikke hent originalene tilbake. I `spill.jpg` er skjorta til hun bakerst til høyre uten trykk, fordi brystet er dekket.

@@ -648,6 +648,15 @@ async function run() {
       const opened = await page.evaluate(() => (window.vaq || []).filter(a => a[0] === 'pageview').map(a => a[1].path).join(','));
       if (opened !== '/skjorte/par_tap_a') fail('visitor count', `opening a shirt counts "${opened}"`);
 
+      // A link posted on Pinterest opens the right shirt and is counted as coming from there, and nothing else can be counted that way.
+      await page.goto(base + 'product.html?id=par_summer_a&fra=pinterest#pair', { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      const pinned = await page.evaluate(() => (window.vaq || []).filter(a => a[0] === 'pageview').map(a => a[1].path).join(','));
+      if (pinned !== '/steg/fra-pinterest,/skjorte/par_summer_a') fail('visitor count', `a visit from Pinterest counts "${pinned}"`);
+      await page.goto(base + 'pairs.html?fra=%3Cscript%3E', { waitUntil: 'load' });
+      await page.waitForTimeout(500);
+      if (await page.evaluate(() => (window.vaq || []).some(a => a[0] === 'pageview'))) fail('visitor count', 'anything in the address can be counted');
+
       // A front page visit that lasts more than two seconds is counted as one that was looked at.
       await page.goto(base + 'index.html', { waitUntil: 'load' });
       await page.waitForTimeout(3300);

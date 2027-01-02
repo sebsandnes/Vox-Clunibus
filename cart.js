@@ -12,6 +12,12 @@ if (typeof currentProduct === 'undefined') var currentProduct = null;
 function countStep(path) {
   try { window.va && window.va('pageview', { path: path, route: path }); } catch (e) {}
 }
+// A link we post ourselves ends with ?fra=pinterest, because apps often hide where a visitor came from.
+// It is counted once as /steg/fra-pinterest.
+(() => {
+  const from = new URLSearchParams(location.search).get('fra') || '';
+  if (/^[a-z]{2,12}$/.test(from)) countStep('/steg/fra-' + from);
+})();
 
 // Text from the saved bag is made harmless before it is put into the page.
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));

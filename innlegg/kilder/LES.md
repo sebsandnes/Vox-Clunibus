@@ -15,3 +15,5 @@ Bilder til Pinterest lages med `python3 scripts/pin.py <bilde> "<tekst>" <navn>`
 `middag.jpg` er bilde 2 i banken. Vinglassene i skapet til høyre er malt bort. Ikke hent originalen tilbake. `reserve/middag_2` er et annet forsøk, med en papplapp foran og et stetteglass til høyre som må bort før bruk.
 
 `oppvask.jpg` er bilde 3 i banken. Noen små merker på den hvite bollen er malt bort.
+
+`fotball.jpg` og `sno.jpg` er bilde 4 og 5 i banken. Stripene på skoene i `fotball.jpg` er malt bort fordi de lignet et kjent merke, og trykket er dempet så gjørma synes i det. Ikke hent originalen tilbake.

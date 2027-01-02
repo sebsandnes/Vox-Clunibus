@@ -19,3 +19,9 @@ Bilder til Pinterest lages med `python3 scripts/pin.py <bilde> "<tekst>" <navn>`
 `fotball.jpg` og `sno.jpg` er bilde 4 og 5 i banken. Stripene på skoene i `fotball.jpg` er malt bort fordi de lignet et kjent merke, og trykket er dempet så gjørma synes i det. Ikke hent originalen tilbake.
 
 `bil.jpg` er bilde 6 i banken. Skjorta til han under panseret kan ikke leses. Det er poenget: svaret er I'M AROUND.
+
+`venterom.jpg` er bilde 7 i banken.
+
+`bursdag.jpg` er bilde 8 i banken. To av skjortene er uten trykk med vilje, fordi brystet er dekket av et hode og en arm.
+
+`kort.jpg` er Sebastians egen idé fra 2. januar. Vin, øl og sjetonger er skåret bort nederst. Ikke hent originalen tilbake. Hun til høyre har ryggen til, så skjorta hennes vises ikke.

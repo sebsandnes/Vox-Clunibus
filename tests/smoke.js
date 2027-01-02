@@ -24,6 +24,21 @@ const NORWEGIAN = /\b(frakt|handlekurv|kassen|angrerett|størrelse|skjorter)\b/i
 const problems = [];
 const fail = (where, what) => { problems.push(`${where}: ${what}`); console.log('FAIL', where, what); };
 
+// A folder in .vercelignore is missing on the real site. On 2 Jan 2027 that took a file from api/prices.js,
+// and the prices stopped. So nothing the site or the api reads may be in those folders.
+{
+  const left = fs.readFileSync(path.join(ROOT, '.vercelignore'), 'utf8').split('\n').filter(l => l.startsWith('/')).map(l => l.slice(1));
+  const gone = f => left.find(d => f === d || f.startsWith(d + '/'));
+  for (const f of fs.readdirSync(path.join(ROOT, 'api')).filter(f => f.endsWith('.js'))) {
+    const code = fs.readFileSync(path.join(ROOT, 'api', f), 'utf8');
+    for (const [, needs] of code.matchAll(/require\('\.\.\/([^']+)'\)/g)) if (gone(needs)) fail('api/' + f, `${needs} is left out by .vercelignore`);
+  }
+  for (const f of fs.readdirSync(ROOT).filter(f => /\.(html|js|css)$/.test(f))) {
+    const code = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    for (const d of left) if (code.includes(d + '/')) fail(f, `uses ${d}, which is left out by .vercelignore`);
+  }
+}
+
 // The same security headers as the real site (vercel.json), so a rule that
 // would break the shop is found here and not by a customer. The line that
 // forces https is left out, because this test runs without it.

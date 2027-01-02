@@ -174,8 +174,8 @@ function checkoutNote(free, total) {
   note.hidden = !known;
   if (!known) return;
   note.textContent = tr(free
-    ? 'The checkout is in English and first shows the price without VAT. With Norwegian VAT it comes to {x}, and nothing extra on delivery.'
-    : 'The checkout is in English and first shows the price without VAT and shipping. With both it comes to about {x}, and nothing extra on delivery.', { x: total });
+    ? 'The checkout is in English and first shows the price without VAT. With Norwegian VAT it comes to {x}. Normally there is nothing extra on delivery. If you get a charge, write to us.'
+    : 'The checkout is in English and first shows the price without VAT and shipping. With both it comes to about {x}. Normally there is nothing extra on delivery. If you get a charge, write to us.', { x: total });
 }
 
 // What each line in the bag shows. Rounded one by one, three or more lines can add up
